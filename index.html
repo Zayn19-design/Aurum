@@ -598,6 +598,22 @@ input,select,textarea,.input{font-size:16px!important}
 .liftsec.flash{animation:secFlash .9s ease-out}
 @keyframes secFlash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lc) 70%,transparent)}40%{box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 45%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 @media (max-width:420px){.lj-n{display:none}.liftjump-b{padding:10px}}
+
+/* log a past day */
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-weight:600;padding:10px 16px;border-radius:12px;z-index:250;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.past-link{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 6%,transparent);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.past-link:hover{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.past-link>span:nth-child(2){flex:1}
+.past-txt{display:flex;flex-direction:column;gap:1px}
+.past-ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent);font-size:16px;font-weight:700}
+.past-arrow{color:var(--accent);transition:transform .15s}
+.past-link:hover .past-arrow{transform:translateX(3px)}
+.past-sheet{max-width:480px}
+.past-k{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.past-quick .chip:disabled{opacity:.45;cursor:not-allowed}
+.past-note{padding:10px 12px;border-radius:10px;background:var(--good-soft);color:var(--ink);font-size:14px}
+.past-mg .mgbtn:disabled{opacity:.4;cursor:not-allowed}
+.past-sheet .btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:not-allowed}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 /* standalone app */
 .app{padding-top:env(safe-area-inset-top)}
@@ -1249,6 +1265,29 @@ const wentOn = d => !!(S.gym && S.gym[d]);
 function gymCount(from, to) { return gymDays().filter(d => d >= from && d <= to).length; }
 function groupCounts(from, to) { const c = {}; GROUPS.forEach(([k]) => c[k] = 0); gymDays().filter(d => d >= from && d <= to).forEach(d => (S.gym[d].groups || []).forEach(g => c[g] = (c[g] || 0) + 1)); return c; }
 function lastTrained(g) { const ds = gymDays().filter(d => (S.gym[d].groups || []).includes(g)); return ds.length ? ds[ds.length - 1] : null; }
+/* ---------- log a past workout you forgot ---------- */
+let past = { date: "", pick: new Set() };
+function pastSheet() {
+  const t = today(), d = past.date, taken = d && wentOn(d), ok = d && d < t && !taken && past.pick.size;
+  $("#sheetRoot").innerHTML = `<div class="overlay" data-act="closeSheet"><div class="sheet past-sheet" role="dialog" aria-modal="true" aria-label="Log a missed day">
+    <div><p class="past-k">Missed a day?</p><h2>Log a past workout</h2><p class="small muted" style="margin:4px 0 0">Pick the day you trained and what you hit. Past days lock once logged, same as today.</p></div>
+    <div class="field"><label for="pastDate">Which day?</label><input class="input" id="pastDate" type="date" max="${addDays(t, -1)}" value="${d}"></div>
+    <div class="chips past-quick">${[1, 2, 3].map(n => { const x = addDays(t, -n); return `<button class="chip" data-act="pastDay" data-d="${x}" aria-pressed="${d === x}" ${wentOn(x) ? "disabled" : ""}>${n === 1 ? "Yesterday" : DAYS[dow(x)]}${wentOn(x) ? " ✓" : ""}</button>`; }).join("")}</div>
+    ${taken ? `<div class="past-note">Already logged ${fmtDate(d)}: ${(S.gym[d].groups || []).map(g => GNAME[g]).join(", ")}. That day is locked.</div>` : ""}
+    <div class="mg past-mg">${GROUPS.map(([k, n]) => `<button class="mgbtn" style="--g:${GCOL[k]}" aria-pressed="${past.pick.has(k)}" data-act="pastPick" data-v="${k}" ${taken ? "disabled" : ""}><i></i>${n}</button>`).join("")}</div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeSheet">Cancel</button><button class="btn primary" data-act="pastSave" ${ok ? "" : "disabled"}>${!d ? "Pick a day" : taken ? "Already logged" : !past.pick.size ? "Pick muscle groups" : `Log ${fmtDate(d)}`}</button></div>
+  </div></div>`;
+  sheetHandlers = { fields: [], onSave() {}, onDelete: null };
+  const inp = document.getElementById("pastDate");
+  inp.addEventListener("change", () => { let v = inp.value; if (v >= t) v = addDays(t, -1); past.date = v; pastSheet(); });
+}
+function openPast() { past = { date: wentOn(addDays(today(), -1)) ? "" : addDays(today(), -1), pick: new Set() }; pastSheet(); }
+function savePast() {
+  const d = past.date; if (!d || d >= today() || wentOn(d) || !past.pick.size) return;
+  S.gym[d] = { groups: GROUPS.map(g => g[0]).filter(k => past.pick.has(k)), at: Date.now(), late: true };
+  save("gym"); closeSheet(); render();
+  const n = document.createElement("div"); n.className = "toast"; n.textContent = `Workout logged for ${fmtDate(d)}`; document.body.appendChild(n); setTimeout(() => n.remove(), 2600);
+}
 function logGymToday() {
   const t = today();
   if (wentOn(t)) return false;
@@ -1295,6 +1334,7 @@ function vGym() {
         <button class="btn primary logbtn" data-act="gymLog" ${gymPick.size ? "" : "disabled"}>${gymPick.size ? `Log today's workout (${[...gymPick].map(k => GNAME[k]).join(", ")})` : "Pick at least one muscle group"}</button>`;
     return `${head}
     <section class="card"><div class="card-h"><h2>${DAYS[dow(t)]}, ${MON[d.getMonth()]} ${d.getDate()}</h2>${done ? `<span class="pill good">Done</span>` : `<span class="pill">Not logged yet</span>`}</div>${logCard}</section>
+    <button class="past-link" data-act="pastOpen"><span class="past-ic" aria-hidden="true">↺</span><span class="past-txt"><b>Forgot to log a day?</b><span class="small muted">Add a workout you missed</span></span><span class="past-arrow" aria-hidden="true">→</span></button>
     <div class="stats">
       <div class="stat"><b>${gymCount(ws, t)}</b><span>this week</span></div>
       <div class="stat"><b>${gymCount(monthStart, t)}</b><span>this month</span></div>
@@ -1983,6 +2023,10 @@ document.addEventListener("click", e => {
     case "gymTab": liftSel = null; gymTab = el.dataset.v; gymCursor = today(); gymSel = null; render(); break;
     case "gymPick": { if (wentOn(today())) break; const k = el.dataset.v; gymPick.has(k) ? gymPick.delete(k) : gymPick.add(k); render(); break; }
     case "gymLog": if (logGymToday()) render(); break;
+    case "pastOpen": openPast(); break;
+    case "pastDay": past.date = el.dataset.d; pastSheet(); break;
+    case "pastPick": { const k = el.dataset.v; past.pick.has(k) ? past.pick.delete(k) : past.pick.add(k); pastSheet(); break; }
+    case "pastSave": savePast(); break;
     case "gymSel": gymSel = el.dataset.d; render(); break;
     case "gymOpenMonth": gymCursor = el.dataset.d; gymTab = "month"; gymSel = null; render(); break;
     case "gymFreq": gymFreq = el.dataset.v; gymCursor = today(); render(); break;
