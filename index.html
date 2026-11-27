@@ -1199,7 +1199,7 @@ function exportLessons() {
 }
 function vWeek() {
   const t = today(), td = dow(t);
-  return `<div class="head"><div><h1>My week</h1><p class="sub">Your own repeating plans: gym, study sessions, lessons. Tap a block to edit it.</p></div><div class="row"><button class="btn" data-act="exportLessons">Add lessons to iPhone Calendar</button><button class="btn primary" data-act="addBlock">Add block</button></div></div>
+  return `<div class="head"><div><h1>My week</h1></div><div class="row"><button class="btn primary" data-act="addBlock">Add block</button></div></div>
   <div class="week">${DAYS.map((name, i) => {
     const bl = S.schedule.filter(b => b.day === i).sort((a, b) => a.start.localeCompare(b.start));
     return `<div class="day ${i === td ? "today" : ""}"><h3>${name.slice(0, 3)}<button class="btn ghost sm" data-act="addBlock" data-day="${i}" aria-label="Add block on ${name}">+</button></h3>${bl.map(b => blockHTML(b, i === td)).join("") || `<p class="empty small">Free</p>`}</div>`;
@@ -1259,7 +1259,7 @@ function vEvents() {
 const GROUPS = [["back","Back"],["bi","Biceps"],["chest","Chest"],["tri","Triceps"],["shoulders","Shoulders"],["legs","Legs"],["abs","Abs"],["forearms","Forearms"]];
 const GNAME = Object.fromEntries(GROUPS);
 const GCOL = { back:"#3B82F6", bi:"#A78BFA", chest:"#EF4444", tri:"#F59E0B", shoulders:"#22C55E", legs:"#14B8A6", abs:"#EC4899", forearms:"#84CC16" };
-let gymFreq = "week", gymTab = "today", gymCursor = today(), gymSel = null, gymPick = new Set();
+let gymFreq = "year", gymTab = "today", gymCursor = today(), gymSel = null, gymPick = new Set();
 const gymDays = () => Object.keys(S.gym || {}).sort();
 const wentOn = d => !!(S.gym && S.gym[d]);
 function gymCount(from, to) { return gymDays().filter(d => d >= from && d <= to).length; }
@@ -1371,7 +1371,7 @@ function vGym() {
     const sessions = gymCount(from, to), ranked = GROUPS.map(([k, n]) => [n, counts[k] || 0]).sort((a, b) => b[1] - a[1]);
     const missed = ranked.filter(x => x[1] === 0).map(x => x[0]);
     return `${head}<section class="card">
-      <div class="row" style="justify-content:space-between"><div class="chips">${[["week","Per week"],["month","Per month"],["year","Per year"]].map(([k, l]) => `<button class="chip" data-act="gymFreq" data-v="${k}" aria-pressed="${gymFreq === k}">${l}</button>`).join("")}</div></div>
+      <div class="row" style="justify-content:space-between"><div class="chips">${[["year","Per year"],["month","Per month"]].map(([k, l]) => `<button class="chip" data-act="gymFreq" data-v="${k}" aria-pressed="${gymFreq === k}">${l}</button>`).join("")}</div></div>
       ${nav(label)}
       <div class="fq">
         <div class="fq-y">${ticks.slice().reverse().map(t => `<span class="num">${t}</span>`).join("")}</div>
@@ -1384,9 +1384,8 @@ function vGym() {
       </div>
       <p class="sub" style="margin:0">Times each muscle group was trained · <b class="num">${sessions}</b> gym day${sessions === 1 ? "" : "s"} in this ${gymFreq}</p>
     </section>
-    <div class="grid g2">
+    <div>
       <section class="card"><h2>Most trained</h2><p style="margin:0">${mx ? ranked.filter(x => x[1] === mx).map(x => `<b>${x[0]}</b>`).join(", ") + ` · <span class="num">${mx}</span> time${mx === 1 ? "" : "s"}` : `<span class="muted">Nothing logged in this ${gymFreq} yet.</span>`}</p></section>
-      <section class="card"><h2>Not hit this ${gymFreq}</h2><p style="margin:0">${sessions && missed.length ? missed.join(", ") : sessions ? `<span class="muted">You hit every muscle group.</span>` : `<span class="muted">—</span>`}</p></section>
     </div>`;
   }
 
@@ -1510,7 +1509,6 @@ function vLifts(head) {
     </section>`; };
   return `${head}${bodyCard()}
     <nav class="liftjump" aria-label="Jump to section">${[["upper", "▲", "Upper body"], ["lower", "▼", "Lower body"]].map(([c, ic, t]) => { const n = lifts.filter(x => liftCat(x) === c).length; return `<button class="liftjump-b liftjump-${c}" data-act="liftJump" data-cat="${c}"><span class="lj-ic" aria-hidden="true">${ic}</span><span class="lj-t">${t}</span><span class="lj-n num">${n}</span><span class="lj-arrow" aria-hidden="true">→</span></button>`; }).join("")}</nav>
-    <p class="small muted" style="margin:2px 0 0">Tap an exercise to log sets. Hold a card, then drag to reorder.</p>
     ${sec("upper", "Upper body", "Chest, back, shoulders, arms")}
     ${sec("lower", "Lower body", "Legs, glutes, calves")}`;
 }
