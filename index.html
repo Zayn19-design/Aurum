@@ -222,6 +222,60 @@ main{overflow-y:auto;padding:28px 32px 40px}
 
 
 
+
+
+/* ---------- buttons with feel: slide, hold, plus menu, pop ---------- */
+.slide-cf{position:relative;flex:1;max-width:260px;height:42px;border-radius:999px;background:var(--bg);border:1px solid color-mix(in srgb,var(--g,var(--accent)) 55%,var(--line));overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.sc-fill{position:absolute;left:0;top:0;bottom:0;width:42px;border-radius:999px;background:color-mix(in srgb,var(--g,var(--accent)) 28%,transparent)}
+.sc-txt{position:absolute;inset:0;display:grid;place-items:center;padding-left:34px;font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;pointer-events:none;background:linear-gradient(90deg,var(--muted) 0 40%,#fff 50%,var(--muted) 60% 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:scShine 2.6s linear infinite}
+@keyframes scShine{from{background-position:120% 0}to{background-position:-120% 0}}
+.sc-knob{position:absolute;left:3px;top:3px;width:36px;height:34px;border-radius:999px;background:var(--g,var(--accent));color:#1E1F22;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.sc-knob svg{width:18px;height:18px}
+.slide-cf.done .sc-txt{animation:none;color:var(--ink);background:none;-webkit-background-clip:initial}
+[data-act="sheetDelete"]{position:relative;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:none}
+[data-act="sheetDelete"]::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--flame) 32%,transparent);transform-origin:left;transform:scaleX(0);transition:transform .25s ease-out}
+[data-act="sheetDelete"].holding::before{transform:scaleX(1);transition:transform 1s linear}
+[data-act="sheetDelete"].holding{animation:holdShake .12s linear .55s infinite}
+@keyframes holdShake{25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
+main{padding-bottom:110px!important}
+.fab{position:fixed;right:22px;bottom:28px;z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(180deg,#F5D97A,#C9A227);color:#1E1F22;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.15) inset;cursor:pointer;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.fab svg{width:26px;height:26px;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.fab.open svg{transform:rotate(135deg)}.fab:active{transform:scale(.9)}
+.fab-dim{position:fixed;inset:0;z-index:58;background:rgba(10,10,12,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
+.fab-dim.open{opacity:1;pointer-events:auto}
+.fab-menu{position:fixed;right:22px;bottom:96px;z-index:59;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.fab-menu button{display:flex;align-items:center;gap:10px;border:0;cursor:pointer;padding:10px 16px 10px 12px;border-radius:999px;background:var(--surface);color:var(--ink);font:600 14.5px inherit;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.4);border:1px solid var(--line);opacity:0;transform:translateY(18px) scale(.85);transform-origin:right center;transition:opacity .2s,transform .3s cubic-bezier(.2,1.4,.4,1)}
+.fab-menu button i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 22%,transparent);color:var(--k)}
+.fab-menu button svg{width:17px;height:17px}
+.fab-menu.open{pointer-events:auto}.fab-menu.open button{opacity:1;transform:none}
+@media (max-width:860px){.fab{bottom:calc(86px + env(safe-area-inset-bottom));right:16px}.fab-menu{bottom:calc(154px + env(safe-area-inset-bottom));right:16px}}
+.check{position:relative}
+.check.pop{animation:ckPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ckPop{0%{transform:scale(.55)}55%{transform:scale(1.28)}100%{transform:scale(1)}}
+.check.pop::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--accent);animation:ckRing .5s ease-out forwards;pointer-events:none}
+@keyframes ckRing{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(1.9)}}
+.check.pop::before{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;animation:ckSpark .55s ease-out forwards;pointer-events:none}
+@keyframes ckSpark{from{box-shadow:0 0 0 0 #F5D97A,0 0 0 0 #F5D97A,0 0 0 0 #F5D97A,0 0 0 0 #F5D97A,0 0 0 0 #F5D97A,0 0 0 0 #F5D97A;opacity:1}to{box-shadow:0 -18px 0 -1px #F5D97A,15px -9px 0 -1px #FFF4D0,15px 9px 0 -1px #F5D97A,0 18px 0 -1px #FFF4D0,-15px 9px 0 -1px #F5D97A,-15px -9px 0 -1px #FFF4D0;opacity:0}}
+@media (prefers-reduced-motion: reduce){.check.pop,.check.pop::after,.check.pop::before,.sc-txt{animation:none}}
+/* ---------- motion: tab + sub-tab transitions ---------- */
+.rail,.tabbar,main{position:relative}
+.hl-move{position:absolute;z-index:0;pointer-events:none;border-radius:10px}
+.rail > *,.tabbar > *,.tabs > .tab{position:relative;z-index:1}
+.hl-anim .nav[aria-current="page"],.hl-anim .tab[aria-selected="true"]{background:transparent!important}
+.tabs.hl-anim .tab[aria-selected="true"]{color:var(--muted)}
+.tab{transition:color .22s,transform .15s}.tab:active{transform:scale(.92)}
+.nav{transition:color .22s,transform .15s}.nav:active{transform:scale(.93)}
+.hl-move.squish{animation:hlSq .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes hlSq{0%{transform:scaleY(.84) scaleX(1.06)}100%{transform:none}}
+.cas{animation:casIn .46s cubic-bezier(.2,1.1,.35,1) both}
+@keyframes casIn{from{opacity:0;transform:translateX(var(--fx)) scale(.97)}to{opacity:1;transform:none}}
+.wrap.enter-l{animation:enterL .46s cubic-bezier(.2,1.12,.35,1) both}
+.wrap.enter-r{animation:enterR .46s cubic-bezier(.2,1.12,.35,1) both}
+@keyframes enterL{from{opacity:0;transform:translateX(34%) scale(.96)}to{opacity:1;transform:none}}
+@keyframes enterR{from{opacity:0;transform:translateX(-34%) scale(.96)}to{opacity:1;transform:none}}
+.wrap.grow-in{position:relative;z-index:2;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg)}
+.wrap.wrap-old{position:absolute;left:0;right:0;z-index:1;pointer-events:none;transition:transform .55s ease,filter .55s ease;transform-origin:50% 30%}
+@media (prefers-reduced-motion: reduce){.cas,.wrap.enter-l,.wrap.enter-r{animation:none}.hl-move{display:none}}
 /* events: charcoal + gold restyle */
 .evx-head h1{color:#F6E7B8}
 .evx-head h1::after{content:"";display:block;width:34px;height:3px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,#F5D97A,#C9A227)}
@@ -1588,7 +1642,7 @@ function goalCard(g) {
     <div class="list">${steps.map(x => `<div class="item ${x.done ? "done" : ""}"><button class="check ${x.done ? "on" : ""}" data-act="goalStep" data-id="${g.id}" data-s="${x.id}" aria-label="Mark ${esc(x.text)} ${x.done ? "not done" : "done"}"></button><span class="grow"><span class="step-t">${esc(x.text)}</span>${x.created ? `<span class="step-date">Added ${fmtShort(x.created)}</span>` : ""}</span><button class="btn ghost sm x" data-act="delGoalStep" data-id="${g.id}" data-s="${x.id}" aria-label="Delete step">✕</button></div>`).join("")}</div>
     ${g.done ? "" : `<form class="addrow" data-form="goalStep" data-id="${g.id}"><input class="input" id="gs-${g.id}" placeholder="Add a step towards this goal" aria-label="Add a step to ${esc(g.title)}"><button class="btn sm">Add</button></form>`}
     <div class="goal-foot"><button class="btn ghost sm" data-act="editGoal" data-id="${g.id}">Edit</button>
-      ${g.done ? `<button class="btn sm" data-act="goalDone" data-id="${g.id}">Move back to active</button>` : `<button class="btn primary sm" data-act="goalDone" data-id="${g.id}">Goal completed</button>`}</div>
+      ${g.done ? `<button class="btn sm" data-act="goalDone" data-id="${g.id}">Move back to active</button>` : `<div class="slide-cf" data-id="${g.id}" role="button" tabindex="0" aria-label="Slide to complete ${esc(g.title)}"><span class="sc-fill"></span><span class="sc-txt">Slide to complete</span><span class="sc-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>`}</div>
   </section>`;
 }
 function vGoals() {
@@ -1635,7 +1689,7 @@ function goalLevelUp(g) {
   const key = GAREAS[g.area] ? g.area : "other", [an, ac] = GAREAS[key];
   const steps = g.steps || [], doneN = steps.filter(x => x.done).length;
   const days = g.created ? Math.max(1, daysBetween(g.created, g.doneOn || today())) : null;
-  const cap = key === "school" ? "Belt to ass delivered Zayn" : "Goal crushed zayn, Keep it pushing!!!!";
+  const cap = "Goal crushed zayn, Keep it pushing!!!!";
   const stats = [steps.length ? `<div class="lv-sb"><b data-n="${doneN}" data-of="${steps.length}">0/${steps.length}</b><span>steps done</span></div>` : "", days !== null ? `<div class="lv-sb"><b data-n="${days}">0</b><span>day${days === 1 ? "" : "s"} to get it</span></div>` : ""].join("");
   levelUp({ ac, ban: "ACHIEVEMENT UNLOCKED", badge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${GICON[key]}</svg>`, kicker: `${an.toUpperCase()} GOAL`, title: g.title, stats, cap });
 }
@@ -1825,6 +1879,99 @@ let liftDragging = false, suppressClick = false;
   document.addEventListener("contextmenu", e => { if (e.target.closest(".liftcard")) e.preventDefault(); });
 })();
 
+
+
+/* ---------- buttons with feel ---------- */
+let popSel = null;
+function toggleGoalDone(id) { const g = goalById(id); if (g) { g.done = !g.done; g.doneOn = g.done ? today() : ""; save("goals"); render(); if (g.done) goalLevelUp(g); } }
+(function slideToConfirm() {
+  let tr = null, kn = null, fill = null, txt = null, sx = 0, max = 0, x = 0;
+  const set = v => { x = Math.max(0, Math.min(max, v)); kn.style.transform = `translateX(${x}px)`; fill.style.width = (x + 42) + "px"; txt.style.opacity = String(1 - x / max * 0.9); };
+  const finish = ok => {
+    const t = tr, k = kn, f = fill, tx = txt; tr = null; if (!t) return;
+    k.style.transition = f.style.transition = tx.style.transition = "transform .35s cubic-bezier(.2,1.3,.35,1), width .35s cubic-bezier(.2,1.3,.35,1), opacity .25s";
+    if (ok) { k.style.transform = `translateX(${max}px)`; f.style.width = "100%"; t.classList.add("done"); tx.textContent = "Completed"; tx.style.opacity = "1";
+      k.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; buzz([20, 40, 30]);
+      setTimeout(() => toggleGoalDone(t.dataset.id), 320); }
+    else { k.style.transform = ""; f.style.width = ""; tx.style.opacity = ""; }
+  };
+  document.addEventListener("pointerdown", e => {
+    const t = e.target.closest(".slide-cf"); if (!t || t.classList.contains("done")) return;
+    tr = t; kn = t.querySelector(".sc-knob"); fill = t.querySelector(".sc-fill"); txt = t.querySelector(".sc-txt");
+    max = t.clientWidth - kn.offsetWidth - 6; sx = e.clientX - x * 0; x = 0;
+    kn.style.transition = fill.style.transition = txt.style.transition = "none"; t.setPointerCapture(e.pointerId); buzz(5);
+  });
+  document.addEventListener("pointermove", e => { if (!tr) return; set(e.clientX - sx); });
+  const up = () => { if (!tr) return; finish(x > max * 0.85); };
+  document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+  document.addEventListener("keydown", e => { const t = e.target.closest && e.target.closest(".slide-cf"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tr = t; kn = t.querySelector(".sc-knob"); fill = t.querySelector(".sc-fill"); txt = t.querySelector(".sc-txt"); max = t.clientWidth - kn.offsetWidth - 6; finish(true); } });
+})();
+(function holdToConfirm() {
+  document.addEventListener("pointerdown", e => {
+    const b = e.target.closest('[data-act="sheetDelete"]'); if (!b) return;
+    e.preventDefault(); b.classList.add("holding"); buzz(6);
+    const t = setTimeout(() => { done(); buzz([30, 40, 70]); const h = sheetHandlers; closeSheet(); h && h.onDelete && h.onDelete(); }, 1000);
+    const done = () => { clearTimeout(t); b.classList.remove("holding"); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.removeEventListener(ev, done)); };
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, done));
+  });
+})();
+(function plusMenu() {
+  const I = { task: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', event: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>', goal: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>', gym: '<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>' };
+  const items = [["gym", "Log workout", "#5BC48C"], ["goal", "Add goal", "#A98BFF"], ["event", "Add event", "#7DD3FC"], ["task", "Add daily task", "#F5D97A"]];
+  const sv = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const dim = document.createElement("div"), menu = document.createElement("div"), fab = document.createElement("button");
+  dim.className = "fab-dim"; menu.className = "fab-menu"; fab.className = "fab"; fab.setAttribute("aria-label", "Quick add"); fab.setAttribute("aria-expanded", "false");
+  fab.innerHTML = sv('<path d="M12 5v14M5 12h14"/>');
+  menu.innerHTML = items.map(([k, l, c], i) => `<button data-q="${k}" style="--k:${c};transition-delay:${(items.length - 1 - i) * 35}ms"><i>${sv(I[k])}</i>${l}</button>`).join("");
+  document.body.append(dim, menu, fab);
+  const toggle = on => { const o = on ?? !fab.classList.contains("open"); [dim, menu, fab].forEach(x => x.classList.toggle("open", o)); fab.setAttribute("aria-expanded", String(o)); buzz(o ? 10 : 6); };
+  fab.addEventListener("click", () => toggle()); dim.addEventListener("click", () => toggle(false));
+  menu.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; toggle(false); const k = b.dataset.q;
+    setTimeout(() => {
+      if (k === "task") { go("tasks"); setTimeout(() => { const i = document.getElementById("dailyIn"); if (i) { i.scrollIntoView({ block: "center", behavior: "smooth" }); i.focus(); } }, 450); }
+      else if (k === "event") { const x = document.createElement("button"); x.dataset.act = "addEvent"; x.dataset.d = today(); x.hidden = true; document.body.appendChild(x); x.click(); x.remove(); }
+      else if (k === "goal") { if (view !== "goals") go("goals"); setTimeout(() => { const x = document.querySelector('[data-act="addGoal"]'); if (x) x.click(); }, view === "goals" ? 0 : 420); }
+      else if (k === "gym") { gymTab = "today"; go("workouts"); }
+    }, 160);
+  });
+  const sync = () => { const hide = !fbUser || !!sheetHandlers || !!document.getElementById("lvl"); fab.style.display = hide ? "none" : ""; if (hide && fab.classList.contains("open")) toggle(false); };
+  setInterval(sync, 400);
+})();
+/* ---------- motion helpers ---------- */
+let motionLast = { view: null, sub: null }, growFrom = null;
+function renderNavOnly() { renderNav(); }
+function hlCapture(c, sel) { const s = c && c.querySelector(sel); return s ? { l: s.offsetLeft, t: s.offsetTop, w: s.offsetWidth, h: s.offsetHeight } : null; }
+function hlAnimate(c, sel, o, bg) {
+  const s = c && c.querySelector(sel); if (!s || !o || !c.offsetParent && getComputedStyle(c).position !== "fixed") return;
+  const n = { l: s.offsetLeft, t: s.offsetTop, w: s.offsetWidth, h: s.offsetHeight }; if (n.l === o.l && n.t === o.t) return;
+  const v = Math.abs(n.t - o.t) > Math.abs(n.l - o.l), hl = document.createElement("i");
+  hl.className = "hl-move"; hl.style.background = bg; hl.style.borderRadius = getComputedStyle(s).borderRadius;
+  const set = r => { hl.style.left = r.l + "px"; hl.style.top = r.t + "px"; hl.style.width = r.w + "px"; hl.style.height = r.h + "px"; };
+  set(o); c.prepend(hl); c.classList.add("hl-anim");
+  const u = v ? { l: n.l, w: n.w, t: Math.min(o.t, n.t), h: Math.max(o.t + o.h, n.t + n.h) - Math.min(o.t, n.t) } : { t: n.t, h: n.h, l: Math.min(o.l, n.l), w: Math.max(o.l + o.w, n.l + n.w) - Math.min(o.l, n.l) };
+  requestAnimationFrame(() => {
+    hl.style.transition = "left .2s cubic-bezier(.4,0,.2,1),width .2s cubic-bezier(.4,0,.2,1),top .2s cubic-bezier(.4,0,.2,1),height .2s cubic-bezier(.4,0,.2,1)"; set(u);
+    setTimeout(() => { hl.style.transition = "left .38s cubic-bezier(.2,1.3,.35,1),width .38s cubic-bezier(.2,1.3,.35,1),top .38s cubic-bezier(.2,1.3,.35,1),height .38s cubic-bezier(.2,1.3,.35,1)"; set(n);
+      setTimeout(() => { hl.classList.add("squish"); c.classList.remove("hl-anim"); }, 300);
+      setTimeout(() => hl.remove(), 640); }, 180);
+  });
+}
+function cascade(wrap, dir) {
+  if (!wrap) return; let k = 0;
+  [...wrap.children].forEach(ch => { if (ch.matches(".head,.tabs,.gv,.banner")) return; ch.style.setProperty("--fx", dir * 30 + "px"); ch.style.animationDelay = Math.min(k++, 6) * 55 + "ms"; ch.classList.add("cas"); ch.addEventListener("animationend", () => ch.classList.remove("cas"), { once: true }); });
+}
+function growIn(M, oldWrap, oldScroll) {
+  const nw = M.querySelector(".wrap"); if (!nw || !growFrom) return;
+  const pt = parseFloat(getComputedStyle(M).paddingTop) || 0;
+  oldWrap.className = "wrap wrap-old"; oldWrap.style.top = (pt - oldScroll) + "px"; M.prepend(oldWrap);
+  const r = nw.getBoundingClientRect(), x = growFrom.x - r.left, y = growFrom.y - r.top, R = Math.hypot(Math.max(x, r.width - x), Math.max(y, M.clientHeight - y)) + 60;
+  nw.classList.add("grow-in"); nw.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    nw.style.transition = "clip-path .55s cubic-bezier(.65,0,.25,1)"; nw.style.clipPath = `circle(${R}px at ${x}px ${y}px)`;
+    oldWrap.style.transform = "scale(.93)"; oldWrap.style.filter = "brightness(.55)";
+  }));
+  setTimeout(() => { oldWrap.remove(); nw.classList.remove("grow-in"); nw.style.clipPath = ""; nw.style.transition = ""; }, 600);
+}
 /* ---------- swipe between sections and their sub-tabs ---------- */
 let slideDir = "";
 const SUBTABS = {
@@ -1837,10 +1984,10 @@ function swipeStep(dir, sub) {
   if (sub) {
     if (!st || !st.get()) return;
     const j = st.list.indexOf(st.get()) + dir; if (j < 0 || j >= st.list.length) return;
-    st.set(st.list[j]); slideDir = dir > 0 ? "left" : "right"; render(); return;
+    st.set(st.list[j]); buzz(8); render(); return;
   }
   const k = order.indexOf(view) + dir; if (k < 0 || k >= order.length) return;
-  slideDir = dir > 0 ? "left" : "right"; view = order[k];
+  slideDir = dir > 0 ? "left" : "right"; view = order[k]; buzz(10);
   try { history.replaceState(null, "", "#" + view); } catch (e) {}
   render(); $("#main").scrollTop = 0;
 }
@@ -1857,7 +2004,7 @@ function canStep(dir, sub) {
     mode = "";
     if (busy || e.touches.length !== 1 || sheetHandlers || document.getElementById("celebrate")) { mode = "off"; return; }
     sub = !!e.target.closest(".tabs") && !!SUBTABS[view];
-    if (!sub && e.target.closest("input,textarea,select,.tt-wrap,.chips,.tabs,.ecal,.calgrid,.dots")) { mode = "off"; return; }
+    if (!sub && e.target.closest("input,textarea,select,.tt-wrap,.chips,.tabs,.ecal,.calgrid,.dots,.slide-cf")) { mode = "off"; return; }
     sx = lastX = e.touches[0].clientX; sy = e.touches[0].clientY; st = lastT = Date.now(); vx = 0;
     wrap = main.querySelector(".wrap");
   }, { passive: true });
@@ -1870,18 +2017,20 @@ function canStep(dir, sub) {
     const now = Date.now(); vx = (x - lastX) / Math.max(1, now - lastT); lastX = x; lastT = now;
     const dir = dx < 0 ? 1 : -1, resist = canStep(dir, sub) ? 1 : 0.25;  // rubber-band at the ends
     const move = dx * resist;
-    wrap.style.transform = `translateX(${move}px)`;
-    wrap.style.opacity = String(1 - Math.min(Math.abs(move) / main.clientWidth, 1) * 0.35);
+    const p = Math.min(Math.abs(move) / main.clientWidth, 1);
+    if (sub) { [...wrap.children].forEach(ch => { if (ch.matches(".head,.tabs,.gv")) return; ch.style.transition = "none"; ch.style.transform = `translateX(${move * 0.45}px) rotate(${move * 0.004}deg)`; ch.style.opacity = String(1 - p * 0.5); }); }
+    else { wrap.style.transform = `translateX(${move * 0.6}px) scale(${1 - p * 0.06})`; wrap.style.opacity = String(1 - p * 0.45); }
   }, { passive: false });
   const finish = () => {
     if (mode !== "h" || !wrap) { mode = ""; return; }
     const dx = lastX - sx, dir = dx < 0 ? 1 : -1, w = main.clientWidth;
     const go = canStep(dir, sub) && (Math.abs(dx) > w * (sub ? 0.12 : 0.22) || (Math.abs(vx) > 0.4 && Math.abs(dx) > 25));
     mode = ""; const el = wrap; wrap = null;
-    if (!go) { el.style.transition = `transform .32s ${ease}, opacity .32s ${ease}`; el.style.transform = ""; el.style.opacity = ""; return; }
+    const spring = "cubic-bezier(.2,1.35,.35,1)";
+    const parts = sub ? [...el.children].filter(ch => !ch.matches(".head,.tabs,.gv")) : [el];
+    if (!go) { parts.forEach(x => { x.style.transition = `transform .4s ${spring}, opacity .3s ${ease}`; x.style.transform = ""; x.style.opacity = ""; }); return; }
     busy = true;
-    el.style.transition = `transform .18s ease-in, opacity .18s ease-in`;
-    el.style.transform = `translateX(${-dir * w * 0.6}px)`; el.style.opacity = "0";
+    parts.forEach(x => { x.style.transition = `transform .17s ease-in, opacity .17s ease-in`; x.style.transform = sub ? `translateX(${-dir * 40}px)` : `translateX(${-dir * w * 0.35}px) scale(.92)`; x.style.opacity = "0"; });
     const s = sub; setTimeout(() => { swipeStep(dir, s); busy = false; }, 170);
   };
   main.addEventListener("touchend", finish, { passive: true });
@@ -1889,9 +2038,25 @@ function canStep(dir, sub) {
 })();
 function render() {
   const active = document.activeElement, focusId = active && active.id, val = active && active.id === "askIn" ? active.value : null;
-  renderNav();
-  $("#main").innerHTML = `<div class="wrap ${slideDir ? "slide-" + slideDir : ""}">${VIEWS[view]()}</div>`;
+  const M = $("#main"), reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const st0 = SUBTABS[view], subNow = st0 ? st0.get() : null, sameView = motionLast.view === view;
+  const oldHL = { tabs: hlCapture(M.querySelector(".tabs"), '.tab[aria-selected="true"]'), bar: hlCapture($("#tabbar"), '.nav[aria-current="page"]'), rail: hlCapture($("#rail"), '.nav[aria-current="page"]') };
+  let oldWrap = null, oldScroll = M.scrollTop;
+  if (growFrom && !sameView && !reduce) { oldWrap = M.querySelector(".wrap"); if (oldWrap) oldWrap.remove(); }
+  renderNavOnly();
+  M.innerHTML = `<div class="wrap ${slideDir && !reduce ? (slideDir === "left" ? "enter-l" : "enter-r") : ""}">${VIEWS[view]()}</div>`;
   slideDir = "";
+  if (!reduce) {
+    if (!sameView) { hlAnimate($("#tabbar"), '.nav[aria-current="page"]', oldHL.bar, "var(--accent-soft)"); hlAnimate($("#rail"), '.nav[aria-current="page"]', oldHL.rail, "var(--accent-soft)"); }
+    if (sameView && st0 && subNow && motionLast.sub && subNow !== motionLast.sub) {
+      const dir = st0.list.indexOf(subNow) > st0.list.indexOf(motionLast.sub) ? 1 : -1;
+      hlAnimate(M.querySelector(".tabs"), '.tab[aria-selected="true"]', oldHL.tabs, "var(--accent)");
+      cascade(M.querySelector(".wrap"), dir);
+    }
+    if (oldWrap) growIn(M, oldWrap, oldScroll);
+  }
+  growFrom = null; motionLast = { view, sub: subNow };
+  if (popSel) { const c = M.querySelector(popSel); if (c && c.classList.contains("on") && !reduce) { c.classList.add("pop"); buzz(14); } popSel = null; }
   const cur = document.querySelector('#tabbar .nav[aria-current="page"]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
   if (focusId) { const el = document.getElementById(focusId); if (el) { if (val !== null) el.value = val; el.focus(); } }
   if (view === "ai") { const log = $("#chatLog"); if (log) log.lastElementChild?.scrollIntoView({ block: "nearest" }); }
@@ -1955,7 +2120,7 @@ function openForm(title, fields, values, onSave, onDelete) {
   };
   const body = fields.map(fl => Array.isArray(fl) ? `<div class="frow">${fl.map(f).join("")}</div>` : f(fl)).join("");
   $("#sheetRoot").innerHTML = `<div class="overlay" data-act="closeSheet"><form class="sheet" data-form="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2>${body}
-    <div class="row" style="justify-content:space-between">${onDelete ? `<button type="button" class="btn ghost" style="color:var(--flame)" data-act="sheetDelete">Delete</button>` : "<span></span>"}<div class="row"><button type="button" class="btn" data-act="closeSheet">Cancel</button><button class="btn primary">Save</button></div></div></form></div>`;
+    <div class="row" style="justify-content:space-between">${onDelete ? `<button type="button" class="btn ghost" style="color:var(--flame)" data-act="sheetDelete">Hold to delete</button>` : "<span></span>"}<div class="row"><button type="button" class="btn" data-act="closeSheet">Cancel</button><button class="btn primary">Save</button></div></div></form></div>`;
   sheetHandlers = { fields: fields.flat(), onSave, onDelete };
   const first = $("#sheetRoot input, #sheetRoot select, #sheetRoot textarea"); first && first.focus();
 }
@@ -1988,9 +2153,9 @@ document.addEventListener("click", e => {
   const el = e.target.closest("[data-act]"); if (!el) return;
   const a = el.dataset.act, id = el.dataset.id;
   if (a === "closeSheet") { if (el.classList.contains("overlay") && e.target !== el) return; closeSheet(); return; }
-  if (a === "sheetDelete") { const h = sheetHandlers; closeSheet(); h && h.onDelete && h.onDelete(); return; }
+  if (a === "sheetDelete") { if (e.detail !== 0) return; const h = sheetHandlers; closeSheet(); h && h.onDelete && h.onDelete(); return; }
   switch (a) {
-    case "go": go(el.dataset.v); break;
+    case "go": if (el.dataset.v !== view) { const r = el.getBoundingClientRect(); growFrom = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; buzz(10); } go(el.dataset.v); break;
     case "liftJump": { const sec = document.getElementById("liftsec-" + el.dataset.cat); if (sec) { sec.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); sec.classList.remove("flash"); void sec.offsetWidth; sec.classList.add("flash"); } break; }
     case "liftOpen": liftSel = el.dataset.id; render(); $("#main").scrollTop = 0; break;
     case "liftBack": liftSel = null; render(); break;
@@ -1998,13 +2163,14 @@ document.addEventListener("click", e => {
     case "liftRename": { const l = liftById(id); if (l) openForm("Edit exercise", [{ k: "name", label: "Exercise name", req: true }, { k: "cat", label: "Section", type: "select", opts: CAT_OPTS }], { name: l.name, cat: liftCat(l) }, v => { if (v.name) l.name = v.name; l.cat = v.cat; save("lifts"); render(); }); break; }
     case "liftLog": { const l = liftById(id); if (l) liftSetForm(l); break; }
     case "liftEditSet": { const l = liftById(id), e = l && l.entries.find(x => x.id === el.dataset.e); if (e) liftSetForm(l, e); break; }
-    case "liftDelete": { const l = liftById(id); if (l) { openForm(`Delete ${l.name}?`, [], {}, () => {}, () => { S.lifts = S.lifts.filter(x => x !== l); liftSel = null; save("lifts"); render(); }); setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Delete exercise and all sets"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); } break; }
+    case "liftDelete": { const l = liftById(id); if (l) { openForm(`Delete ${l.name}?`, [], {}, () => {}, () => { S.lifts = S.lifts.filter(x => x !== l); liftSel = null; save("lifts"); render(); }); setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Hold to delete exercise and all sets"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); } break; }
     case "bodyEdit": { const b = S.meta.body || (S.meta.body = { weights: [] }), ws = (b.weights || []).slice().sort((a, c) => a.date.localeCompare(c.date)), cur = ws[ws.length - 1];
       openForm("Update body stats", [{ k: "date", label: "Date", type: "date", req: true }, [{ k: "lb", label: "Weight (lb)", type: "number" }, { k: "height", label: "Height (cm)", type: "number" }]], { date: today(), lb: cur ? cur.lb : "", height: b.height || "" },
         v => { if (v.height > 0) b.height = +v.height; if (v.lb > 0) { b.weights = (b.weights || []).filter(w => w.date !== v.date); b.weights.push({ date: v.date, lb: +v.lb }); } save("meta"); render(); });
       setTimeout(() => document.querySelectorAll(".sheet input[type=number]").forEach(i => { i.step = "any"; i.inputMode = "decimal"; })); break; }
     case "signOut": if (unsub) unsub(); firebase.auth().signOut(); try { localStorage.removeItem("aurum-cache"); } catch (e) {} location.reload(); break;
-    case "toggleTodo": { const d = el.dataset.d, allDone = () => { const l = visibleTodos(d); return l.length > 0 && l.every(x => x.done); };
+    case "toggleTodo": popSel = `.check[data-act="toggleTodo"][data-id="${id}"]`;
+    { const d = el.dataset.d, allDone = () => { const l = visibleTodos(d); return l.length > 0 && l.every(x => x.done); };
       const before = allDone(), t = todosFor(d).find(x => x.id === id); if (t) { t.done = !t.done; save("todos"); render(); if (!before && allDone() && d === today()) celebrate(); } break; }
     case "delTodo": { const l = todosFor(el.dataset.d), it = l.find(x => x.id === id); if (it && it.daily) it.hidden = true; else S.todos[el.dataset.d] = l.filter(x => x.id !== id); save("todos"); render(); break; }
     case "delDaily": S.meta.dailyTasks = dailyList().filter(x => x.id !== id); for (const k in S.todos) S.todos[k] = S.todos[k].filter(t => !(t.daily && t.id.startsWith(`daily-${id}-`) && k >= today() && !t.done)); save("meta", "todos"); render(); break;
@@ -2018,7 +2184,7 @@ document.addEventListener("click", e => {
     case "addBlock": crud("schedule", () => F.block(), "New schedule block", null, { day: el.dataset.day ?? dow(today()), remind: "yes" }); break;
     case "editBlock": { const bl = S.schedule.find(x => x.id === id); if (bl) crud("schedule", () => F.block(), "", Object.assign(bl, { remind: remindOn(bl) ? "yes" : "no" })); break; }
     case "exportLessons": exportLessons(); break;
-    case "gymTab": liftSel = null; gymTab = el.dataset.v; gymCursor = today(); gymSel = null; render(); break;
+    case "gymTab": if (el.dataset.v !== gymTab) buzz(8); liftSel = null; gymTab = el.dataset.v; gymCursor = today(); gymSel = null; render(); break;
     case "gymPick": { if (wentOn(today())) break; const k = el.dataset.v; gymPick.has(k) ? gymPick.delete(k) : gymPick.add(k); render(); break; }
     case "gymLog": if (logGymToday()) render(); break;
     case "pastOpen": openPast(); break;
@@ -2036,24 +2202,25 @@ document.addEventListener("click", e => {
       gymSel = null; render(); break; }
     case "addStudy": openForm(`Add to ${SUBJ[studySubject].name}`, F.study(), {}, v => { S.study.push({ id: uid(), subject: studySubject, ...v, created: today() }); save("study"); render(); }); break;
     case "editStudy": crud("study", () => F.study(), "", S.study.find(x => x.id === id)); break;
-    case "studyTab": studyTab = el.dataset.v; render(); break;
-    case "goalTab": goalTab = el.dataset.v; render(); break;
+    case "studyTab": if (el.dataset.v !== studyTab) buzz(8); studyTab = el.dataset.v; render(); break;
+    case "goalTab": if (el.dataset.v !== goalTab) buzz(8); goalTab = el.dataset.v; render(); break;
     case "goalArea": goalArea = el.dataset.v; render(); break;
     case "addGoal": case "goalIdea": { const idea = a === "goalIdea" ? GOAL_IDEAS[+el.dataset.v] : {};
       openForm("New goal", F.goal(), { area: "personal", ...idea }, v => { if (!v.title) return; S.goals.push({ id: uid(), ...v, steps: [], done: false, created: today() }); goalTab = "active"; goalArea = ""; save("goals"); render(); }); break; }
     case "editGoal": { const g = goalById(id); if (g) openForm("Edit goal", F.goal(), g, v => { Object.assign(g, v); save("goals"); render(); }, () => { S.goals = S.goals.filter(x => x !== g); save("goals"); render(); }); break; }
-    case "goalStep": { const g = goalById(id), st = g && (g.steps || []).find(x => x.id === el.dataset.s); if (st) { st.done = !st.done; save("goals"); render(); } break; }
+    case "goalStep": popSel = `.check[data-act="goalStep"][data-id="${id}"][data-s="${el.dataset.s}"]`;
+    { const g = goalById(id), st = g && (g.steps || []).find(x => x.id === el.dataset.s); if (st) { st.done = !st.done; save("goals"); render(); } break; }
     case "delGoalStep": { const g = goalById(id); if (g) { g.steps = (g.steps || []).filter(x => x.id !== el.dataset.s); save("goals"); render(); } break; }
-    case "goalDone": { const g = goalById(id); if (g) { g.done = !g.done; g.doneOn = g.done ? today() : ""; save("goals"); render(); if (g.done) goalLevelUp(g); } break; }
+    case "goalDone": toggleGoalDone(id); break;
     case "openTimetable": studyTab = "timetable"; studySubject = null; go("study"); break;
     case "ttDay": ttDay = +el.dataset.v; render(); break;
     case "openSubject": studySubject = el.dataset.v || null; render(); $("#main").scrollTop = 0; break;
     case "lockEdit": openForm("Change start date", [{ k: "start", label: "Locked in since", type: "date", req: true }], { start: S.meta.lockedIn ? S.meta.lockedIn.start : today() }, v => { if (v.start > today()) return; S.meta.lockedIn = { ...(S.meta.lockedIn || {}), start: v.start }; save("meta"); render(); }); break;
     case "lockStart": S.meta.lockedIn = { start: today() }; save("meta"); render(); break;
     case "lockReset": { openForm("Reset to day 1?", [], {}, () => {}, () => { const L = lockInfo(); S.meta.lockedIn = { start: today(), best: L ? L.best : 0 }; save("meta"); render(); });
-      setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Reset streak"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); break; }
+      setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Hold to reset streak"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); break; }
     case "clearSample": openForm("Clear all sample data?", [], {}, () => {}, () => { S = { todos: {}, schedule: [], events: [], gym: {}, study: [], goals: S.goals, streaks: [], meta: { sample: false, created: today(), studyV2: true, lockV1: true, schedV1: true, debateV1: true, dailyV1: true, dailyV2: true, dailyV3: true, dailyTasks: S.meta.dailyTasks, dailySince: S.meta.dailySince, lockedIn: S.meta.lockedIn } }; save(...SECTIONS); render(); });
-      setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Clear everything"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); break;
+      setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Hold to clear everything"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); break;
     case "quickAsk": ask(el.dataset.q); break;
     case "clearChat": chat = []; render(); break;
   }
