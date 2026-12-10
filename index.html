@@ -237,18 +237,6 @@ main{overflow-y:auto;padding:28px 32px 40px}
 [data-act="sheetDelete"].holding::before{transform:scaleX(1);transition:transform 1s linear}
 [data-act="sheetDelete"].holding{animation:holdShake .12s linear .55s infinite}
 @keyframes holdShake{25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
-main{padding-bottom:110px!important}
-.fab{position:fixed;right:22px;bottom:28px;z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(180deg,#F5D97A,#C9A227);color:#1E1F22;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.15) inset;cursor:pointer;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
-.fab svg{width:26px;height:26px;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
-.fab.open svg{transform:rotate(135deg)}.fab:active{transform:scale(.9)}
-.fab-dim{position:fixed;inset:0;z-index:58;background:rgba(10,10,12,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
-.fab-dim.open{opacity:1;pointer-events:auto}
-.fab-menu{position:fixed;right:22px;bottom:96px;z-index:59;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
-.fab-menu button{display:flex;align-items:center;gap:10px;border:0;cursor:pointer;padding:10px 16px 10px 12px;border-radius:999px;background:var(--surface);color:var(--ink);font:600 14.5px inherit;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.4);border:1px solid var(--line);opacity:0;transform:translateY(18px) scale(.85);transform-origin:right center;transition:opacity .2s,transform .3s cubic-bezier(.2,1.4,.4,1)}
-.fab-menu button i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 22%,transparent);color:var(--k)}
-.fab-menu button svg{width:17px;height:17px}
-.fab-menu.open{pointer-events:auto}.fab-menu.open button{opacity:1;transform:none}
-@media (max-width:860px){.fab{bottom:calc(86px + env(safe-area-inset-bottom));right:16px}.fab-menu{bottom:calc(154px + env(safe-area-inset-bottom));right:16px}}
 .check{position:relative}
 .check.pop{animation:ckPop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes ckPop{0%{transform:scale(.55)}55%{transform:scale(1.28)}100%{transform:scale(1)}}
@@ -1769,7 +1757,7 @@ function vStreaks() {
         <div class="sk-num" style="font-size:${d >= 1000 ? 30 : d >= 100 ? 36 : 42}px">${d}<small>DAY${d === 1 ? "" : "S"}</small></div></div>
     </div>
     <h2 class="sk-big">${lockSpan(d)} strong.</h2>
-    <p class="sk-since">Since ${DAYS[dow(L.start)]}, ${MON[sd.getMonth()]} ${sd.getDate()}, ${sd.getFullYear()}</p>
+    <p class="sk-since">${d === 0 ? "Day 1 starts tomorrow" : `Since ${DAYS[dow(L.start)]}, ${MON[sd.getMonth()]} ${sd.getDate()}, ${sd.getFullYear()}`}</p>
     <p class="sk-nx">Next: <b>${L.next} days</b> · ${L.next - d} to go · ${fmtDate(L.nextDate)}</p>
   </section>
   <div class="sk-stats"><div class="sk-st"><b>${L.next - d}</b><span>days to next</span></div><div class="sk-st"><b ${nt ? `style="color:${nt[2][1]}"` : ""}>${nt ? nt[1] : "Max"}</b><span>${nt ? `next colour in ${nt[0] - d}d` : "every colour unlocked"}</span></div><div class="sk-st"><b>${toYear[0]}</b><span>${toYear[1]}</span></div></div>
@@ -1777,7 +1765,7 @@ function vStreaks() {
     <div class="sk-ranks">${FTIERS.map((x, i) => `<div class="sk-rk ${i > k ? "sk-lk" : i === k ? "cur" : ""}"><span class="sk-fl" title="${x[1]}">${flameSVG(x[2])}</span><b>${x[0] ? x[0] + "d" : "start"}</b></div>`).join("")}</div></section>
   <section class="card"><div class="card-h"><h2>Milestone road</h2><span class="small muted">${MS.filter(m => m <= d).length} of ${MS.length} hit · best ${L.best}</span></div><div class="sk-road">${road}</div></section>
   </div>
-  <div class="row" style="justify-content:flex-end"><button class="btn ghost sm" data-act="lockEdit">Change start date</button><button class="btn ghost sm" style="color:var(--flame)" data-act="lockReset">Reset to day 1</button></div>`;
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost sm" data-act="lockEdit">Change start date</button><button class="btn ghost sm" style="color:var(--flame)" data-act="lockReset">Reset to day 0</button></div>`;
 }
 function streakLevelUp(m) {
   const k = ftIdx(m), t = FTIERS[k], c = t[2], newColour = t[0] === m;
@@ -1895,28 +1883,6 @@ function toggleGoalDone(id) { const g = goalById(id); if (g) { g.done = !g.done;
     const done = () => { clearTimeout(t); b.classList.remove("holding"); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.removeEventListener(ev, done)); };
     ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, done));
   });
-})();
-(function plusMenu() {
-  const I = { task: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', event: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>', goal: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>', gym: '<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>' };
-  const items = [["gym", "Log workout", "#5BC48C"], ["goal", "Add goal", "#A98BFF"], ["event", "Add event", "#7DD3FC"], ["task", "Add daily task", "#F5D97A"]];
-  const sv = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  const dim = document.createElement("div"), menu = document.createElement("div"), fab = document.createElement("button");
-  dim.className = "fab-dim"; menu.className = "fab-menu"; fab.className = "fab"; fab.setAttribute("aria-label", "Quick add"); fab.setAttribute("aria-expanded", "false");
-  fab.innerHTML = sv('<path d="M12 5v14M5 12h14"/>');
-  menu.innerHTML = items.map(([k, l, c], i) => `<button data-q="${k}" style="--k:${c};transition-delay:${(items.length - 1 - i) * 35}ms"><i>${sv(I[k])}</i>${l}</button>`).join("");
-  document.body.append(dim, menu, fab);
-  const toggle = on => { const o = on ?? !fab.classList.contains("open"); [dim, menu, fab].forEach(x => x.classList.toggle("open", o)); fab.setAttribute("aria-expanded", String(o)); buzz(o ? 10 : 6); };
-  fab.addEventListener("click", () => toggle()); dim.addEventListener("click", () => toggle(false));
-  menu.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; toggle(false); const k = b.dataset.q;
-    setTimeout(() => {
-      if (k === "task") { go("tasks"); setTimeout(() => { const i = document.getElementById("dailyIn"); if (i) { i.scrollIntoView({ block: "center", behavior: "smooth" }); i.focus(); } }, 450); }
-      else if (k === "event") { const x = document.createElement("button"); x.dataset.act = "addEvent"; x.dataset.d = today(); x.hidden = true; document.body.appendChild(x); x.click(); x.remove(); }
-      else if (k === "goal") { if (view !== "goals") go("goals"); setTimeout(() => { const x = document.querySelector('[data-act="addGoal"]'); if (x) x.click(); }, view === "goals" ? 0 : 420); }
-      else if (k === "gym") { gymTab = "today"; go("workouts"); }
-    }, 160);
-  });
-  const sync = () => { const hide = !fbUser || !!sheetHandlers || !!document.getElementById("lvl"); fab.style.display = hide ? "none" : ""; if (hide && fab.classList.contains("open")) toggle(false); };
-  setInterval(sync, 400);
 })();
 /* ---------- swipe between sections and their sub-tabs ---------- */
 let slideDir = "";
@@ -2146,7 +2112,7 @@ document.addEventListener("click", e => {
     case "openSubject": studySubject = el.dataset.v || null; render(); $("#main").scrollTop = 0; break;
     case "lockEdit": openForm("Change start date", [{ k: "start", label: "Locked in since", type: "date", req: true }], { start: S.meta.lockedIn ? S.meta.lockedIn.start : today() }, v => { if (v.start > today()) return; S.meta.lockedIn = { ...(S.meta.lockedIn || {}), start: v.start }; save("meta"); render(); }); break;
     case "lockStart": S.meta.lockedIn = { start: today() }; save("meta"); render(); break;
-    case "lockReset": { openForm("Reset to day 1?", [], {}, () => {}, () => { const L = lockInfo(); S.meta.lockedIn = { start: today(), best: L ? L.best : 0 }; save("meta"); render(); });
+    case "lockReset": { openForm("Reset to day 0?", [], {}, () => {}, () => { const L = lockInfo(); S.meta.lockedIn = { start: addDays(today(), 1), best: L ? L.best : 0 }; save("meta"); render(); });
       setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Hold to reset streak"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); break; }
     case "clearSample": openForm("Clear all sample data?", [], {}, () => {}, () => { S = { todos: {}, schedule: [], events: [], gym: {}, study: [], goals: S.goals, streaks: [], meta: { sample: false, created: today(), studyV2: true, lockV1: true, schedV1: true, debateV1: true, dailyV1: true, dailyV2: true, dailyV3: true, dailyTasks: S.meta.dailyTasks, dailySince: S.meta.dailySince, lockedIn: S.meta.lockedIn } }; save(...SECTIONS); render(); });
       setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Hold to clear everything"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); break;
