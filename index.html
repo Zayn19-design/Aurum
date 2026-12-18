@@ -1022,6 +1022,57 @@ span.switch{display:inline-block}
 .sk-nd[aria-pressed="true"]{outline:2px solid var(--c-head);outline-offset:2px}
 @media (max-width:860px){.subj{min-height:136px}}
 .exam-list .examcd-row .grow{font-size:var(--fs-md)}
+
+/* workout summary v2 */
+.ws-s{overflow-y:auto;overflow-x:hidden;justify-content:flex-start}
+.ws-in{margin:auto 0;width:100%;display:flex;flex-direction:column;gap:var(--sp-4);padding:4px 0}
+.ws-s.active>*{animation:none}
+.ws-s.active .ws-in>*{animation:wsIn .55s var(--ease-out) both}
+.ws-s.active .ws-in>:nth-child(2){animation-delay:.08s}.ws-s.active .ws-in>:nth-child(3){animation-delay:.18s}.ws-s.active .ws-in>:nth-child(4){animation-delay:.28s}.ws-s.active .ws-in>:nth-child(5){animation-delay:.38s}
+.ws-stage{cursor:default}
+.ws-nav{gap:var(--sp-3)}
+.ws-cont{flex:1;min-height:52px;font-size:var(--fs-lg)}
+.ws-lifts{display:flex;flex-direction:column;gap:var(--sp-2)}
+.ws-lift{display:flex;flex-direction:column;gap:6px;width:100%;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--c-line);background:var(--c-surface);color:var(--c-text);text-align:left;cursor:pointer;font:inherit}
+.ws-lift[aria-expanded="true"]{border-color:var(--c-gold-line)}
+.ws-lift-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);font-size:var(--fs-lg);font-weight:var(--fw-semibold)}
+.ws-lift-h b{color:var(--c-gold);font-weight:var(--fw-bold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ws-lift-h b.flat{color:var(--c-text-3);font-weight:var(--fw-semibold)}
+.ws-lift-bar{display:flex;height:10px;border-radius:var(--r-full);background:var(--c-raised);overflow:hidden}
+.ws-lift-bar i{display:block;height:100%;background:var(--c-gold-muted);opacity:.55}
+.ws-lift-bar u{display:block;height:100%;background:var(--c-gold);transform-origin:left;animation:wsGrow .9s var(--ease-out) .35s both}
+.ws-lift-s{font-size:var(--fs-sm);color:var(--c-text-2);font-variant-numeric:tabular-nums}
+.ws-lift-x{display:none;gap:5px;align-items:flex-end;height:74px;padding-top:18px;margin-top:4px;border-bottom:1px solid var(--c-line-strong)}
+.ws-lift[aria-expanded="true"] .ws-lift-x{display:flex}
+.ws-lift-x span{flex:1;max-width:40px;position:relative;height:100%;display:flex;align-items:flex-end;min-width:0}
+.ws-lift-x span i{display:block;width:100%;border-radius:4px 4px 1px 1px;background:var(--c-gold-muted)}
+.ws-lift-x span:last-child i{background:var(--c-gold)}
+.ws-lift-x span em{position:absolute;left:-6px;right:-6px;text-align:center;font-style:normal;font-size:10px;font-weight:var(--fw-bold);color:var(--c-text);margin-bottom:2px;font-variant-numeric:tabular-nums}
+.ws-lift-d{display:none;font-size:var(--fs-xs);color:var(--c-text-3)}
+.ws-lift[aria-expanded="true"] .ws-lift-d{display:block}
+/* final printed summary */
+.ws-print{border:1px solid var(--c-gold-line);border-radius:var(--r-lg);background:var(--c-surface);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.wp-h{display:flex;align-items:center;gap:10px}
+.wp-h .ws-gem{width:28px;height:28px}
+.wp-h b{display:block;color:var(--c-head);font-size:var(--fs-md)}
+.wp-h span{font-size:var(--fs-xs);color:var(--c-text-2);font-variant-numeric:tabular-nums}
+.wp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--c-line);border:1px solid var(--c-line);border-radius:10px;overflow:hidden}
+.wp-grid div{background:var(--c-bg-2);padding:8px 6px;text-align:center}
+.wp-grid b{display:block;font-size:20px;font-weight:var(--fw-bold);color:var(--c-head);line-height:1.1;font-variant-numeric:tabular-nums}
+.wp-grid span{font-size:10px;color:var(--c-text-2);line-height:1.2;display:block}
+.wp-sec{font-size:var(--fs-2xs);font-weight:var(--fw-semibold);color:var(--c-gold);margin:2px 0 -4px}
+.wp-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:var(--fs-sm);padding-top:8px;border-top:1px dashed var(--c-line-strong)}
+.wp-row.first{border-top:0;padding-top:0}
+.wp-row span{color:var(--c-text-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wp-row b{color:var(--c-text);font-weight:var(--fw-semibold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wp-row b em{font-style:normal;color:var(--c-gold);margin-left:6px}
+.wp-foot{display:flex;align-items:center;gap:10px;padding-top:10px;border-top:1px dashed var(--c-line-strong)}
+.wp-foot .ws-dude{width:34px;height:34px;flex:none}
+.wp-foot b{display:block;color:var(--c-head);font-size:var(--fs-sm)}
+.wp-foot span{font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:14px;color:var(--c-text-2)}
+.ws-s .ws-end{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.ws-end .btn{flex:1}
+@media (max-height:700px){.ws-print{gap:8px;padding:12px 14px}.wp-grid b{font-size:18px}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2560,7 +2611,8 @@ function workoutSummary(data, from, to, now) {
     if (top === -Infinity) top = null;
     inR.forEach(e => { if (top !== null && e.weight > top) prs.push({ id: l.id, name: l.name, date: e.date, w: e.weight, r: e.reps, up: e.weight - top }); if (top === null || e.weight > top) top = e.weight; });
     const heavy = inR.reduce((m, e) => e.weight > m.weight ? e : m, inR[0]);
-    perLift.push({ id: l.id, name: l.name, sets: inR.length, days: new Set(inR.map(e => e.date)).size, heavy, gain: heavy.weight - base });
+    const byDate = {}; inR.forEach(e => { if (!byDate[e.date] || e.weight > byDate[e.date].weight) byDate[e.date] = e; });
+    perLift.push({ id: l.id, name: l.name, sets: inR.length, days: new Set(inR.map(e => e.date)).size, heavy, base, gain: heavy.weight - base, series: Object.keys(byDate).sort().map(d => ({ d, w: byDate[d].weight, r: byDate[d].reps })) });
   });
   prs.sort((a, b) => b.date.localeCompare(a.date));
   const gains = perLift.filter(x => x.gain > 0).sort((a, b) => b.gain - a.gain);
@@ -2570,12 +2622,11 @@ function workoutSummary(data, from, to, now) {
   const miles = [];
   if (allDays[0] && allDays[0] >= from && allDays[0] <= to) miles.push({ kind: "first", date: allDays[0] });
   [10, 25, 50, 75, 100, 150, 200, 250, 300, 365, 500, 750, 1000].forEach(th => { const d = allDays[th - 1]; if (d && d >= from && d <= to) miles.push({ kind: "count", n: th, date: d }); });
-  if (prs.length) miles.push({ kind: "pr", n: prs.length, date: prs[0].date });
   goals.forEach(g => { if (g.done && g.area === "fitness" && g.doneOn && g.doneOn >= from && g.doneOn <= to) miles.push({ kind: "goal", title: g.title, date: g.doneOn }); });
   return { empty: false, from, to, first, effFrom, span, n, perWeek: span > 0 ? n / (span / 7) : 0, prev, weeks, bestWeek, longestRun: best, groups, prs, gains, mostLogged, perLift, totalSets: perLift.reduce((a, x) => a + x.sets, 0), monthly, miles };
 }
 /* ---------- workout summary: screens ---------- */
-const WS_RANGES = [["month", "This month"], ["last", "Last month"], ["3m", "Last 3 months"], ["6m", "Last 6 months"], ["year", "This year"], ["all", "All time"]];
+const WS_RANGES = [["month", "This month"], ["3m", "Last 3 months"], ["year", "This year"], ["all", "All time"]];
 let wsKey = "month";
 function wsRange(k) {
   const t = today(), y = +t.slice(0, 4), m = +t.slice(5, 7) - 1, ms = (yy, mm) => ymd(new Date(yy, mm, 1)), me = (yy, mm) => ymd(new Date(yy, mm + 1, 0));
@@ -2585,7 +2636,13 @@ function wsRange(k) {
 const wsLabel = k => (WS_RANGES.find(r => r[0] === k) || WS_RANGES[0])[1];
 const wsGet = k => { const [a, b] = wsRange(k); return workoutSummary({ gym: S.gym, lifts: S.lifts, goals: S.goals }, a, b, today()); };
 const wsGem = `<svg class="ws-gem" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M18 3l15 15-15 15L3 18z"/><path d="M18 10l8 8-8 8-8-8z" opacity=".55"/></svg>`;
-const wsEntry = () => `<button class="ws-entry" data-act="goGym" data-v="summary">${wsGem}<span class="grow"><b>Zayn's workout summary</b><span class="small muted">Your training story, built from your own logs</span></span><span class="muted" style="display:grid">${ic("chevR")}</span></button>`;
+const wsEntry = () => `<button class="ws-entry" data-act="wsMenu" aria-haspopup="dialog">${wsGem}<span class="grow"><b>Summary</b><span class="small muted">Zayn's workout summary · pick a period</span></span><span class="muted" style="display:grid">${ic("chevR")}</span></button>`;
+function wsMenu() {
+  const md = s => `${MON[parseYMD(s).getMonth()]} ${parseYMD(s).getDate()}`;
+  $("#sheetRoot").innerHTML = `<div class="overlay" data-act="closeSheet"><div class="sheet more-sheet" role="dialog" aria-modal="true" aria-label="Workout summary"><div><h2>Zayn's workout summary</h2><p class="small muted" style="margin:4px 0 0">Which period do you want to see?</p></div>
+    <div class="more-list">${WS_RANGES.map(([k, l]) => { const s = wsGet(k), n = s.empty ? 0 : s.n; return `<button class="more-row" data-act="wsOpen" data-v="${k}"><span class="more-ic">${wsGem.replace('class="ws-gem"', 'class="ws-gem" style="width:22px;height:22px"')}</span><span class="grow"><b>${l}</b><span class="small muted num">${md(s.from)} – ${md(s.to)} · ${n} gym day${n === 1 ? "" : "s"}</span></span><span class="muted" style="display:grid">${ic("chevR")}</span></button>`; }).join("")}</div></div></div>`;
+  sheetHandlers = { fields: [], onSave() {}, onDelete: null };
+}
 const wsCmp = s => !s.prev ? `No earlier records to compare with yet.` : s.n === s.prev.n ? `The same as the ${s.prev.len} days before.` : `<b>${Math.abs(s.n - s.prev.n)} ${s.n > s.prev.n ? "more" : "fewer"}</b> than the ${s.prev.len} days before (${s.prev.n}).`;
 const wsHeat = s => `<div class="hm" role="img" aria-label="Calendar of gym days">${s.weeks.map(w => w.days.map(x => `<i class="${!x.known ? "na" : x.went ? "on" : ""}" title="${fmtDate(x.d)}"></i>`).join("")).join("")}</div>`;
 const wsMonths = s => `<div class="wsm">${(() => { const mx = Math.max(1, ...s.monthly.map(x => x.n)); return s.monthly.map(x => `<div><i style="height:${x.n / mx * 100}%"></i><span style="bottom:${x.n / mx * 100}%">${x.n}</span></div>`).join(""); })()}</div><div class="wsm-x">${s.monthly.map(x => `<span>${MON[+x.key.slice(5) - 1]}${x.partial ? "*" : ""}</span>`).join("")}</div>`;
@@ -2610,43 +2667,55 @@ IC.play = '<path d="M7 5l12 7-12 7z"/>';
 let wsI = 0, wsN = 0;
 function wsPlay() {
   const s = wsGet(wsKey); if (s.empty || !s.n) return;
-  const L = lockInfo(), per = wsLabel(wsKey).toLowerCase(), scr = [];
+  const L = lockInfo(), scr = [], num = w => (+w).toLocaleString(undefined, { maximumFractionDigits: 1 });
   scr.push(`<svg class="ws-geo" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M100 8l92 92-92 92L8 100z"/><path pathLength="1" d="M100 38l62 62-62 62-62-62z"/><path pathLength="1" d="M100 68l32 32-32 32-32-32z"/></svg>
-    <p class="ws-k">Zayn's workout summary</p><h2 class="ws-h">${wsLabel(wsKey)}</h2><p class="ws-p num">${fmtLong(s.from)} – ${fmtLong(s.to)}</p><p class="ws-note">Tap to begin</p>`);
+    <p class="ws-k">Zayn's workout summary</p><h2 class="ws-h">${wsLabel(wsKey)}</h2><p class="ws-p num">${fmtLong(s.from)} – ${fmtLong(s.to)}</p>`);
   scr.push(`<p class="ws-k">Showing up</p><p class="ws-big">${s.n}</p><h2 class="ws-h">gym day${s.n === 1 ? "" : "s"}, Zayn.</h2><p class="ws-p">${wsCmp(s)}</p>`);
   scr.push(`<p class="ws-k">Consistency</p><h2 class="ws-h">About <em>${s.perWeek.toFixed(1)}</em> days a week.</h2>${wsHeat(s)}<p class="ws-p">Your best week had <b>${s.bestWeek} gym day${s.bestWeek === 1 ? "" : "s"}</b>${s.longestRun > 1 ? `, and your longest run was <b>${s.longestRun} days in a row</b>` : ""}. Gold squares are gym days. The rest are rest days.</p>`);
   if (s.groups.length) { const mx = s.groups[0].n, topG = s.groups.filter(g => g.n === mx).map(g => GNAME[g.k] || g.k);
     scr.push(`<p class="ws-k">What you trained</p><h2 class="ws-h">${topG.length > 2 ? `${topG.slice(0, -1).join(", ")} and ${topG[topG.length - 1]} tied` : topG.join(" and ") + (topG.length > 1 ? " tied" : " led the way")}.</h2><div class="ws-bars">${s.groups.slice(0, 6).map(g => `<div class="ws-bar" style="--g:${GCOL[g.k] || "var(--c-gold)"}"><span>${GNAME[g.k] || g.k}</span><div><i style="width:${g.n / mx * 100}%"></i></div><b>${g.n}</b></div>`).join("")}</div><p class="ws-note">Numbers are logged gym days that included each muscle group, not sets.</p>`); }
-  if (s.prs.length || s.gains.length) { const rows = s.prs.length ? Object.values(s.prs.reduce((o, p) => { if (!o[p.id] || p.w > o[p.id].w) o[p.id] = p; return o; }, {})).sort((a, b) => b.w - a.w).slice(0, 4).map(p => `<div class="ws-li"><span>${esc(p.name)}<small>${fmtDate(p.date)}</small></span><b>${lb(p.w)} × ${p.r}</b></div>`) : s.gains.slice(0, 4).map(x => `<div class="ws-li"><span>${esc(x.name)}<small>up ${lb(x.gain)} in this period</small></span><b>${lb(x.heavy.weight)} × ${x.heavy.reps}</b></div>`);
-    scr.push(`<p class="ws-k">Your strongest lifts</p><h2 class="ws-h">${s.prs.length ? `<em>${s.prs.length}</em> new personal record${s.prs.length === 1 ? "" : "s"}.` : "Heavier than when you started."}</h2><div class="ws-list">${rows.join("")}</div><p class="ws-note">These are sets you actually logged, in lb. Nothing here is estimated.</p>`); }
+  const lifts = s.perLift.slice().sort((a, b) => b.gain - a.gain || b.sets - a.sets);
+  if (lifts.length) { const up = lifts.filter(x => x.gain > 0).length;
+    scr.push(`<p class="ws-k">Your lifts</p><h2 class="ws-h">${up ? `<em>${up}</em> lift${up === 1 ? "" : "s"} went up.` : "Your lifts held steady."}</h2>
+      <div class="ws-lifts">${lifts.slice(0, 5).map(x => { const mxs = Math.max(...x.series.map(p => p.w)), from = x.gain > 0 ? x.base : x.heavy.weight;
+        return `<button class="ws-lift" data-ws-lift="1" aria-expanded="false"><span class="ws-lift-h"><span>${esc(x.name)}</span><b class="${x.gain > 0 ? "" : "flat"}">${x.gain > 0 ? `+${lb(x.gain)}` : "no change"}</b></span>
+          <span class="ws-lift-bar"><i style="width:${from / x.heavy.weight * 100}%"></i>${x.gain > 0 ? `<u style="width:${x.gain / x.heavy.weight * 100}%"></u>` : ""}</span>
+          <span class="ws-lift-s">${x.gain > 0 ? `${num(x.base)} lb → ${num(x.heavy.weight)} lb × ${x.heavy.reps}` : `${lb(x.heavy.weight)} × ${x.heavy.reps}`} · ${x.sets} set${x.sets === 1 ? "" : "s"}</span>
+          <span class="ws-lift-x" aria-hidden="true">${x.series.slice(-8).map(p => `<span><i style="height:${p.w / mxs * 100}%"></i><em style="bottom:${p.w / mxs * 100}%">${num(p.w)}</em></span>`).join("")}</span>
+          <span class="ws-lift-d">Heaviest set on each day you logged it${x.series.length > 8 ? " (last 8 days)" : ""}: ${fmtDate(x.series[Math.max(0, x.series.length - 8)].d)} to ${fmtDate(x.series[x.series.length - 1].d)}</span></button>`; }).join("")}</div>
+      <p class="ws-note">Tap a lift to see it day by day. The gold part is what you added${s.from > s.first ? " over your heaviest set before this period" : " since your first logged set"}. All weights are sets you logged, in lb.</p>`); }
   if (s.mostLogged) scr.push(`<p class="ws-k">Your most logged exercise</p><h2 class="ws-h">${esc(s.mostLogged.name)}</h2><p class="ws-big">${s.mostLogged.sets}<small>sets</small></p><p class="ws-p">Logged on <b>${s.mostLogged.days} day${s.mostLogged.days === 1 ? "" : "s"}</b>, more than any other exercise in this period.</p>`);
-  if (s.monthly.length > 1) { const hi = s.monthly.reduce((m, x) => x.n > m.n ? x : m, s.monthly[0]);
-    scr.push(`<p class="ws-k">The journey</p><h2 class="ws-h">Month by month.</h2>${wsMonths(s)}<p class="ws-p"><b>${MON[+hi.key.slice(5) - 1]}</b> was your busiest month with <b>${hi.n} gym days</b>.${s.monthly.some(x => x.partial) ? " Months marked * are only partly inside this period." : ""}</p>`); }
+  const hi = s.monthly.length > 1 ? s.monthly.reduce((m, x) => x.n > m.n ? x : m, s.monthly[0]) : null;
+  if (hi) scr.push(`<p class="ws-k">The journey</p><h2 class="ws-h">Month by month.</h2>${wsMonths(s)}<p class="ws-p"><b>${MON[+hi.key.slice(5) - 1]}</b> was your busiest month with <b>${hi.n} gym days</b>.${s.monthly.some(x => x.partial) ? " Months marked * are only partly inside this period." : ""}</p>`);
   if (s.miles.length) scr.push(`<p class="ws-k">Milestones</p><h2 class="ws-h">You earned ${s.miles.length === 1 ? "this" : "these"}.</h2><div class="ws-list">${s.miles.slice(0, 5).map(m => { const [a, b] = wsMile(m); return `<div class="ws-li"><span>${a}<small>${b}</small></span></div>`; }).join("")}</div>`);
-  const hl = [`${s.n} gym day${s.n === 1 ? "" : "s"}`, s.prs.length ? `${s.prs.length} personal record${s.prs.length === 1 ? "" : "s"}` : "", s.bestWeek > 1 ? `a ${s.bestWeek}-day best week` : ""].filter(Boolean);
-  scr.push(`<i class="ws-line" aria-hidden="true"></i><h2 class="ws-h">${L && L.days > 0 ? `Day <em>${L.days}</em>. Still locked in, Zayn.` : "Keep it pushing, Zayn."}</h2><p class="ws-p">${per[0].toUpperCase() + per.slice(1)}: <b>${hl.join("</b>, <b>")}</b>.</p>
-    <div class="ws-sign">${SALUTE_DUDE.replace('class="lv-dude"', 'class="lv-dude ws-dude"')}<p class="ws-verse">I can do all things through Christ who gives me strength.<small>Philippians 4:13</small></p></div>
-    <div class="row" data-ws-stop="1"><button class="btn primary" data-ws="close">See the full summary</button><button class="btn" data-ws="replay">${ic("history")}Replay</button></div>`);
+  // the printed summary: everything on one small card
+  const top3 = s.groups.slice(0, 3).map(g => `${GNAME[g.k] || g.k} ${g.n}`).join(" · "), gl = lifts.filter(x => x.gain > 0).slice(0, 4);
+  scr.push(`<div class="ws-print"><div class="wp-h">${wsGem}<div><b>Zayn's workout summary</b><span>${wsLabel(wsKey)} · ${fmtLong(s.from)} – ${fmtLong(s.to)}</span></div></div>
+      <div class="wp-grid"><div><b>${s.n}</b><span>gym days</span></div><div><b>${s.perWeek.toFixed(1)}</b><span>a week</span></div><div><b>${s.bestWeek}</b><span>best week</span></div><div><b>${s.longestRun}</b><span>in a row</span></div></div>
+      ${top3 ? `<div class="wp-row first"><span>Most trained</span><b>${top3}</b></div>` : ""}
+      ${s.mostLogged ? `<div class="wp-row"><span>Most logged lift</span><b>${esc(s.mostLogged.name)} · ${s.mostLogged.sets} sets</b></div>` : ""}
+      ${hi ? `<div class="wp-row"><span>Busiest month</span><b>${MON[+hi.key.slice(5) - 1]} · ${hi.n} days</b></div>` : ""}
+      ${gl.length ? `<p class="wp-sec">Lifts that went up</p>${gl.map(x => `<div class="wp-row"><span>${esc(x.name)}</span><b>${num(x.base)} → ${num(x.heavy.weight)} lb<em>+${num(x.gain)}</em></b></div>`).join("")}` : ""}
+      <div class="wp-foot">${SALUTE_DUDE.replace('class="lv-dude"', 'class="lv-dude ws-dude"')}<div><b>${L && L.days > 0 ? `Day ${L.days}. Still locked in, Zayn.` : "Keep it pushing, Zayn."}</b><span>Philippians 4:13</span></div></div></div>
+    <div class="ws-end"><button class="btn primary" data-ws="close">Done</button><button class="btn" data-ws="replay">${ic("history")}Replay</button><button class="btn" data-ws="full">Full details</button></div>`);
   wsN = scr.length; wsI = 0;
-  const el = document.createElement("div"); el.className = "ws"; el.id = "ws"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Zayn's workout summary story");
+  const el = document.createElement("div"); el.className = "ws"; el.id = "ws"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Zayn's workout summary");
   el.innerHTML = `<div class="ws-top"><div class="ws-prog" aria-hidden="true">${scr.map(() => "<i></i>").join("")}</div><button class="btn ghost icon sm" data-ws="close" aria-label="Close">${ic("x")}</button></div>
-    <div class="ws-stage">${scr.map(h => `<section class="ws-s">${h}</section>`).join("")}</div>
-    <div class="ws-nav"><button class="btn ghost icon" data-ws="prev" aria-label="Previous">${ic("chevL")}</button><span class="small num" id="wsCount" aria-live="polite"></span><button class="btn ghost icon" data-ws="next" aria-label="Next">${ic("chevR")}</button></div>`;
+    <div class="ws-stage">${scr.map(h => `<section class="ws-s"><div class="ws-in">${h}</div></section>`).join("")}</div>
+    <div class="ws-nav"><button class="btn ghost" data-ws="prev">Back</button><button class="btn primary ws-cont" data-ws="next">Continue</button></div>`;
   const old = document.getElementById("ws"); if (old) old.remove();
   document.body.appendChild(el);
-  const show = i => { wsI = Math.max(0, Math.min(wsN - 1, i)); el.querySelectorAll(".ws-s").forEach((x, k) => x.classList.toggle("active", k === wsI)); el.querySelectorAll(".ws-prog i").forEach((x, k) => x.classList.toggle("on", k <= wsI)); el.querySelector("#wsCount").textContent = `${wsI + 1} of ${wsN}`; el.querySelector('[data-ws="prev"]').disabled = wsI === 0; el.querySelector('[data-ws="next"]').disabled = wsI === wsN - 1; };
+  const nav = el.querySelector(".ws-nav"), cont = el.querySelector(".ws-cont"), back = el.querySelector('[data-ws="prev"]');
+  const show = i => { wsI = Math.max(0, Math.min(wsN - 1, i)); el.querySelectorAll(".ws-s").forEach((x, k) => { x.classList.toggle("active", k === wsI); if (k === wsI) x.scrollTop = 0; }); el.querySelectorAll(".ws-prog i").forEach((x, k) => x.classList.toggle("on", k <= wsI));
+    nav.hidden = wsI === wsN - 1; back.style.visibility = wsI === 0 ? "hidden" : ""; cont.textContent = wsI === 0 ? "Start" : wsI === wsN - 2 ? "See my summary" : "Continue"; };
   const close = () => { el.remove(); document.removeEventListener("keydown", key); };
-  const key = e => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight" || e.key === " ") show(wsI + 1); else if (e.key === "ArrowLeft") show(wsI - 1); };
+  const key = e => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight") show(wsI + 1); else if (e.key === "ArrowLeft") show(wsI - 1); };
   document.addEventListener("keydown", key);
-  let sx = null;
-  el.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
-  el.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { el.dataset.swiped = "1"; show(wsI + (dx < 0 ? 1 : -1)); setTimeout(() => delete el.dataset.swiped, 350); } }, { passive: true });
   el.addEventListener("click", e => {
-    if (el.dataset.swiped) return;
-    const b = e.target.closest("[data-ws]");
-    if (b) { const a = b.dataset.ws; if (a === "close") close(); else if (a === "replay") show(0); else show(wsI + (a === "next" ? 1 : -1)); return; }
-    if (e.target.closest("[data-ws-stop]")) return;
-    const st = e.target.closest(".ws-stage"); if (!st) return; const r = st.getBoundingClientRect(); show(wsI + (e.clientX - r.left < r.width * 0.3 ? -1 : 1));
+    const lf = e.target.closest("[data-ws-lift]");
+    if (lf) { const on = lf.getAttribute("aria-expanded") === "true"; el.querySelectorAll("[data-ws-lift]").forEach(x => x.setAttribute("aria-expanded", "false")); lf.setAttribute("aria-expanded", String(!on)); if (!on) { buzz(6); lf.scrollIntoView({ block: "nearest" }); } return; }
+    const b = e.target.closest("[data-ws]"); if (!b) return; const a = b.dataset.ws;
+    if (a === "close") close(); else if (a === "replay") show(0); else if (a === "full") { close(); gymTab = "summary"; liftSel = null; view = "workouts"; render(); $("#main").scrollTop = 0; } else { show(wsI + (a === "next" ? 1 : -1)); buzz(6); }
   });
   show(0); buzz(8);
 }
@@ -2853,6 +2922,8 @@ document.addEventListener("click", e => {
     case "skMs": skSel = skSel === +el.dataset.v ? null : +el.dataset.v; render(); break;
     case "wsKey": wsKey = el.dataset.v; render(); break;
     case "wsPlay": wsPlay(); break;
+    case "wsMenu": wsMenu(); buzz(6); break;
+    case "wsOpen": { const s = wsGet(el.dataset.v); closeSheet(); if (s.empty || !s.n) { toast("No gym days logged in that period yet"); break; } wsKey = el.dataset.v; wsPlay(); break; }
     case "goTasks": taskDate = today(); go("tasks"); break;
     case "goGym": liftSel = null; gymTab = el.dataset.v; gymCursor = today(); gymSel = null; if (gymTab === "freq") gymFreq = "year"; go("workouts"); break;
     case "openTT": studySubject = null; studyTab = "timetable"; ttDay = +el.dataset.v || null; go("study"); break;
