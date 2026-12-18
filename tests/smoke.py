@@ -110,7 +110,10 @@ with sync_playwright() as pw:
     q, _ = open_app(cache=False); q.clock.fast_forward(11000); q.wait_for_timeout(200)
     check("new device with no connection: clear message and a Try again button", ev(q, "[document.querySelector('h1').textContent, !!document.querySelector('[data-act=reload]')]") == ["Can't reach your data", True])
     # --- keyboard and focus ---
-    d, de = open_app(1366, 900, mobile=False); d.focus("#rail [data-v=events]"); d.keyboard.press("Enter"); d.wait_for_timeout(100)
+    d, de = open_app(1366, 900, mobile=False)
+    ev(d, "S.goals = [{id:'zz',title:'Bench 225 lbs',area:'fitness',done:false,steps:[165,185,200,225].map((t,i)=>({id:'q'+i,text:String(t),done:false}))}]; goalTab='active'; goalArea=''; view='goals'; goalOpen.add('zz'); render()"); d.wait_for_timeout(150)
+    check("desktop: every pathway medallion is its normal size", ev(d, "[...document.querySelectorAll('.rd-n:not(.final)')].every(e => Math.round(e.getBoundingClientRect().width) === 58 && Math.round(e.getBoundingClientRect().height) === 58)"))
+    d.focus("#rail [data-v=events]"); d.keyboard.press("Enter"); d.wait_for_timeout(100)
     d.focus("[data-act=addEvent]"); d.keyboard.press("Enter"); d.wait_for_timeout(100); inside = ev(d, "document.querySelector('.sheet').contains(document.activeElement)")
     for _ in range(14): d.keyboard.press("Tab")
     trapped = ev(d, "document.querySelector('.sheet').contains(document.activeElement)"); d.keyboard.press("Escape"); d.wait_for_timeout(100)
