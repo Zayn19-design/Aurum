@@ -1073,6 +1073,35 @@ span.switch{display:inline-block}
 .ws-s .ws-end{display:flex;gap:var(--sp-2);flex-wrap:wrap}
 .ws-end .btn{flex:1}
 @media (max-height:700px){.ws-print{gap:8px;padding:12px 14px}.wp-grid b{font-size:18px}}
+
+/* summary v3: lift pillars */
+.wl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+.wl{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--r-md);border:1px solid var(--c-line);background:var(--c-surface);color:var(--c-text);text-align:left;font:inherit;min-width:0}
+button.wl{cursor:pointer}
+.wl[aria-expanded="true"]{grid-column:1/-1;border-color:color-mix(in srgb,var(--c-sky) 45%,var(--c-line))}
+.wl-h{display:flex;flex-direction:column;gap:1px;font-weight:var(--fw-semibold);font-size:var(--fs-md);line-height:1.25;min-width:0}
+.wl.wide .wl-h{flex-direction:row;justify-content:space-between;align-items:baseline;gap:var(--sp-3);font-size:var(--fs-lg)}
+.wl-h b{font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wl-h b.up{color:var(--c-sky)}.wl-h b.down{color:var(--c-error)}.wl-h b.flat{color:var(--c-text-3);font-weight:var(--fw-semibold)}
+.wl-pil{display:flex;gap:10px;align-items:flex-end;height:118px}
+.wl-m{display:flex;gap:4px;align-items:flex-end;height:128px}
+.wl-p{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-width:0}
+.wl-pil .wl-p{max-width:64px}
+.wl-p em{font-style:normal;font-size:var(--fs-xs);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wl-p i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--c-raised-hi);min-height:3px;transform-origin:bottom;flex:none}
+.wl-p small{font-size:10px;color:var(--c-text-2);white-space:nowrap}
+.wl-p u{text-decoration:none;font-size:10px;font-weight:var(--fw-semibold);color:var(--c-text);font-variant-numeric:tabular-nums}
+.wl-p.up i{background:var(--c-sky)}.wl-p.up em{color:var(--c-sky)}
+.wl-p.down i{background:var(--c-error)}.wl-p.down em{color:var(--c-error)}
+.wl-p.none i{background:none;min-height:0}.wl-p.none u{color:var(--c-text-3)}
+.ws-s.active .wl-p.up i,.ws-s.active .wl-p.down i{animation:wlRise 1.3s var(--ease-out) .45s both}
+.ws-s.active .wl-p i{animation:wlRise .6s var(--ease-out) .2s both}
+@keyframes wlRise{from{transform:scaleY(0)}}
+.wl .ws-lift-x{display:none}.wl[aria-expanded="true"] .ws-lift-x{display:flex}
+.wl .ws-lift-x span:last-child i{background:var(--c-sky)}
+.wl .ws-lift-d{display:none}.wl[aria-expanded="true"] .ws-lift-d{display:block}
+.wp-row b em.down{color:var(--c-error)}
+.wp-row b em{color:var(--c-sky)}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2096,15 +2125,6 @@ function liftSetForm(l, e) {
   setTimeout(() => document.querySelectorAll(".sheet input[type=number]").forEach(i => { i.step = "any"; i.min = "0"; i.inputMode = "decimal"; }));
 }
 
-/* study records live in the same list as notes, told apart by `kind`: topic, paper (past paper), mistake, session */
-const TSTATES = [["new", "Not started"], ["learning", "Learning"], ["revising", "Revising"], ["confident", "Confident"]];
-const TCOL = { new: "var(--c-text-3)", learning: "var(--c-sky)", revising: "var(--c-gold)", confident: "var(--c-success)" };
-const PCOL_P = { 1: "var(--c-gold)", 2: "var(--c-sky)", 3: "var(--c-violet)" };
-const stOf = (k, kind) => S.study.filter(m => m.kind === kind && (!k || m.subject === k));
-const pctOf = p => p.total > 0 ? Math.round(p.marks / p.total * 100) : null;
-const minsLabel = n => n >= 60 ? `${Math.floor(n / 60)}h${n % 60 ? " " + (n % 60) + "m" : ""}` : `${n}m`;
-let studyMk = "", studyMs = "open";
-const mistakeRow = (m, showSubj) => `<div class="item" style="align-items:flex-start"><button class="check ${m.reviewed ? "on" : ""}" data-act="mistakeToggle" data-id="${m.id}" aria-label="Mark ${esc(m.title)} ${m.reviewed ? "to review again" : "reviewed"}"></button><span class="grow" data-act="studyItem" data-k="mistake" data-id="${m.id}" role="button" tabindex="0" style="cursor:pointer"><b>${esc(m.title)}</b><span class="small muted" style="display:block">${[showSubj && SUBJ[m.subject] ? SUBJ[m.subject].short : "", m.topic ? esc(m.topic) : "", m.reviewed ? "Reviewed" : "To review"].filter(Boolean).join(" · ")}</span>${m.right ? `<span class="small" style="display:block;white-space:pre-wrap">${esc(m.right)}</span>` : ""}</span></div>`;
 function vExams() {
   const ps = allPapers(), up = ps.filter(e => daysTo(e.d) >= 0), done = ps.filter(e => daysTo(e.d) < 0);
   const row = e => `<button class="examcd-row" style="--s:${SUBJ[e.k].color}" data-act="openSubject" data-v="${e.k}"><span class="grow"><span style="font-weight:650;display:block">${SUBJ[e.k].name} · Paper ${e.p}</span><span class="small muted">${DAYS[dow(e.d)]}, ${fmtLong(e.d)} · ${examTime(e)} · ${e.len}</span></span><span class="pill num">${dLabel(daysTo(e.d))}</span></button>`;
@@ -2113,67 +2133,35 @@ function vExams() {
     ${done.length ? `<section class="card"><h2>Completed</h2><div class="exam-list done">${done.map(row).join("")}</div></section>` : ""}
     <p class="small muted" style="margin:0">From CXC's final May–June 2027 timetable, the same dates as before. Always check your personal timetable from school in April.</p>`;
 }
-function vMistakes() {
-  const all = stOf("", "mistake"), subs = SUBJECTS.filter(s => all.some(m => m.subject === s.k));
-  const list = all.filter(m => (!studyMk || m.subject === studyMk) && (studyMs === "all" || (studyMs === "open") === !m.reviewed)).sort((a, b) => (b.created || "").localeCompare(a.created || ""));
-  return `<div class="head"><div><h1>Mistake journal</h1><p class="sub">${all.filter(m => !m.reviewed).length} to review · ${all.length} recorded</p></div><div class="row"><button class="btn primary" data-act="studyItem" data-k="mistake">Add mistake</button></div></div>
-    <div class="chips" role="group" aria-label="Status">${[["open", "To review"], ["done", "Reviewed"], ["all", "All"]].map(([k, l]) => `<button class="chip" data-act="studyMs" data-v="${k}" aria-pressed="${studyMs === k}">${l}</button>`).join("")}</div>
-    ${subs.length > 1 ? `<div class="chips" role="group" aria-label="Subject"><button class="chip" data-act="studyMk" data-v="" aria-pressed="${!studyMk}">All subjects</button>${subs.map(s => `<button class="chip" data-act="studyMk" data-v="${s.k}" aria-pressed="${studyMk === s.k}"><i class="mk mk-event" style="--c:${s.color}"></i>${s.short}</button>`).join("")}</div>` : ""}
-    <section class="card"><div class="list">${list.map(m => mistakeRow(m, true)).join("") || `<p class="empty">${all.length ? "Nothing here with these filters." : "When you get something wrong in a past paper or in revision, write it here with the correct method. Tick it once you have gone over it again."}</p>`}</div></section>`;
-}
 function vStudy() {
   const s = studySubject && SUBJ[studySubject];
   if (!s) {
-    const tabs = `<div class="tabs" role="tablist">${[["subjects","Subjects"],["timetable","Timetable"],["exams","Exams"],["mistakes","Mistakes"]].map(([k, l]) => `<button class="tab" role="tab" aria-selected="${studyTab === k}" data-act="studyTab" data-v="${k}">${l}</button>`).join("")}</div>`;
+    const tabs = `<div class="tabs" role="tablist">${[["subjects","Subjects"],["timetable","Timetable"],["exams","Exams"]].map(([k, l]) => `<button class="tab" role="tab" aria-selected="${studyTab === k}" data-act="studyTab" data-v="${k}">${l}</button>`).join("")}</div>`;
     if (studyTab === "timetable") return tabs + packCard() + vSchool();
     if (studyTab === "exams") return tabs + vExams();
-    if (studyTab === "mistakes") return tabs + vMistakes();
-    const ws = weekStart(today()), wk = stOf("", "session").filter(x => x.date >= ws).reduce((a, x) => a + (+x.minutes || 0), 0), open = stOf("", "mistake").filter(m => !m.reviewed).length;
-    return `${tabs}${examCountdownCard()}<div class="head"><div><h1>CSEC subjects</h1><p class="sub">${[wk ? `<b>${minsLabel(wk)}</b> studied this week` : "", open ? `<b>${open}</b> mistake${open === 1 ? "" : "s"} to review` : ""].filter(Boolean).join(" · ") || "Tap a subject to open its workspace"}</p></div></div>
-    <div class="subjgrid">${SUBJECTS.map(x => { const n = matsFor(x.k).length, tp = stOf(x.k, "topic"), cf = tp.filter(t => t.state === "confident").length, lp = stOf(x.k, "paper").filter(p => pctOf(p) !== null).sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0], np = nextPaper(x.k);
+    return `${tabs}${examCountdownCard()}<div class="head"><div><h1>CSEC subjects</h1><p class="sub">Tap a subject for its exam dates and syllabus</p></div></div>
+    <div class="subjgrid">${SUBJECTS.map(x => { const n = matsFor(x.k).length, np = nextPaper(x.k);
       return `<button class="subj" style="--s:${x.color}" data-act="openSubject" data-v="${x.k}" aria-label="Open ${x.name}">
       <span class="subj-sym" style="--len:${x.sym.length}">${x.sym}</span>
       ${x.sym === x.name.toUpperCase() ? "" : `<span class="subj-name">${x.name}</span>`}
-      ${tp.length || lp ? `<span class="subj-meta num">${[tp.length ? `${cf}/${tp.length} topics confident` : "", lp ? `last paper ${pctOf(lp)}%` : ""].filter(Boolean).join(" · ")}</span>` : ""}
-      <span class="subj-foot">${np ? `<span class="subj-cd"><b class="num">${daysTo(np.d)}</b> days to P${np.p}</span>` : `<span>Exams done</span>`}<span class="num">${n} note${n === 1 ? "" : "s"}</span></span>
+      <span class="subj-foot">${np ? `<span class="subj-cd"><b class="num">${daysTo(np.d)}</b> days to P${np.p}</span>` : `<span>Exams done</span>`}${n ? `<span class="num">${n} note${n === 1 ? "" : "s"}</span>` : ""}</span>
     </button>`; }).join("")}</div>`;
   }
   const mats = matsFor(s.k).sort((a, b) => (b.created || "").localeCompare(a.created || ""));
-  const topics = stOf(s.k, "topic"), papers = stOf(s.k, "paper").sort((a, b) => (b.date || "").localeCompare(a.date || "")), mistakes = stOf(s.k, "mistake").sort((a, b) => (a.reviewed ? 1 : 0) - (b.reviewed ? 1 : 0) || (b.created || "").localeCompare(a.created || "")), sess = stOf(s.k, "session").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  const tc = Object.fromEntries(TSTATES.map(([k]) => [k, topics.filter(t => (t.state || "new") === k).length]));
-  const scored = papers.filter(p => pctOf(p) !== null).slice().reverse(), totalM = sess.reduce((a, x) => a + (+x.minutes || 0), 0);
-  const add = (k, l) => `<button class="btn sm" data-act="studyItem" data-k="${k}">${ic("plus", "ic-sm")}${l}</button>`;
   return `<div class="row"><button class="btn ghost" data-act="openSubject" data-v="">${ic("arrowL")}All subjects</button></div>
   <section class="subj-hero" style="--s:${s.color}">
     <span class="subj-sym big" style="--len:${s.sym.length}">${s.sym}</span>
     <div><p class="subj-area" style="margin:0">${s.area} · CSEC</p><h1>${s.name}</h1></div>
   </section>
   ${subjExamCard(s)}
-  <section class="card"><div class="sec-h"><h2>Topics</h2><span class="small muted num">${topics.length ? `${tc.confident} of ${topics.length} confident` : ""}</span></div>
-    ${topics.length ? `<div class="tbar" role="img" aria-label="Topics by revision state">${TSTATES.map(([k]) => tc[k] ? `<i style="--c:${TCOL[k]};flex:${tc[k]}"></i>` : "").join("")}</div><div class="tkey">${TSTATES.map(([k, l]) => `<span><i style="--c:${TCOL[k]}"></i>${l} ${tc[k]}</span>`).join("")}</div>` : ""}
-    <div class="list">${topics.map(t => { const st = t.state || "new", lab = TSTATES.find(x => x[0] === st)[1]; return `<div class="item"><span class="grow" data-act="studyItem" data-k="topic" data-id="${t.id}" role="button" tabindex="0" style="cursor:pointer">${esc(t.title)}</span><button class="tstate" style="--c:${TCOL[st]}" data-act="topicCycle" data-id="${t.id}" aria-label="${esc(t.title)}: ${lab}. Tap to change"><i></i>${lab}</button></div>`; }).join("") || `<p class="empty">Add the topics from your ${s.short} syllabus, then tap the tag beside each one as you move from Not started to Learning, Revising and Confident.</p>`}</div>
-    <form class="addrow" data-form="topic"><input class="input" id="topicIn" placeholder="Add a topic…" autocomplete="off" aria-label="Add a topic"><button class="btn">Add</button></form>
-  </section>
-  <section class="card"><div class="sec-h"><h2>Past papers</h2>${add("paper", "Add")}</div>
-    ${scored.length > 1 ? `<div><div class="ppc">${scored.map(p => `<div style="--c:${PCOL_P[p.paper] || "var(--c-gold)"}"><i style="height:${pctOf(p)}%"></i><span style="bottom:${pctOf(p)}%">${pctOf(p)}%</span></div>`).join("")}</div><div class="ppc-x">${scored.map(p => `<span>P${p.paper} ’${String(p.year).slice(2)}</span>`).join("")}</div></div><p class="small muted" style="margin:0">In the order you did them. Colours show the paper number: compare Paper 1 with Paper 1 and Paper 2 with Paper 2, since they are marked differently.</p>` : ""}
-    <div class="list">${papers.map(p => `<button class="item hrow" data-act="studyItem" data-k="paper" data-id="${p.id}"><i style="width:4px;align-self:stretch;border-radius:4px;background:${PCOL_P[p.paper] || "var(--c-gold)"};flex:none"></i><span class="grow">${esc(p.title)}<span class="small muted" style="display:block">${p.date ? fmtLong(p.date) : ""}${p.weak ? " · struggled with: " + esc(p.weak) : ""}</span></span>${pctOf(p) !== null ? `<b class="num">${p.marks}/${p.total}</b><span class="pill num">${pctOf(p)}%</span>` : ""}${p.retry ? `<span class="pill accent">Redo</span>` : ""}</button>`).join("") || `<p class="empty">Record each past paper you finish with your mark, and your scores will chart here.</p>`}</div>
-  </section>
-  <section class="card"><div class="sec-h"><h2>Mistakes</h2>${add("mistake", "Add")}</div>
-    <div class="list">${mistakes.slice(0, 6).map(m => mistakeRow(m, false)).join("") || `<p class="empty">Write down what went wrong and the correct method. Tick a mistake once you have gone over it again.</p>`}</div>
-    ${mistakes.length > 6 ? `<button class="btn ghost sm" style="align-self:flex-start" data-act="openMistakes" data-v="${s.k}">See all ${mistakes.length}</button>` : ""}
-  </section>
-  <section class="card"><div class="sec-h"><h2>Study sessions</h2>${add("session", "Log")}</div>
-    ${sess.length ? `<p class="small muted" style="margin:0"><b class="num" style="color:var(--c-text)">${minsLabel(totalM)}</b> logged in ${sess.length} session${sess.length === 1 ? "" : "s"} · last on ${fmtDate(sess[0].date)}</p>` : ""}
-    <div class="list">${sess.slice(0, 4).map(x => `<button class="item hrow" data-act="studyItem" data-k="session" data-id="${x.id}"><span class="grow">${esc(x.title)}<span class="small muted" style="display:block">${fmtDate(x.date)}${x.resources ? " · " + esc(x.resources) : ""}</span></span><b class="num">${minsLabel(+x.minutes || 0)}</b></button>`).join("") || `<p class="empty">Log how long you studied and what you covered.</p>`}</div>
-  </section>
-  <section class="card"><div class="card-h"><h2>Your notes and links</h2><button class="btn sm" data-act="addStudy">${ic("plus", "ic-sm")}Add</button></div>
-    <div class="list">${mats.map(m => `<div class="item" data-act="editStudy" data-id="${m.id}" role="button" tabindex="0" style="cursor:pointer;align-items:flex-start"><i style="width:4px;align-self:stretch;border-radius:4px;background:${s.color};flex:none"></i><span class="grow"><b>${esc(m.title)}</b>${m.notes ? `<span class="small muted" style="display:block;white-space:pre-wrap">${esc(m.notes)}</span>` : ""}${m.link ? `<a class="small" href="${esc(m.link)}" target="_blank" rel="noopener" data-stop="1">Open link ${ic("ext", "ic-sm")}</a>` : ""}</span></div>`).join("") || `<p class="empty">Nothing saved for ${s.short} yet. Add notes, past paper links or videos.</p>`}</div>
-  </section>
   <section class="card" style="--s:${s.color}"><h2>Syllabus</h2>
     <div class="list">${s.syl.map(y => `<a class="syl" href="${y.url}" target="_blank" rel="noopener" data-stop="1">
       <span class="syl-ic" aria-hidden="true">PDF</span>
       <span class="grow"><b>${y.label}</b><span class="small muted" style="display:block">${y.note}</span></span>
       <span class="muted" style="display:grid">${ic("ext")}</span></a>`).join("")}</div>
+  </section>
+  <section class="card"><div class="card-h"><h2>Your notes and links</h2><button class="btn sm" data-act="addStudy">${ic("plus", "ic-sm")}Add</button></div>
+    <div class="list">${mats.map(m => `<div class="item" data-act="editStudy" data-id="${m.id}" role="button" tabindex="0" style="cursor:pointer;align-items:flex-start"><i style="width:4px;align-self:stretch;border-radius:4px;background:${s.color};flex:none"></i><span class="grow"><b>${esc(m.title)}</b>${m.notes ? `<span class="small muted" style="display:block;white-space:pre-wrap">${esc(m.notes)}</span>` : ""}${m.link ? `<a class="small" href="${esc(m.link)}" target="_blank" rel="noopener" data-stop="1">Open link ${ic("ext", "ic-sm")}</a>` : ""}</span></div>`).join("") || `<p class="empty">Nothing saved for ${s.short} yet. Add notes, past paper links or videos.</p>`}</div>
   </section>`;
 }
 
@@ -2569,8 +2557,8 @@ function goalLinked(g) {
   if (l) { const st = liftStats(l), bw = st ? st.best : null, p = tg > 0 && bw ? Math.min(1, bw.weight / tg) : 0;
     out += `<button class="goal-link" data-act="openLift" data-id="${l.id}"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${esc(l.name)}</b><span class="num">${bw ? `${lb(bw.weight)} × ${bw.reps}` : "no sets yet"}${tg ? ` <span class="muted">of ${lb(tg)}</span>` : ""}</span></span>${tg ? `<span class="goal-bar"><i data-pk="gl-${g.id}" style="width:${Math.round(p * 100)}%"></i></span>` : ""}<span class="small muted">${bw ? `Your heaviest logged set (${fmtDate(bw.date)}): a recorded set of ${bw.reps} rep${bw.reps === 1 ? "" : "s"}, not a one-rep max.` : "Log a set on the Lifts tab to track this."}${tg && bw && bw.weight >= tg && !g.done ? ` <b style="color:var(--c-gold)">Target weight reached. Complete the goal when you are happy it counts.</b>` : ""}</span></button>`; }
   const sj = g.subject && SUBJ[g.subject];
-  if (sj) { const np = nextPaper(sj.k), tp = stOf(sj.k, "topic"), cf = tp.filter(x => x.state === "confident").length;
-    out += `<button class="goal-link" data-act="openSubj" data-v="${sj.k}"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${sj.name}</b><span class="num">${np ? `${daysTo(np.d)} days to Paper ${np.p}` : "Exams done"}</span></span>${tp.length ? `<span class="small muted num">${cf} of ${tp.length} topics confident</span>` : ""}</button>`; }
+  if (sj) { const np = nextPaper(sj.k);
+    out += `<button class="goal-link" data-act="openSubj" data-v="${sj.k}"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${sj.name}</b><span class="num">${np ? `${daysTo(np.d)} days to Paper ${np.p}` : "Exams done"}</span></span></button>`; }
   return out;
 }
 /* links from a goal to the lift or subject it is about (matched by name; nothing is stored) */
@@ -2608,22 +2596,20 @@ function workoutSummary(data, from, to, now) {
   lifts.forEach(l => {
     const es = (l.entries || []).slice().sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id)), inR = es.filter(e => e.date >= from && e.date <= to); if (!inR.length) return;
     let top = es.filter(e => e.date < from).reduce((m, e) => Math.max(m, e.weight), -Infinity); const base = top === -Infinity ? inR[0].weight : top;
-    if (top === -Infinity) top = null;
+    if (top === -Infinity) top = null; const top0 = top;
     inR.forEach(e => { if (top !== null && e.weight > top) prs.push({ id: l.id, name: l.name, date: e.date, w: e.weight, r: e.reps, up: e.weight - top }); if (top === null || e.weight > top) top = e.weight; });
     const heavy = inR.reduce((m, e) => e.weight > m.weight ? e : m, inR[0]);
     const byDate = {}; inR.forEach(e => { if (!byDate[e.date] || e.weight > byDate[e.date].weight) byDate[e.date] = e; });
-    perLift.push({ id: l.id, name: l.name, sets: inR.length, days: new Set(inR.map(e => e.date)).size, heavy, base, gain: heavy.weight - base, series: Object.keys(byDate).sort().map(d => ({ d, w: byDate[d].weight, r: byDate[d].reps })) });
+    const series = Object.keys(byDate).sort().map(d => ({ d, w: byDate[d].weight, r: byDate[d].reps })), last = series[series.length - 1], byMonth = {};
+    series.forEach(p => { const k = p.d.slice(0, 7); if (!byMonth[k] || p.w > byMonth[k].w) byMonth[k] = p; });
+    // before = heaviest set before the period (or the first logged day in it); now = heaviest set on the latest logged day in it
+    perLift.push({ id: l.id, name: l.name, sets: inR.length, days: series.length, heavy, base: top0 === null ? series[0].w : top0, hadPrior: top0 !== null, last, delta: last.w - (top0 === null ? series[0].w : top0), gain: heavy.weight - base, series, byMonth });
   });
   prs.sort((a, b) => b.date.localeCompare(a.date));
   const gains = perLift.filter(x => x.gain > 0).sort((a, b) => b.gain - a.gain);
-  const mostLogged = perLift.filter(x => x.sets >= 3).sort((a, b) => b.sets - a.sets || b.days - a.days)[0] || null;
   const monthly = [];
   for (let y = +effFrom.slice(0, 4), m = +effFrom.slice(5, 7) - 1; ymd(new Date(y, m, 1)) <= to; m++) { const a = ymd(new Date(y, m, 1)), b = ymd(new Date(y, m + 1, 0)); monthly.push({ key: a.slice(0, 7), n: days.filter(d => d >= a && d <= b).length, partial: a < effFrom || b > to }); }
-  const miles = [];
-  if (allDays[0] && allDays[0] >= from && allDays[0] <= to) miles.push({ kind: "first", date: allDays[0] });
-  [10, 25, 50, 75, 100, 150, 200, 250, 300, 365, 500, 750, 1000].forEach(th => { const d = allDays[th - 1]; if (d && d >= from && d <= to) miles.push({ kind: "count", n: th, date: d }); });
-  goals.forEach(g => { if (g.done && g.area === "fitness" && g.doneOn && g.doneOn >= from && g.doneOn <= to) miles.push({ kind: "goal", title: g.title, date: g.doneOn }); });
-  return { empty: false, from, to, first, effFrom, span, n, perWeek: span > 0 ? n / (span / 7) : 0, prev, weeks, bestWeek, longestRun: best, groups, prs, gains, mostLogged, perLift, totalSets: perLift.reduce((a, x) => a + x.sets, 0), monthly, miles };
+  return { empty: false, from, to, first, effFrom, span, n, perWeek: span > 0 ? n / (span / 7) : 0, prev, weeks, bestWeek, longestRun: best, groups, prs, gains, perLift, totalSets: perLift.reduce((a, x) => a + x.sets, 0), monthly };
 }
 /* ---------- workout summary: screens ---------- */
 const WS_RANGES = [["month", "This month"], ["3m", "Last 3 months"], ["year", "This year"], ["all", "All time"]];
@@ -2646,7 +2632,6 @@ function wsMenu() {
 const wsCmp = s => !s.prev ? `No earlier records to compare with yet.` : s.n === s.prev.n ? `The same as the ${s.prev.len} days before.` : `<b>${Math.abs(s.n - s.prev.n)} ${s.n > s.prev.n ? "more" : "fewer"}</b> than the ${s.prev.len} days before (${s.prev.n}).`;
 const wsHeat = s => `<div class="hm" role="img" aria-label="Calendar of gym days">${s.weeks.map(w => w.days.map(x => `<i class="${!x.known ? "na" : x.went ? "on" : ""}" title="${fmtDate(x.d)}"></i>`).join("")).join("")}</div>`;
 const wsMonths = s => `<div class="wsm">${(() => { const mx = Math.max(1, ...s.monthly.map(x => x.n)); return s.monthly.map(x => `<div><i style="height:${x.n / mx * 100}%"></i><span style="bottom:${x.n / mx * 100}%">${x.n}</span></div>`).join(""); })()}</div><div class="wsm-x">${s.monthly.map(x => `<span>${MON[+x.key.slice(5) - 1]}${x.partial ? "*" : ""}</span>`).join("")}</div>`;
-function wsMile(m) { return m.kind === "first" ? ["First recorded workout", fmtLong(m.date)] : m.kind === "count" ? [`${m.n} gym days logged`, `reached ${fmtLong(m.date)}`] : m.kind === "pr" ? [`${m.n} personal record${m.n === 1 ? "" : "s"}`, "heaviest recorded sets"] : [`Goal completed: ${esc(m.title)}`, fmtLong(m.date)]; }
 function vSummary(head) {
   const s = wsGet(wsKey), chips = `<div class="chips" role="group" aria-label="Period">${WS_RANGES.map(([k, l]) => `<button class="chip" data-act="wsKey" data-v="${k}" aria-pressed="${wsKey === k}">${l}</button>`).join("")}</div>`;
   const top = `<section class="ws-hero"><div><p class="eyebrow">Zayn's workout summary</p><h1>${wsLabel(wsKey)}</h1><p class="sub num">${fmtLong(s.from)} – ${fmtLong(s.to)}</p></div>${s.empty || !s.n ? "" : `<button class="btn primary" data-act="wsPlay" style="align-self:flex-start">${ic("play")}Play my story</button>`}</section>${chips}`;
@@ -2658,9 +2643,9 @@ function vSummary(head) {
   <section class="card"><h2>When you trained</h2>${wsHeat(s)}<div class="hm-key"><span><i class="on"></i>Gym day</span><span><i></i>Rest day</span><span><i class="na"></i>Outside this period</span></div></section>
   <section class="card"><h2>Muscle groups</h2><div class="hb">${s.groups.map(g => `<span>${GNAME[g.k] || g.k}</span><div class="hbt"><div style="width:${g.n / mx * 100}%;background:${GCOL[g.k] || "var(--c-gold)"}"></div></div><span class="num">${g.n}</span>`).join("")}</div><p class="small muted" style="margin:0">Counted in logged gym days that included each muscle group, not sets or weight lifted.</p></section>
   <section class="card"><div class="card-h"><h2>Lifts</h2><span class="small muted num">${s.totalSets} set${s.totalSets === 1 ? "" : "s"} logged</span></div>
-    ${s.perLift.length ? `<div class="list">${s.perLift.slice().sort((a, b) => b.sets - a.sets).map(x => `<button class="item hrow" data-act="openLift" data-id="${x.id}"><span class="grow">${esc(x.name)}<span class="small muted" style="display:block">${x.sets} set${x.sets === 1 ? "" : "s"} on ${x.days} day${x.days === 1 ? "" : "s"}</span></span><b class="num">${lb(x.heavy.weight)}</b><span class="num muted">× ${x.heavy.reps}</span>${x.gain > 0 ? `<span class="pill accent">+${lb(x.gain)}</span>` : ""}</button>`).join("")}</div><p class="small muted" style="margin:0">Weights are your heaviest recorded set in this period. The gold tag is the gain over your heaviest set before this period (or your first set in it)${s.prs.length ? `. ${s.prs.length} new personal record${s.prs.length === 1 ? "" : "s"}` : ""}.</p>` : `<p class="empty">No sets logged in this period.</p>`}</section>
+    ${s.perLift.length ? `<div class="list">${s.perLift.slice().sort((a, b) => b.sets - a.sets).map(x => `<button class="item hrow" data-act="openLift" data-id="${x.id}"><span class="grow">${esc(x.name)}<span class="small muted" style="display:block">${x.sets} set${x.sets === 1 ? "" : "s"} on ${x.days} day${x.days === 1 ? "" : "s"}</span></span><b class="num">${lb(x.last.w)}</b><span class="num muted">× ${x.last.r}</span>${x.delta > 0 ? `<span class="pill" style="background:color-mix(in srgb,var(--c-sky) 16%,transparent);color:var(--c-sky)">+${lb(x.delta)}</span>` : x.delta < 0 ? `<span class="pill" style="background:var(--c-error-soft);color:var(--c-error)">−${lb(-x.delta)}</span>` : ""}</button>`).join("")}</div><p class="small muted" style="margin:0">The weight is your heaviest set on the latest day you logged each lift. The tag compares it with your heaviest set before this period (or your first logged day in it).</p>` : `<p class="empty">No sets logged in this period.</p>`}</section>
   ${s.monthly.length > 1 ? `<section class="card"><h2>Month by month</h2>${wsMonths(s)}<p class="small muted" style="margin:0">Gym days in each month.${s.monthly.some(x => x.partial) ? " * part of the month only." : ""}</p></section>` : ""}
-  ${s.miles.length ? `<section class="card"><h2>Milestones</h2><div class="list">${s.miles.map(m => { const [a, b] = wsMile(m); return `<div class="item"><span class="grow">${a}<span class="small muted" style="display:block">${b}</span></span></div>`; }).join("")}</div></section>` : ""}`;
+`;
 }
 IC.play = '<path d="M7 5l12 7-12 7z"/>';
 /* the story: one idea per screen, built only from what the numbers support (screens without enough data are left out) */
@@ -2674,29 +2659,39 @@ function wsPlay() {
   scr.push(`<p class="ws-k">Consistency</p><h2 class="ws-h">About <em>${s.perWeek.toFixed(1)}</em> days a week.</h2>${wsHeat(s)}<p class="ws-p">Your best week had <b>${s.bestWeek} gym day${s.bestWeek === 1 ? "" : "s"}</b>${s.longestRun > 1 ? `, and your longest run was <b>${s.longestRun} days in a row</b>` : ""}. Gold squares are gym days. The rest are rest days.</p>`);
   if (s.groups.length) { const mx = s.groups[0].n, topG = s.groups.filter(g => g.n === mx).map(g => GNAME[g.k] || g.k);
     scr.push(`<p class="ws-k">What you trained</p><h2 class="ws-h">${topG.length > 2 ? `${topG.slice(0, -1).join(", ")} and ${topG[topG.length - 1]} tied` : topG.join(" and ") + (topG.length > 1 ? " tied" : " led the way")}.</h2><div class="ws-bars">${s.groups.slice(0, 6).map(g => `<div class="ws-bar" style="--g:${GCOL[g.k] || "var(--c-gold)"}"><span>${GNAME[g.k] || g.k}</span><div><i style="width:${g.n / mx * 100}%"></i></div><b>${g.n}</b></div>`).join("")}</div><p class="ws-note">Numbers are logged gym days that included each muscle group, not sets.</p>`); }
-  const lifts = s.perLift.slice().sort((a, b) => b.gain - a.gain || b.sets - a.sets);
-  if (lifts.length) { const up = lifts.filter(x => x.gain > 0).length;
-    scr.push(`<p class="ws-k">Your lifts</p><h2 class="ws-h">${up ? `<em>${up}</em> lift${up === 1 ? "" : "s"} went up.` : "Your lifts held steady."}</h2>
-      <div class="ws-lifts">${lifts.slice(0, 5).map(x => { const mxs = Math.max(...x.series.map(p => p.w)), from = x.gain > 0 ? x.base : x.heavy.weight;
-        return `<button class="ws-lift" data-ws-lift="1" aria-expanded="false"><span class="ws-lift-h"><span>${esc(x.name)}</span><b class="${x.gain > 0 ? "" : "flat"}">${x.gain > 0 ? `+${lb(x.gain)}` : "no change"}</b></span>
-          <span class="ws-lift-bar"><i style="width:${from / x.heavy.weight * 100}%"></i>${x.gain > 0 ? `<u style="width:${x.gain / x.heavy.weight * 100}%"></u>` : ""}</span>
-          <span class="ws-lift-s">${x.gain > 0 ? `${num(x.base)} lb → ${num(x.heavy.weight)} lb × ${x.heavy.reps}` : `${lb(x.heavy.weight)} × ${x.heavy.reps}`} · ${x.sets} set${x.sets === 1 ? "" : "s"}</span>
+  const lifts = s.perLift.slice().sort((a, b) => b.delta - a.delta || b.sets - a.sets), ups = lifts.filter(x => x.delta > 0).length, downs = lifts.filter(x => x.delta < 0).length;
+  const dTxt = x => x.delta > 0 ? `+${lb(x.delta)}` : x.delta < 0 ? `−${lb(-x.delta)}` : "no change", dCls = x => x.delta > 0 ? "up" : x.delta < 0 ? "down" : "flat";
+  const head = `${ups ? `<em>${ups}</em> lift${ups === 1 ? "" : "s"} went up` : downs ? "" : "Your lifts held steady"}${ups && downs ? ", " : ""}${downs ? `${downs} went down` : ""}.`;
+  if (lifts.length && wsKey === "month") {
+    // this month: a "before" pillar and a "now" pillar for each lift; tap one to see it day by day
+    scr.push(`<p class="ws-k">Your lifts</p><h2 class="ws-h">${head[0].toUpperCase() + head.slice(1)}</h2>
+      <div class="wl-grid">${lifts.slice(0, 8).map(x => { const hi = Math.max(x.base, x.last.w), mxs = Math.max(...x.series.map(p => p.w));
+        return `<button class="wl" data-ws-lift="1" aria-expanded="false"><span class="wl-h"><span>${esc(x.name)}</span><b class="${dCls(x)}">${dTxt(x)}</b></span>
+          <span class="wl-pil"><span class="wl-p"><em>${num(x.base)}</em><i style="height:${x.base / hi * 78}%"></i><small>Before</small></span><span class="wl-p ${dCls(x)}"><em>${num(x.last.w)}</em><i style="height:${x.last.w / hi * 78}%"></i><small>Now</small></span></span>
           <span class="ws-lift-x" aria-hidden="true">${x.series.slice(-8).map(p => `<span><i style="height:${p.w / mxs * 100}%"></i><em style="bottom:${p.w / mxs * 100}%">${num(p.w)}</em></span>`).join("")}</span>
-          <span class="ws-lift-d">Heaviest set on each day you logged it${x.series.length > 8 ? " (last 8 days)" : ""}: ${fmtDate(x.series[Math.max(0, x.series.length - 8)].d)} to ${fmtDate(x.series[x.series.length - 1].d)}</span></button>`; }).join("")}</div>
-      <p class="ws-note">Tap a lift to see it day by day. The gold part is what you added${s.from > s.first ? " over your heaviest set before this period" : " since your first logged set"}. All weights are sets you logged, in lb.</p>`); }
-  if (s.mostLogged) scr.push(`<p class="ws-k">Your most logged exercise</p><h2 class="ws-h">${esc(s.mostLogged.name)}</h2><p class="ws-big">${s.mostLogged.sets}<small>sets</small></p><p class="ws-p">Logged on <b>${s.mostLogged.days} day${s.mostLogged.days === 1 ? "" : "s"}</b>, more than any other exercise in this period.</p>`);
+          <span class="ws-lift-d">Heaviest set on each day you logged it this month: ${fmtDate(x.series[Math.max(0, x.series.length - 8)].d)} to ${fmtDate(x.series[x.series.length - 1].d)}</span></button>`; }).join("")}</div>
+      <p class="ws-note">Weights are in lb. Before is your heaviest set before this month (or your first day this month). Now is your heaviest set on the latest day you logged it. Tap a lift to see it day by day.</p>`);
+  } else if (lifts.length) {
+    // longer periods: each lift month by month, side by side, with the change above each bar and the month under it
+    const keys = s.monthly.map(m => m.key);
+    scr.push(`<p class="ws-k">Your lifts, month by month</p><h2 class="ws-h">${head[0].toUpperCase() + head.slice(1)}</h2>
+      <div class="ws-lifts">${lifts.slice(0, 8).map(x => { const hi = Math.max(x.base, ...Object.values(x.byMonth).map(p => p.w)); let prev = x.hadPrior ? x.base : null;
+        return `<div class="wl wide"><span class="wl-h"><span>${esc(x.name)}</span><b class="${dCls(x)}">${dTxt(x)}</b></span>
+          <span class="wl-m">${keys.map(k => { const p = x.byMonth[k], mon = MON[+k.slice(5) - 1]; if (!p) return `<span class="wl-p none"><i></i><small>${mon}</small><u>–</u></span>`;
+            const d = prev === null ? 0 : p.w - prev, c = prev === null || d === 0 ? "" : d > 0 ? "up" : "down"; prev = p.w;
+            return `<span class="wl-p ${c}"><em>${d > 0 ? "+" + num(d) : d < 0 ? "−" + num(-d) : ""}</em><i style="height:${p.w / hi * 62}%"></i><small>${mon}</small><u>${num(p.w)}</u></span>`; }).join("")}</span></div>`; }).join("")}</div>
+      <p class="ws-note">Each bar is your heaviest logged set that month, in lb. The number above a bar is the change from the month before. A dash means nothing was logged that month.</p>`);
+  }
   const hi = s.monthly.length > 1 ? s.monthly.reduce((m, x) => x.n > m.n ? x : m, s.monthly[0]) : null;
   if (hi) scr.push(`<p class="ws-k">The journey</p><h2 class="ws-h">Month by month.</h2>${wsMonths(s)}<p class="ws-p"><b>${MON[+hi.key.slice(5) - 1]}</b> was your busiest month with <b>${hi.n} gym days</b>.${s.monthly.some(x => x.partial) ? " Months marked * are only partly inside this period." : ""}</p>`);
-  if (s.miles.length) scr.push(`<p class="ws-k">Milestones</p><h2 class="ws-h">You earned ${s.miles.length === 1 ? "this" : "these"}.</h2><div class="ws-list">${s.miles.slice(0, 5).map(m => { const [a, b] = wsMile(m); return `<div class="ws-li"><span>${a}<small>${b}</small></span></div>`; }).join("")}</div>`);
   // the printed summary: everything on one small card
-  const top3 = s.groups.slice(0, 3).map(g => `${GNAME[g.k] || g.k} ${g.n}`).join(" · "), gl = lifts.filter(x => x.gain > 0).slice(0, 4);
+  const top3 = s.groups.slice(0, 3).map(g => `${GNAME[g.k] || g.k} ${g.n}`).join(" · "), gl = [...lifts.filter(x => x.delta > 0).slice(0, 4), ...lifts.filter(x => x.delta < 0).slice(-2)];
   scr.push(`<div class="ws-print"><div class="wp-h">${wsGem}<div><b>Zayn's workout summary</b><span>${wsLabel(wsKey)} · ${fmtLong(s.from)} – ${fmtLong(s.to)}</span></div></div>
       <div class="wp-grid"><div><b>${s.n}</b><span>gym days</span></div><div><b>${s.perWeek.toFixed(1)}</b><span>a week</span></div><div><b>${s.bestWeek}</b><span>best week</span></div><div><b>${s.longestRun}</b><span>in a row</span></div></div>
       ${top3 ? `<div class="wp-row first"><span>Most trained</span><b>${top3}</b></div>` : ""}
-      ${s.mostLogged ? `<div class="wp-row"><span>Most logged lift</span><b>${esc(s.mostLogged.name)} · ${s.mostLogged.sets} sets</b></div>` : ""}
       ${hi ? `<div class="wp-row"><span>Busiest month</span><b>${MON[+hi.key.slice(5) - 1]} · ${hi.n} days</b></div>` : ""}
-      ${gl.length ? `<p class="wp-sec">Lifts that went up</p>${gl.map(x => `<div class="wp-row"><span>${esc(x.name)}</span><b>${num(x.base)} → ${num(x.heavy.weight)} lb<em>+${num(x.gain)}</em></b></div>`).join("")}` : ""}
-      <div class="wp-foot">${SALUTE_DUDE.replace('class="lv-dude"', 'class="lv-dude ws-dude"')}<div><b>${L && L.days > 0 ? `Day ${L.days}. Still locked in, Zayn.` : "Keep it pushing, Zayn."}</b><span>Philippians 4:13</span></div></div></div>
+      ${gl.length ? `<p class="wp-sec">Lifts: before → now</p>${gl.map(x => `<div class="wp-row"><span>${esc(x.name)}</span><b>${num(x.base)} → ${num(x.last.w)} lb<em class="${dCls(x)}">${x.delta > 0 ? "+" : "−"}${num(Math.abs(x.delta))}</em></b></div>`).join("")}` : ""}
+      <div class="wp-foot">${SALUTE_DUDE.replace('class="lv-dude"', 'class="lv-dude ws-dude"')}<div><b>${L && L.days > 0 ? `Day ${L.days}. Still locked in Zayn.` : "Keep it pushing Zayn."}</b><span>Philippians 4:13</span></div></div></div>
     <div class="ws-end"><button class="btn primary" data-ws="close">Done</button><button class="btn" data-ws="replay">${ic("history")}Replay</button><button class="btn" data-ws="full">Full details</button></div>`);
   wsN = scr.length; wsI = 0;
   const el = document.createElement("div"); el.className = "ws"; el.id = "ws"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Zayn's workout summary");
@@ -2723,7 +2718,7 @@ function wsPlay() {
 let slideDir = "";
 const SUBTABS = {
   workouts: { get: () => gymTab === "summary" ? null : gymTab, set: v => { liftSel = null; gymTab = v; gymCursor = today(); gymSel = null; }, list: ["today", "lifts", "week", "month", "year", "freq"] },
-  study: { get: () => studySubject ? null : studyTab, set: v => { studySubject = null; studyTab = v; }, list: ["subjects", "timetable", "exams", "mistakes"] },
+  study: { get: () => studySubject ? null : studyTab, set: v => { studySubject = null; studyTab = v; }, list: ["subjects", "timetable", "exams"] },
   goals: { get: () => goalTab, set: v => { goalTab = v; }, list: ["active", "achieved"] }
 };
 function swipeStep(dir, sub) {
@@ -2864,23 +2859,6 @@ const F = {
   streak: [{ k: "name", label: "Habit", req: true }],
   goal: () => [{ k: "title", label: "Goal", req: true }, [{ k: "area", label: "Area", type: "select", opts: Object.entries(GAREAS).map(([k, v]) => [k, v[0]]) }, { k: "target", label: "Target date (optional)", type: "date" }], { k: "why", label: "Why it matters / notes", type: "textarea" }, [{ k: "liftId", label: "Link a lift (optional)", type: "select", opts: [["", "None"], ...(S.lifts || []).map(l => [l.id, l.name])] }, { k: "targetLb", label: "Target weight (lb)", type: "number" }], { k: "subject", label: "Link a subject (optional)", type: "select", opts: [["", "None"], ...SUBJECTS.map(s => [s.k, s.name])] }]
 };
-F.topic = () => [{ k: "title", label: "Topic", req: true }, { k: "state", label: "How well do you know it?", type: "select", opts: TSTATES }];
-F.paper = () => [[{ k: "year", label: "Paper year", type: "number" }, { k: "sitting", label: "Sitting", type: "select", opts: [["May–June", "May–June"], ["January", "January"]] }], [{ k: "paper", label: "Paper", type: "select", opts: [["1", "Paper 1"], ["2", "Paper 2"], ["3", "Paper 3"]] }, { k: "date", label: "Date attempted", type: "date", req: true }], [{ k: "marks", label: "Marks", type: "number" }, { k: "total", label: "Out of", type: "number" }], { k: "weak", label: "Topics I struggled with" }, { k: "review", label: "Mistakes to review", type: "textarea" }, { k: "retry", label: "Do it again later?", type: "select", opts: [["", "No"], ["yes", "Yes"]] }];
-F.mistake = () => [...(studySubject ? [] : [{ k: "subject", label: "Subject", type: "select", opts: SUBJECTS.map(s => [s.k, s.name]) }]), { k: "topic", label: "Topic" }, { k: "title", label: "The question, or a short summary", req: true }, { k: "wrong", label: "What I did wrong", type: "textarea" }, { k: "right", label: "The correct method", type: "textarea" }, { k: "why", label: "Why I made the mistake" }, { k: "reviewed", label: "Gone over it again?", type: "select", opts: [["", "Not yet"], ["yes", "Yes"]] }];
-F.session = () => [[{ k: "date", label: "Date", type: "date", req: true }, { k: "minutes", label: "Minutes", type: "number" }], { k: "topic", label: "Topic" }, { k: "resources", label: "What I used (book, video, past paper)" }, { k: "notes", label: "Reflection (optional)", type: "textarea" }];
-function studyItem(kind, id) {
-  const it = id ? S.study.find(x => x.id === id) : null, names = { paper: "past paper", session: "study session", mistake: "mistake", topic: "topic" };
-  const defs = { paper: { date: today(), year: +today().slice(0, 4) - 1, sitting: "May–June", paper: "2" }, session: { date: today(), minutes: 30 }, mistake: { reviewed: "", subject: studyMk || SUBJECTS[0].k }, topic: { state: "new" } }[kind];
-  const vals = it ? { ...it, reviewed: it.reviewed ? "yes" : "", retry: it.retry ? "yes" : "", marks: it.marks || "", total: it.total || "" } : defs;
-  openForm(it ? `Edit ${names[kind]}` : `Add ${names[kind]}`, F[kind](), vals, v => {
-    if (kind === "paper") { if (!(v.year > 1990 && v.year < 2100)) return; if (v.total > 0 && v.marks > v.total) v.marks = v.total; v.retry = v.retry === "yes"; v.title = `${v.sitting} ${v.year} Paper ${v.paper}`; if (v.date > today()) v.date = today(); }
-    if (kind === "session") { if (!(v.minutes > 0)) return; v.minutes = Math.min(1440, Math.round(v.minutes)); v.title = v.topic || "Study session"; if (v.date > today()) v.date = today(); }
-    if (kind === "mistake") { if (!v.title) return; v.reviewed = v.reviewed === "yes"; }
-    if (kind === "topic" && !v.title) return;
-    if (it) Object.assign(it, v, { updated: today() }); else S.study.push({ id: uid(), kind, subject: v.subject || studySubject, ...v, created: today() });
-    save("study"); render();
-  }, it ? () => { S.study = S.study.filter(x => x !== it); save("study"); render(); } : null);
-}
 function crud(listName, form, title, item, defaults = {}) {
   const isNew = !item;
   openForm(isNew ? title : "Edit", typeof form === "function" ? form() : form, item || defaults, vals => {
@@ -2913,12 +2891,6 @@ document.addEventListener("click", e => {
     case "moreEdit": moreEdit = el.dataset.v ? pinnedTabs().slice() : null; moreSheet(); break;
     case "morePin": { const k = el.dataset.v, i = moreEdit.indexOf(k); if (i >= 0) moreEdit.splice(i, 1); else if (moreEdit.length < 4) moreEdit.push(k); else { toast("Turn one off first: the bar holds 4"); break; } moreSheet(); break; }
     case "moreSave": if (moreEdit && moreEdit.length === 4) { const ord = NAV.map(n => n[0]); try { localStorage.setItem("aurum-tabs", JSON.stringify(moreEdit.slice().sort((a, b) => ord.indexOf(a) - ord.indexOf(b)))); } catch (e) {} moreEdit = null; closeSheet(); render(); toast("Tabs updated"); } break;
-    case "studyItem": studyItem(el.dataset.k, id); break;
-    case "topicCycle": { const t = S.study.find(x => x.id === id); if (t) { const ks = TSTATES.map(x => x[0]); t.state = ks[(ks.indexOf(t.state || "new") + 1) % ks.length]; t.updated = today(); save("study"); render(); } break; }
-    case "mistakeToggle": { const m = S.study.find(x => x.id === id); if (m) { m.reviewed = !m.reviewed; save("study"); popSel = m.reviewed ? `.check[data-act="mistakeToggle"][data-id="${id}"]` : null; render(); } break; }
-    case "studyMs": studyMs = el.dataset.v; render(); break;
-    case "studyMk": studyMk = el.dataset.v || ""; render(); break;
-    case "openMistakes": studyMk = el.dataset.v || ""; studyMs = "all"; studySubject = null; studyTab = "mistakes"; render(); $("#main").scrollTop = 0; break;
     case "skMs": skSel = skSel === +el.dataset.v ? null : +el.dataset.v; render(); break;
     case "wsKey": wsKey = el.dataset.v; render(); break;
     case "wsPlay": wsPlay(); break;
@@ -3033,7 +3005,6 @@ document.addEventListener("submit", e => {
     if (vals.start && vals.end && vals.end <= vals.start) { alertField("f-end", "End time must be after the start time."); return; }
     const h = sheetHandlers; closeSheet(); h.onSave(vals);
   }
-  if (kind === "topic") { const inp = form.querySelector("input"), v = inp.value.trim(); if (!v || !studySubject) return; S.study.push({ id: uid(), kind: "topic", subject: studySubject, title: v, state: "new", created: today() }); save("study"); render(); const q = document.getElementById("topicIn"); q && q.focus(); }
   if (kind === "daily") { const inp = form.querySelector("input"), v = inp.value.trim(); if (!v) return; S.meta.dailyTasks = [...dailyList(), { id: uid(), text: v }]; if (!S.meta.dailySince) S.meta.dailySince = today(); save("meta"); render(); const q = document.getElementById("dailyIn"); q && q.focus(); }
   if (kind === "quickEvent") { const inp = form.querySelector("input"), v = inp.value.trim(); if (!v) return; const isB = /birthday|b-day|bday/i.test(v); S.events.push({ id: uid(), title: v, date: evSel, time: "", notes: "", type: isB ? "birthday" : "event", repeat: isB ? "yearly" : "" }); save("events"); render(); const q = document.getElementById("qeIn"); q && q.focus(); }
   if (kind === "goalStep") { const inp = form.querySelector("input"), v = inp.value.trim(), g = goalById(form.dataset.id); if (!v || !g) return; (g.steps || (g.steps = [])).push({ id: uid(), text: v, done: false, created: today() }); save("goals"); render(); const q = document.getElementById(inp.id); q && q.focus(); }
