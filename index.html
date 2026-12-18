@@ -760,13 +760,13 @@ input,select,textarea,.input{font-size:16px!important}
 @media (max-width:860px){.liftsec{padding:14px 12px}.liftsec h2{font-size:17px}}
 
 /* jump to upper/lower */
-.liftjump{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.liftjump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.liftjump-b{min-width:0}
 .liftjump-b{--lc:var(--c-gold);display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border-radius:var(--r-md);cursor:pointer;color:var(--c-text);text-align:left;font-weight:var(--fw-semibold);
   background:var(--c-surface);border:1px solid var(--c-line);transition:border-color var(--dur-1),background var(--dur-1)}
 .liftjump-lower{--lc:var(--c-sky)}
 .liftjump-b:hover{border-color:color-mix(in srgb,var(--lc) 55%,var(--c-line))}
 .lj-ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--lc) 16%,transparent);color:var(--lc)}
-.lj-t{color:var(--c-text);flex:1;white-space:nowrap}
+.lj-t{color:var(--c-text);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lj-n{font-size:var(--fs-xs);color:var(--c-text-2);background:var(--c-raised);border-radius:var(--r-xs);padding:1px 7px;font-variant-numeric:tabular-nums}
 .lj-arrow{color:var(--c-text-3);display:grid;transition:transform var(--dur-1)}
 .liftjump-b:hover .lj-arrow{transform:translateX(3px)}
@@ -799,6 +799,59 @@ input,select,textarea,.input{font-size:16px!important}
 .auth-logo{font-weight:var(--fw-bold);font-size:32px;letter-spacing:var(--ls-tight);color:var(--c-head);display:flex;align-items:center;gap:12px}.auth-logo i{width:13px;height:13px}
 .auth-err{color:var(--c-error);font-size:13px;margin:0;min-height:1em}
 .auth-switch{border:0;background:none;color:var(--accent);cursor:pointer;font-size:14px;padding:0}
+
+/* ===== Part B: navigation, connections, motion ===== */
+button.block,button.stat,.more-row{font:inherit;letter-spacing:inherit}
+.tab{position:relative;z-index:1}
+.tabs.has-ind .tab[aria-selected="true"]{background:none;box-shadow:none}
+.tab-ind{position:absolute;top:3px;bottom:3px;left:0;border-radius:11px;background:var(--c-raised);box-shadow:inset 0 0 0 1px var(--c-gold-line);pointer-events:none}
+.fq-bar,.lc-bar{transition:height var(--dur-3) var(--ease)}
+.stat b{transform-origin:left center}
+.tick{animation:tick var(--dur-3) var(--ease)}
+@keyframes tick{40%{transform:scale(1.14);color:var(--c-gold)}}
+.toast.pr{border-color:var(--c-gold-line);color:var(--c-head)}
+.toast.out{opacity:0;transition:opacity var(--dur-2)}
+.goal-links{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.goal-links .chip{color:var(--c-text)}
+.goal-links .ic{color:var(--c-text-3)}
+.card[data-act]{cursor:pointer}
+.more-sheet{gap:var(--sp-3)}
+.more-list{display:flex;flex-direction:column;gap:2px;margin:0 calc(var(--sp-2) * -1)}
+.more-row{display:flex;align-items:center;gap:var(--sp-3);min-height:60px;padding:var(--sp-2) 10px;border:0;border-radius:var(--r-md);background:none;color:var(--c-text);text-align:left;cursor:pointer;width:100%;transition:background var(--dur-1)}
+.more-row:active{background:var(--c-raised)}
+@media (hover:hover){.more-row:hover{background:var(--c-raised)}}
+.more-row .grow{display:flex;flex-direction:column;min-width:0;flex:1}
+.more-row .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more-ic{width:40px;height:40px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--c-raised);color:var(--c-text-2);flex:none;transition:background var(--dur-1),color var(--dur-1)}
+.more-ic svg{width:20px;height:20px}
+.more-row[aria-current="page"] .more-ic,.more-row[aria-pressed="true"] .more-ic{background:var(--c-gold-soft);color:var(--c-gold)}
+.more-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);font-size:var(--fs-xs);color:var(--c-text-2);border-top:1px solid var(--c-line);padding-top:var(--sp-3)}
+span.switch{display:inline-block}
+.tb-ind{display:none}
+@media (max-width:860px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;overflow:visible;padding:6px 8px calc(6px + env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  .tabbar .nav{min-width:0;min-height:52px;position:relative;z-index:1;padding:6px 2px}
+  .tabbar .nav span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tabbar .nav[aria-current="page"] svg{filter:none}
+  .tb-ind{display:block;position:absolute;top:6px;left:8px;width:calc((100% - 16px) / 5);height:52px;border-radius:14px;background:var(--c-gold-soft);transform:translateX(calc(var(--i,0) * 100%));transition:transform var(--dur-2) var(--ease)}
+  /* comfortable touch targets */
+  .btn{min-height:44px}
+  .btn.sm{min-height:40px}
+  .btn.icon{width:44px}.btn.icon.sm{width:40px}
+  .chip{min-height:40px}
+  .tab{min-height:40px}
+  .check{position:relative}
+  .item .check::before,.check:not(.pop)::before{content:"";position:absolute;inset:-10px}
+  /* keep the sheet above the on-screen keyboard */
+  .overlay{padding-bottom:var(--kb,0px)}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:350px){
+  main{padding-left:var(--sp-3);padding-right:var(--sp-3)}
+  .mg{gap:6px}.mgbtn{font-size:12px;padding:12px 2px}
+  .tabs .tab{font-size:13px;padding:0 4px}
+  .liftgrid{grid-template-columns:1fr}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -982,9 +1035,55 @@ const NAV = [["today","Today"],["tasks","Tasks"],["week","Week"],["events","Even
 function navHTML() {
   return NAV.map(([k, label]) => `<button class="nav" data-act="go" data-v="${k}" ${view === k ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${label}</button>`).join("");
 }
+/* phone tab bar: 4 pinned sections + More (which holds the rest). The choice is kept on this device only. */
+const DEFAULT_TABS = ["today", "tasks", "workouts", "study"];
+function pinnedTabs() {
+  try { const v = JSON.parse(localStorage.getItem("aurum-tabs")); if (Array.isArray(v) && v.length === 4 && new Set(v).size === 4 && v.every(k => NAV.some(n => n[0] === k))) return v; } catch (e) {}
+  return DEFAULT_TABS;
+}
+const navOrder = () => { const p = pinnedTabs(); return [...p, ...NAV.map(n => n[0]).filter(k => !p.includes(k))]; };
+const navLabel = k => (NAV.find(n => n[0] === k) || [k, k])[1];
+const navSvg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+ICON.more = '<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>';
+function navHint(k) {
+  const t = today();
+  if (k === "today") return fmtDate(t);
+  if (k === "tasks") { const l = visibleTodos(t); return `${l.filter(x => x.done).length} of ${l.length} done today`; }
+  if (k === "week") { const n = S.schedule.filter(b => b.day === dow(t)).length; return n ? `${n} plan${n > 1 ? "s" : ""} today` : "Nothing planned today"; }
+  if (k === "events") { const e = upcomingEvents(365)[0]; return e ? `${e.title} · ${whenLabel(e.date)}` : "Nothing coming up"; }
+  if (k === "workouts") return wentOn(t) ? "Logged today" : "Not logged today";
+  if (k === "study") { const p = allPapers().find(e => daysTo(e.d) >= 0); return p ? `${daysTo(p.d)} days to your first paper` : "CSEC subjects"; }
+  if (k === "goals") { const n = S.goals.filter(g => !g.done).length; return `${n} active goal${n === 1 ? "" : "s"}`; }
+  if (k === "streaks") { const L = lockInfo(); return L ? `${L.days} days locked in` : "No streak running"; }
+  return "";
+}
+let moreEdit = null; // null = menu; an array = choosing which tabs sit in the bar
+function moreSheet() {
+  const rest = navOrder().slice(4);
+  const row = (k, end, attrs) => `<button class="more-row" ${attrs}><span class="more-ic">${navSvg(k)}</span><span class="grow"><b>${navLabel(k)}</b><span class="small muted">${esc(navHint(k))}</span></span>${end}</button>`;
+  const body = moreEdit
+    ? `<div><h2>Choose your 4 tabs</h2><p class="small muted" style="margin:4px 0 0">These sit in the bar at the bottom. Everything else stays under More.</p></div>
+      <div class="more-list">${NAV.map(([k]) => row(k, `<span class="switch" aria-hidden="true" aria-checked="${moreEdit.includes(k)}"></span>`, `data-act="morePin" data-v="${k}" role="switch" aria-checked="${moreEdit.includes(k)}" aria-pressed="${moreEdit.includes(k)}"`)).join("")}</div>
+      <div class="row" style="justify-content:space-between"><span class="small muted num">${moreEdit.length} of 4 chosen</span><div class="row"><button class="btn" data-act="moreEdit" data-v="">Cancel</button><button class="btn primary" data-act="moreSave" ${moreEdit.length === 4 ? "" : "disabled"}>Save</button></div></div>`
+    : `<h2>More</h2><div class="more-list">${rest.map(k => row(k, `<span class="muted" style="display:grid">${ic("chevR")}</span>`, `data-act="moreGo" data-v="${k}" ${view === k ? 'aria-current="page"' : ""}`)).join("")}</div>
+      <button class="btn" data-act="moreEdit" data-v="1">Change the tabs in the bar</button>
+      <div class="more-foot"><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="dot"></span><span class="syncText"></span></span><button class="signout" data-act="signOut" style="padding:0;min-height:32px">Sign out</button></div>`;
+  $("#sheetRoot").innerHTML = `<div class="overlay" data-act="closeSheet"><div class="sheet more-sheet" role="dialog" aria-modal="true" aria-label="More">${body}</div></div>`;
+  sheetHandlers = { fields: [], onSave() {}, onDelete: null };
+  setSync(syncState);
+}
 function renderNav() {
-  $("#rail").innerHTML = `<div class="brand"><i></i>Aurum</div>${navHTML()}<div class="sync"><span class="dot"></span><span class="syncText"></span></div><button class="signout" data-act="signOut">Sign out</button>`;
-  $("#tabbar").innerHTML = navHTML();
+  const rail = $("#rail"), bar = $("#tabbar"), p = pinnedTabs(), sig = p.join();
+  if (!rail.firstChild) rail.innerHTML = `<div class="brand"><i></i>Aurum</div>${navHTML()}<div class="sync"><span class="dot"></span><span class="syncText"></span></div><button class="signout" data-act="signOut">Sign out</button>`;
+  if (bar.dataset.sig !== sig) {
+    bar.innerHTML = `<i class="tb-ind" aria-hidden="true"></i>` + p.map(k => `<button class="nav" data-act="go" data-v="${k}">${navSvg(k)}<span>${navLabel(k)}</span></button>`).join("") + `<button class="nav" data-act="more" aria-haspopup="dialog">${navSvg("more")}<span>More</span></button>`;
+    bar.dataset.sig = sig;
+  }
+  const setCur = (b, on) => on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+  rail.querySelectorAll(".nav").forEach(b => setCur(b, b.dataset.v === view));
+  const idx = p.indexOf(view) < 0 ? 4 : p.indexOf(view);
+  bar.querySelectorAll(".nav").forEach((b, i) => setCur(b, i === idx));
+  bar.style.setProperty("--i", idx);
   setSync(syncState);
 }
 
@@ -1237,10 +1336,10 @@ function scheduleCard() {
   };
   const td = itemsFor(t), showTmr = !td.lastEnd || now >= td.lastEnd;
   const d = showTmr ? addDays(t, 1) : t, it = showTmr ? itemsFor(d) : td, isT = d === t;
-  const evHTML = it.timed.map(e => `<div class="block" style="--c:${(ETYPES[e.type] || ETYPES.event)[1]};cursor:default"><span class="t">${esc(e.title)}</span><span class="tm num">${fmtTime(e.time)} · ${(ETYPES[e.type] || ETYPES.event)[0]}</span></div>`).join("");
+  const evHTML = it.timed.map(e => `<button class="block" style="--c:${(ETYPES[e.type] || ETYPES.event)[1]}" data-act="openEvDay" data-d="${d}"><span class="t">${esc(e.title)}</span><span class="tm num">${fmtTime(e.time)} · ${(ETYPES[e.type] || ETYPES.event)[0]}</span></button>`).join("");
   return `<section class="card"><div class="card-h"><h2>${isT ? "Today's schedule" : `Tomorrow · ${DAYS[dow(d)]}`}</h2><button class="btn ghost sm" data-act="go" data-v="week">Full week</button></div>
       ${!isT && td.lastEnd ? `<p class="small muted" style="margin:0">Today's done. Here's what's next.</p>` : ""}
-      ${it.c ? `<p class="small muted" style="margin:0;font-weight:650">School · Day ${it.c.day}</p><div class="list" style="gap:6px">${it.c.list.map(e => { const live = isT && PERIODS[e[1]][0] <= now && now < PERIODS[e[2]][1]; return `<div class="block ${live ? "now" : ""}" style="--c:${SUBJ[e[0]].color};cursor:default"><span class="t">${SUBJ[e[0]].name}</span><span class="tm num">${ttTime(e)}${live ? " · now" : ""}</span></div>`; }).join("")}</div>` : (dow(d) < 5 && !(S.meta && S.meta.cycle) ? `<button class="btn sm" data-act="openTimetable" style="align-self:flex-start">Set the school cycle day</button>` : "")}
+      ${it.c ? `<p class="small muted" style="margin:0;font-weight:650">School · Day ${it.c.day}</p><div class="list" style="gap:6px">${it.c.list.map(e => { const live = isT && PERIODS[e[1]][0] <= now && now < PERIODS[e[2]][1]; return `<button class="block ${live ? "now" : ""}" style="--c:${SUBJ[e[0]].color}" data-act="openTT" data-v="${it.c.day}"><span class="t">${SUBJ[e[0]].name}</span><span class="tm num">${ttTime(e)}${live ? " · now" : ""}</span></button>`; }).join("")}</div>` : (dow(d) < 5 && !(S.meta && S.meta.cycle) ? `<button class="btn sm" data-act="openTimetable" style="align-self:flex-start">Set the school cycle day</button>` : "")}
       ${it.b.length || evHTML ? `${it.c ? `<p class="small muted" style="margin:0;font-weight:650">Your plans</p>` : ""}<div class="list" style="gap:8px">${it.b.map(b => blockHTML(b, isT)).join("")}${evHTML}</div>` : (it.c ? "" : `<p class="empty">Nothing scheduled for ${DAYS[dow(d)]}.</p>`)}
     </section>`;
 }
@@ -1255,17 +1354,17 @@ function vToday() {
   return `<div class="head"><div><h1>${greet}</h1><p class="sub">${DAYS[dow(t)]}, ${MON[d.getMonth()]} ${d.getDate()}</p></div></div>
   ${verseCard()}
   <div class="stats">
-    <div class="stat"><b>${done}/${list.length}</b><span>tasks done today</span></div>
-    <button class="stat" data-act="go" data-v="workouts" style="text-align:left;cursor:pointer;color:inherit"><b>${wk}</b><span>${gymToday ? "gym days this week · logged today" : "gym days this week · log today"}</span></button>
+    <button class="stat" data-act="goTasks"><b data-tk="tasks">${done}/${list.length}</b><span>tasks done today</span></button>
+    <button class="stat" data-act="goGym" data-v="${gymToday ? "week" : "today"}"><b data-tk="gymwk">${wk}</b><span>${gymToday ? "gym days this week · logged today" : "gym days this week · log today"}</span></button>
     <button class="stat flame" data-act="go" data-v="streaks" style="text-align:left;cursor:pointer;color:inherit"><b>${L ? L.days : 0}</b><span>days locked in</span></button>
-    <div class="stat"><b>${ev.length ? whenLabel(ev[0].date).replace("in ", "") : "—"}</b><span>${ev.length ? "until " + esc(ev[0].title) : "no events soon"}</span></div>
+    <button class="stat" data-act="openEvDay" data-d="${ev.length ? ev[0].date : t}"><b>${ev.length ? whenLabel(ev[0].date).replace("in ", "") : "—"}</b><span>${ev.length ? "until " + esc(ev[0].title) : "no events soon"}</span></button>
   </div>
   <div class="grid g2">
     <section class="card ${list.length && done === list.length ? "tasks-done" : ""}"><div class="card-h"><h2>${list.length && done === list.length ? "Today's tasks · all done" : "Today's tasks"}</h2><button class="btn ghost sm" data-act="go" data-v="tasks">All tasks</button></div>${todoList(t, { key: "home" })}</section>
     ${scheduleCard()}
     <section class="card"><div class="card-h"><h2>Coming up</h2><button class="btn ghost sm" data-act="addEvent">Add event</button></div><div>${ev.map(evRow).join("") || `<p class="empty">No events in the next 30 days.</p>`}</div></section>
-    <section class="card"><div class="card-h"><h2>Locked in</h2><button class="btn ghost sm" data-act="go" data-v="streaks">Open</button></div>
-      ${L ? `<div class="row" style="align-items:flex-end;gap:10px"><b class="num" style="font-size:48px;line-height:1;color:var(--flame)">${L.days}</b><span class="muted" style="padding-bottom:6px">days · next milestone ${L.next} (${L.next - L.days} to go)</span></div><div class="lock-bar"><i style="width:${Math.round(L.pct * 100)}%"></i></div>` : `<p class="empty">No streak running.</p>`}</section>
+    <section class="card" data-act="go" data-v="streaks" role="button" tabindex="0"><div class="card-h"><h2>Locked in</h2><button class="btn ghost sm" data-act="go" data-v="streaks">Open</button></div>
+      ${L ? `<div class="row" style="align-items:flex-end;gap:10px"><b class="num" style="font-size:48px;line-height:1;color:var(--flame)">${L.days}</b><span class="muted" style="padding-bottom:6px">days · next milestone ${L.next} (${L.next - L.days} to go)</span></div><div class="lock-bar"><i data-pk="lock" style="width:${Math.round(L.pct * 100)}%"></i></div>` : `<p class="empty">No streak running.</p>`}</section>
   </div>`;
 }
 
@@ -1467,7 +1566,7 @@ function savePast() {
   const d = past.date; if (!d || d >= today() || wentOn(d) || !past.pick.size) return;
   S.gym[d] = { groups: GROUPS.map(g => g[0]).filter(k => past.pick.has(k)), at: Date.now(), late: true };
   save("gym"); closeSheet(); render();
-  const n = document.createElement("div"); n.className = "toast"; n.textContent = `Workout logged for ${fmtDate(d)}`; document.body.appendChild(n); setTimeout(() => n.remove(), 2600);
+  toast(`Workout logged for ${fmtDate(d)}`);
 }
 function logGymToday() {
   const t = today();
@@ -1517,10 +1616,10 @@ function vGym() {
     <section class="card"><div class="card-h"><h2>${DAYS[dow(t)]}, ${MON[d.getMonth()]} ${d.getDate()}</h2>${done ? `<span class="pill good">Done</span>` : `<span class="pill">Not logged yet</span>`}</div>${logCard}</section>
     <button class="past-link" data-act="pastOpen"><span class="past-ic" aria-hidden="true">${ic("history")}</span><span class="past-txt"><b>Forgot to log a day?</b><span class="small muted">Add a workout you missed</span></span><span class="past-arrow" aria-hidden="true">${ic("chevR")}</span></button>
     <div class="stats">
-      <div class="stat"><b>${gymCount(ws, t)}</b><span>this week</span></div>
-      <div class="stat"><b>${gymCount(monthStart, t)}</b><span>this month</span></div>
-      <div class="stat"><b>${gymCount(y + "-01-01", t)}</b><span>this year</span></div>
-      <div class="stat"><b>${gymDays().length}</b><span>all time</span></div>
+      <button class="stat" data-act="goGym" data-v="week"><b>${gymCount(ws, t)}</b><span>this week</span></button>
+      <button class="stat" data-act="goGym" data-v="month"><b>${gymCount(monthStart, t)}</b><span>this month</span></button>
+      <button class="stat" data-act="goGym" data-v="year"><b>${gymCount(y + "-01-01", t)}</b><span>this year</span></button>
+      <button class="stat" data-act="goGym" data-v="freq"><b>${gymDays().length}</b><span>all time</span></button>
     </div>
     <section class="card"><h2>Last trained</h2><div class="list">${GROUPS.map(([k, n]) => { const l = lastTrained(k), ago = l ? daysBetween(l, t) : null;
       return `<div class="item"><i style="width:10px;height:10px;border-radius:50%;background:${GCOL[k]};flex:none"></i><span class="grow">${n}</span><span class="pill ${ago === null ? "" : ago >= 7 ? "flame" : ago <= 2 ? "good" : "accent"}">${ago === null ? "Not yet" : ago === 0 ? "Today" : ago === 1 ? "Yesterday" : ago + " days ago"}</span></div>`; }).join("")}</div></section>`;
@@ -1558,7 +1657,7 @@ function vGym() {
         <div class="fq-y">${ticks.slice().reverse().map(t => `<span class="num">${t}</span>`).join("")}</div>
         <div class="fq-plot">
           ${ticks.map(t => `<i class="fq-grid" style="bottom:${t / top * 100}%"></i>`).join("")}
-          <div class="fq-bars">${GROUPS.map(([k, n], i) => `<div class="fq-col"><div class="fq-bar ${vals[i] === mx && mx > 0 ? "top" : ""}" style="height:${vals[i] / top * 100}%;--g:${GCOL[k]}"><span class="num">${vals[i]}</span></div></div>`).join("")}</div>
+          <div class="fq-bars">${GROUPS.map(([k, n], i) => `<div class="fq-col"><div class="fq-bar ${vals[i] === mx && mx > 0 ? "top" : ""}" data-pk="fq${i}" data-pp="height" style="height:${vals[i] / top * 100}%;--g:${GCOL[k]}"><span class="num">${vals[i]}</span></div></div>`).join("")}</div>
         </div>
         <div></div>
         <div class="fq-x">${GROUPS.map(([k, n]) => `<span><i style="background:${GCOL[k]}"></i>${n}</span>`).join("")}</div>
@@ -1621,7 +1720,7 @@ function nextPaper(k) { const ps = (EXAMS[k] || []).filter(e => daysTo(e.d) >= 0
 function examCountdownCard() {
   const ps = allPapers(), up = ps.filter(e => daysTo(e.d) >= 0), first = up[0];
   if (!first) return "";
-  return `<section class="examcd">
+  return `<section class="examcd" data-act="openSubject" data-v="${first.k}" role="button" tabindex="0" style="cursor:pointer" aria-label="Open ${SUBJ[first.k].name}">
     <div class="examcd-h"><div><p class="examcd-k">CSEC May–June 2027</p><h2><span class="num">${daysTo(first.d)}</span> days to your first paper</h2><p class="muted small" style="margin:0">${SUBJ[first.k].name} Paper ${first.p} · ${fmtDate(first.d)} · ${examTime(first)}</p></div></div>
   </section>`;
 }
@@ -1697,7 +1796,9 @@ function liftSetForm(l, e) {
   openForm(e ? `Edit set · ${l.name}` : `Log a set · ${l.name}`, [{ k: "date", label: "Date", type: "date", req: true, def: today() }, [{ k: "weight", label: "Weight (lb)", type: "number", req: true }, { k: "reps", label: "Reps", type: "number", req: true }]],
     e ? { date: e.date, weight: e.weight, reps: e.reps } : { date: today() },
     v => { if (!(v.weight > 0) || !(v.reps > 0)) return; const rec = { date: v.date > today() ? today() : v.date, weight: +v.weight, reps: Math.round(+v.reps) };
-      if (e) Object.assign(e, rec); else (l.entries = l.entries || []).push({ id: uid(), ...rec }); save("lifts"); render(); },
+      const before = liftStats(l), isPR = !e && before && rec.weight > before.best.weight;
+      if (e) Object.assign(e, rec); else (l.entries = l.entries || []).push({ id: uid(), ...rec }); save("lifts"); render();
+      if (isPR) { toast(`New personal record · ${lb(rec.weight)} × ${rec.reps}`, "pr"); buzz([18, 40, 18]); } else if (!e) toast("Set logged"); },
     e ? () => { l.entries = l.entries.filter(x => x !== e); save("lifts"); render(); } : null);
   setTimeout(() => document.querySelectorAll(".sheet input[type=number]").forEach(i => { i.step = "any"; i.min = "0"; i.inputMode = "decimal"; }));
 }
@@ -1765,7 +1866,8 @@ function goalCard(g) {
     </div>
     ${g.why ? `<p class="goal-why">${esc(g.why)}</p>` : ""}
     ${g.created || g.target ? `<span class="small muted goal-dates">${[g.created ? `Added ${fmtLong(g.created)}` : "", g.target ? `Target ${fmtLong(g.target)}` : ""].filter(Boolean).join(" · ")}</span>` : ""}
-    ${steps.length ? `<div class="goal-prog"><div class="goal-bar"><i style="width:${Math.round(pct * 100)}%"></i></div><span class="num">${doneN}/${steps.length} steps</span></div>` : ""}
+    ${goalLinks(g)}
+    ${steps.length ? `<div class="goal-prog"><div class="goal-bar"><i data-pk="g-${g.id}" style="width:${Math.round(pct * 100)}%"></i></div><span class="num">${doneN}/${steps.length} steps</span></div>` : ""}
     <div class="list">${steps.map(x => `<div class="item ${x.done ? "done" : ""}"><button class="check ${x.done ? "on" : ""}" data-act="goalStep" data-id="${g.id}" data-s="${x.id}" aria-label="Mark ${esc(x.text)} ${x.done ? "not done" : "done"}"></button><span class="grow"><span class="step-t">${esc(x.text)}</span>${x.created ? `<span class="step-date">Added ${fmtShort(x.created)}</span>` : ""}</span><button class="btn ghost sm icon x" data-act="delGoalStep" data-id="${g.id}" data-s="${x.id}" aria-label="Delete step">${ic("x", "ic-sm")}</button></div>`).join("")}</div>
     ${g.done ? "" : `<form class="addrow" data-form="goalStep" data-id="${g.id}"><input class="input" id="gs-${g.id}" placeholder="Add a step towards this goal" aria-label="Add a step to ${esc(g.title)}"><button class="btn sm">Add</button></form>`}
     <div class="goal-foot"><button class="btn ghost sm" data-act="editGoal" data-id="${g.id}">Edit</button>
@@ -2029,7 +2131,11 @@ function toggleGoalDone(id) { const g = goalById(id); if (g) { g.done = !g.done;
     kn.style.transition = fill.style.transition = txt.style.transition = "none"; t.setPointerCapture(e.pointerId); buzz(5);
   });
   document.addEventListener("pointermove", e => { if (!tr) return; set(e.clientX - sx); });
-  const up = () => { if (!tr) return; finish(x > max * 0.85); };
+  const up = () => { if (!tr) return;
+    if (x < 6) { const t = tr, tx = txt; if (t.dataset.armed && Date.now() - t.dataset.armed < 3500) { finish(true); return; }
+      t.dataset.armed = Date.now(); finish(false); tx.textContent = "Tap again to complete";
+      setTimeout(() => { if (t.isConnected && !t.classList.contains("done")) { tx.textContent = "Slide to complete"; delete t.dataset.armed; } }, 3500); return; }
+    finish(x > max * 0.85); };
   document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
   document.addEventListener("keydown", e => { const t = e.target.closest && e.target.closest(".slide-cf"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tr = t; kn = t.querySelector(".sc-knob"); fill = t.querySelector(".sc-fill"); txt = t.querySelector(".sc-txt"); max = t.clientWidth - kn.offsetWidth - 6; finish(true); } });
 })();
@@ -2042,6 +2148,83 @@ function toggleGoalDone(id) { const g = goalById(id); if (g) { g.done = !g.done;
     ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, done));
   });
 })();
+/* ---------- navigation state, Back/Forward and scroll restore ---------- */
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const navState = () => ({ view, taskDate, studySubject, studyTab, ttDay, liftSel, gymTab, gymFreq, gymCursor, gymSel, goalTab, goalArea, evSel, evCursor });
+function applyNav(s) {
+  if (VIEWS[s.view]) view = s.view;
+  taskDate = s.taskDate || today(); studySubject = s.studySubject || null; studyTab = s.studyTab || "subjects"; ttDay = s.ttDay || null;
+  liftSel = s.liftSel || null; gymTab = s.gymTab || "today"; gymFreq = s.gymFreq || "year"; gymCursor = s.gymCursor || today(); gymSel = s.gymSel || null;
+  goalTab = s.goalTab || "active"; goalArea = s.goalArea || ""; evSel = s.evSel || today(); evCursor = s.evCursor || today();
+}
+// a new history entry is made when the screen changes (section, or opening a subject / an exercise); tabs and filters update the current entry
+const navKey = () => [view, view === "study" ? studySubject || "" : "", view === "workouts" && gymTab === "lifts" ? liftSel || "" : ""].join("|");
+let navId = Date.now(), navKeyLast = null, navPopping = false;
+const scrollPos = {};
+function syncHistory() {
+  const key = navKey();
+  try {
+    if (navKeyLast === null || navPopping || key === navKeyLast) history.replaceState({ id: navId, key, from: (history.state && history.state.from) || null, nav: navState() }, "", "#" + view);
+    else { navId = Date.now() + Math.random(); history.pushState({ id: navId, key, from: navKeyLast, nav: navState() }, "", "#" + view); }
+  } catch (e) {}
+  navKeyLast = key;
+}
+window.addEventListener("popstate", e => {
+  const s = e.state; if (sheetHandlers) closeSheet();
+  if (s && s.nav) { applyNav(s.nav); navId = s.id; } else { const v = location.hash.slice(1); if (VIEWS[v]) view = v; }
+  navPopping = true; render(); navPopping = false;
+  $("#main").scrollTop = scrollPos[navId] || 0;
+});
+document.getElementById("main").addEventListener("scroll", () => { scrollPos[navId] = $("#main").scrollTop; }, { passive: true });
+// "back to the list" buttons: if the list is the screen we came from, really go back (restores its scroll and filters)
+function backOr(apply) {
+  const keep = navState(); apply(); const target = navKey();
+  if (history.state && history.state.from === target) { applyNav(keep); history.back(); }
+  else { render(); $("#main").scrollTop = 0; }
+}
+function toast(msg, kind = "") {
+  document.querySelectorAll(".toast").forEach(x => x.remove());
+  const n = document.createElement("div"); n.className = "toast " + kind; n.setAttribute("role", "status"); n.textContent = msg; document.body.appendChild(n);
+  setTimeout(() => { n.classList.add("out"); setTimeout(() => n.remove(), 220); }, kind === "pr" ? 3400 : 2400);
+}
+/* small motion after each draw: sliding tab highlight, bars that grow from their last value, numbers that tick when they change */
+const lastInd = {}, lastBar = {}, lastTick = {};
+function afterRender() {
+  const still = reducedMotion();
+  document.querySelectorAll("#main .tabs").forEach(t => {
+    const sel = t.querySelector('[aria-selected="true"]'); if (!sel) return;
+    const ind = document.createElement("i"); ind.className = "tab-ind"; t.prepend(ind); t.classList.add("has-ind");
+    const to = { x: sel.offsetLeft, w: sel.offsetWidth }, from = lastInd[view], put = p => { ind.style.transform = `translateX(${p.x}px)`; ind.style.width = p.w + "px"; };
+    lastInd[view] = to;
+    if (from && !still && (from.x !== to.x || from.w !== to.w)) { put(from); ind.getBoundingClientRect(); ind.style.transition = "transform var(--dur-2) var(--ease), width var(--dur-2) var(--ease)"; put(to); } else put(to);
+  });
+  document.querySelectorAll("#main [data-pk]").forEach(el => {
+    const k = el.dataset.pk, prop = el.dataset.pp || "width", v = el.style[prop], p = lastBar[k]; lastBar[k] = v;
+    if (p && p !== v && !still) { el.style.transition = "none"; el.style[prop] = p; el.getBoundingClientRect(); el.style.transition = ""; el.style[prop] = v; }
+  });
+  document.querySelectorAll("#main [data-tk]").forEach(el => {
+    const k = el.dataset.tk, v = el.textContent, p = lastTick[k]; lastTick[k] = v;
+    if (p !== undefined && p !== v && !still) el.classList.add("tick");
+  });
+}
+/* keep sheets clear of the on-screen keyboard */
+if (window.visualViewport) {
+  const vv = window.visualViewport, kb = () => document.documentElement.style.setProperty("--kb", Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) + "px");
+  vv.addEventListener("resize", kb); vv.addEventListener("scroll", kb);
+  document.addEventListener("focusin", e => { if (e.target.closest && e.target.closest(".sheet") && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) setTimeout(() => e.target.scrollIntoView({ block: "center", behavior: "auto" }), 280); });
+}
+/* links from a goal to the lift or subject it is about (matched by name; nothing is stored) */
+function goalLinks(g) {
+  const t = " " + (g.title || "") + " ", out = [], chev = ic("chevR", "ic-sm");
+  const lift = (S.lifts || []).find(l => l.name && t.toLowerCase().includes(l.name.toLowerCase()));
+  if (lift) out.push(`<button class="chip" data-act="openLift" data-id="${lift.id}">${esc(lift.name)} history${chev}</button>`);
+  const tests = { addmath: /add(itional)?\.? ?math/i, math: /\bmath(s|ematics)?\b/i, english: /\benglish\b/i, pob: /\bpob\b|principles of business/i, it: /\bIT\b|information technology/, chem: /\bchem(istry)?\b/i, bio: /\bbio(logy)?\b/i, phys: /\bphys(ics)?\b/i };
+  let subs = SUBJECTS.filter(s => tests[s.k].test(t)).map(s => s.k);
+  if (subs.includes("addmath")) subs = subs.filter(k => k !== "math");
+  subs.slice(0, 2).forEach(k => out.push(`<button class="chip" data-act="openSubj" data-v="${k}">${SUBJ[k].short} notes and exams${chev}</button>`));
+  if (!subs.length && !lift && g.area === "school" && /csec|exam|grade|subject/i.test(t)) out.push(`<button class="chip" data-act="openSubj" data-v="">CSEC subjects${chev}</button>`);
+  return out.length ? `<div class="goal-links">${out.join("")}</div>` : "";
+}
 /* ---------- swipe between sections and their sub-tabs ---------- */
 let slideDir = "";
 const SUBTABS = {
@@ -2050,7 +2233,7 @@ const SUBTABS = {
   goals: { get: () => goalTab, set: v => { goalTab = v; }, list: ["active", "achieved"] }
 };
 function swipeStep(dir, sub) {
-  const order = NAV.map(n => n[0]), st = SUBTABS[view];
+  const order = navOrder(), st = SUBTABS[view];
   if (sub) {
     if (!st || !st.get()) return;
     const j = st.list.indexOf(st.get()) + dir; if (j < 0 || j >= st.list.length) return;
@@ -2058,11 +2241,10 @@ function swipeStep(dir, sub) {
   }
   const k = order.indexOf(view) + dir; if (k < 0 || k >= order.length) return;
   slideDir = dir > 0 ? "left" : "right"; view = order[k];
-  try { history.replaceState(null, "", "#" + view); } catch (e) {}
   render(); $("#main").scrollTop = 0;
 }
 function canStep(dir, sub) {
-  const order = NAV.map(n => n[0]), st = SUBTABS[view];
+  const order = navOrder(), st = SUBTABS[view];
   if (sub) { if (!st || !st.get()) return false; const j = st.list.indexOf(st.get()) + dir; return j >= 0 && j < st.list.length; }
   const k = order.indexOf(view) + dir; return k >= 0 && k < order.length;
 }
@@ -2110,8 +2292,8 @@ function render() {
   $("#main").removeAttribute("aria-busy");
   $("#main").innerHTML = `<div class="wrap ${slideDir ? "slide-" + slideDir : ""}">${VIEWS[view]()}</div>`;
   slideDir = "";
+  syncHistory(); afterRender();
   if (popSel) { const c = $("#main").querySelector(popSel); if (c && c.classList.contains("on") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { c.classList.add("pop"); buzz(14); } popSel = null; }
-  const cur = document.querySelector('#tabbar .nav[aria-current="page"]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
   if (focusId) { const el = document.getElementById(focusId); if (el) { if (val !== null) el.value = val; el.focus(); } }
   if (view === "ai") { const log = $("#chatLog"); if (log) log.lastElementChild?.scrollIntoView({ block: "nearest" }); }
 }
@@ -2160,7 +2342,7 @@ function backOut() {
   if (view === "events" && (evCursor.slice(0, 7) !== today().slice(0, 7) || evSel !== today())) { evCursor = today(); evSel = today(); render(); return; }
   if (view !== "today") go("today");
 }
-function go(v) { view = v; try { history.replaceState(null, "", "#" + v); } catch (e) { location.hash = v; } render(); $("#main").scrollTop = 0; }
+function go(v) { view = v; render(); $("#main").scrollTop = 0; }
 
 /* ---------- forms (sheet) ---------- */
 function openForm(title, fields, values, onSave, onDelete) {
@@ -2209,10 +2391,26 @@ document.addEventListener("click", e => {
   if (a === "closeSheet") { if (el.classList.contains("overlay") && e.target !== el) return; closeSheet(); return; }
   if (a === "sheetDelete") { if (e.detail !== 0) return; const h = sheetHandlers; closeSheet(); h && h.onDelete && h.onDelete(); return; }
   switch (a) {
-    case "go": go(el.dataset.v); break;
+    case "go":
+      if (el.closest("#tabbar,#rail") && el.dataset.v === view) { // tapping the tab you are on: back to its first screen, then to the top
+        if (view === "study" && studySubject) { studySubject = null; render(); } else if (view === "workouts" && liftSel) { liftSel = null; render(); }
+        $("#main").scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+      } else go(el.dataset.v);
+      break;
+    case "more": moreEdit = null; moreSheet(); buzz(6); break;
+    case "moreGo": closeSheet(); go(el.dataset.v); break;
+    case "moreEdit": moreEdit = el.dataset.v ? pinnedTabs().slice() : null; moreSheet(); break;
+    case "morePin": { const k = el.dataset.v, i = moreEdit.indexOf(k); if (i >= 0) moreEdit.splice(i, 1); else if (moreEdit.length < 4) moreEdit.push(k); else { toast("Turn one off first: the bar holds 4"); break; } moreSheet(); break; }
+    case "moreSave": if (moreEdit && moreEdit.length === 4) { const ord = NAV.map(n => n[0]); try { localStorage.setItem("aurum-tabs", JSON.stringify(moreEdit.slice().sort((a, b) => ord.indexOf(a) - ord.indexOf(b)))); } catch (e) {} moreEdit = null; closeSheet(); render(); toast("Tabs updated"); } break;
+    case "goTasks": taskDate = today(); go("tasks"); break;
+    case "goGym": liftSel = null; gymTab = el.dataset.v; gymCursor = today(); gymSel = null; if (gymTab === "freq") gymFreq = "year"; go("workouts"); break;
+    case "openTT": studySubject = null; studyTab = "timetable"; ttDay = +el.dataset.v || null; go("study"); break;
+    case "openEvDay": evSel = el.dataset.d; evCursor = el.dataset.d; go("events"); break;
+    case "openLift": if (liftById(id)) { liftSel = id; gymTab = "lifts"; go("workouts"); } break;
+    case "openSubj": studySubject = el.dataset.v || null; studyTab = "subjects"; go("study"); break;
     case "liftJump": { const sec = document.getElementById("liftsec-" + el.dataset.cat); if (sec) { sec.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); sec.classList.remove("flash"); void sec.offsetWidth; sec.classList.add("flash"); } break; }
     case "liftOpen": liftSel = el.dataset.id; render(); $("#main").scrollTop = 0; break;
-    case "liftBack": liftSel = null; render(); break;
+    case "liftBack": backOr(() => { liftSel = null; }); break;
     case "liftAdd": { const cat = el.dataset.cat || "upper"; openForm(`Add ${cat === "lower" ? "lower" : "upper"} body exercise`, [{ k: "name", label: "Exercise name", req: true, list: LIFT_SUGGEST.filter(n => guessCat(n) === cat) }, { k: "cat", label: "Section", type: "select", opts: CAT_OPTS }], { cat }, v => { if (!v.name) return; const l = { id: uid(), name: v.name, cat: v.cat || cat, entries: [] }; S.lifts.push(l); save("lifts"); liftSel = l.id; render(); setTimeout(() => liftSetForm(l), 50); }); break; }
     case "liftRename": { const l = liftById(id); if (l) openForm("Edit exercise", [{ k: "name", label: "Exercise name", req: true }, { k: "cat", label: "Section", type: "select", opts: CAT_OPTS }], { name: l.name, cat: liftCat(l) }, v => { if (v.name) l.name = v.name; l.cat = v.cat; save("lifts"); render(); }); break; }
     case "liftLog": { const l = liftById(id); if (l) liftSetForm(l); break; }
@@ -2240,7 +2438,7 @@ document.addEventListener("click", e => {
     case "exportLessons": exportLessons(); break;
     case "gymTab": liftSel = null; gymTab = el.dataset.v; gymCursor = today(); gymSel = null; render(); break;
     case "gymPick": { if (wentOn(today())) break; const k = el.dataset.v; gymPick.has(k) ? gymPick.delete(k) : gymPick.add(k); render(); break; }
-    case "gymLog": if (logGymToday()) render(); break;
+    case "gymLog": if (logGymToday()) { render(); toast("Workout logged"); buzz(12); } break;
     case "pastOpen": openPast(); break;
     case "pastDay": past.date = el.dataset.d; pastSheet(); break;
     case "pastPick": { const k = el.dataset.v; past.pick.has(k) ? past.pick.delete(k) : past.pick.add(k); pastSheet(); break; }
@@ -2268,7 +2466,7 @@ document.addEventListener("click", e => {
     case "goalDone": toggleGoalDone(id); break;
     case "openTimetable": studyTab = "timetable"; studySubject = null; go("study"); break;
     case "ttDay": ttDay = +el.dataset.v; render(); break;
-    case "openSubject": studySubject = el.dataset.v || null; render(); $("#main").scrollTop = 0; break;
+    case "openSubject": if (el.dataset.v) { studySubject = el.dataset.v; render(); $("#main").scrollTop = 0; } else backOr(() => { studySubject = null; }); break;
     case "lockEdit": openForm("Change start date", [{ k: "start", label: "Locked in since", type: "date", req: true }], { start: S.meta.lockedIn ? S.meta.lockedIn.start : today() }, v => { if (v.start > today()) return; S.meta.lockedIn = { ...(S.meta.lockedIn || {}), start: v.start }; save("meta"); render(); }); break;
     case "lockStart": S.meta.lockedIn = { start: today() }; save("meta"); render(); break;
     case "lockReset": { openForm("Reset to day 0?", [], {}, () => {}, () => { const L = lockInfo(); S.meta.lockedIn = { start: addDays(today(), 1), best: L ? L.best : 0 }; save("meta"); render(); });
@@ -2402,7 +2600,6 @@ User: ${q}`;
     fbUser = u; box.hidden = !!u;
     if (u) connect(); else setSync("local");
   });
-  window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VIEWS[v] && v !== view) { view = v; render(); } });
   setInterval(() => { if (!sheetHandlers && !liftDragging && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") render(); }, 60000);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
