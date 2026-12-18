@@ -450,12 +450,12 @@ button.stat:hover{background:var(--c-raised)}
 .xc-d{aspect-ratio:1;border-radius:10px;background:var(--c-bg-2);border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums;color:var(--c-text-3);padding:2px;font-family:inherit;min-width:0}
 .xc-d.blank{background:none}
 .xc-d.today{border-color:var(--c-head);color:var(--c-head)}
-.xc-d.ex{cursor:pointer;color:var(--c-head);background:linear-gradient(150deg,color-mix(in srgb,var(--s) 50%,var(--c-bg-2)),color-mix(in srgb,var(--s) 22%,var(--c-bg-2)) 58%,color-mix(in srgb,var(--s) 34%,var(--c-bg-2)));border-color:color-mix(in srgb,var(--s) 62%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.xc-d.ex{cursor:pointer;color:#fff;font-weight:var(--fw-bold);text-shadow:0 1px 2px rgba(0,0,0,.55);background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 46%,rgba(0,0,0,.16)),linear-gradient(135deg,color-mix(in srgb,var(--s) 88%,#fff) 0 50%,color-mix(in srgb,var(--s2,var(--s)) 88%,#fff) 50% 100%);border-color:color-mix(in srgb,var(--s) 55%,#fff);box-shadow:0 0 12px color-mix(in srgb,var(--s) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.xc-d.ex .xc-dots i{background:radial-gradient(circle at 32% 28%,#fff 0,color-mix(in srgb,var(--s) 30%,#fff) 60%,color-mix(in srgb,var(--s) 60%,#fff) 100%);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
 .xc-d.ex.past{opacity:.5}
-.xc-d.ex[aria-pressed="true"]{border-color:var(--c-head);box-shadow:0 0 0 2px color-mix(in srgb,var(--c-head) 35%,transparent)}
+.xc-d.ex[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--c-head),0 0 14px color-mix(in srgb,var(--s) 60%,transparent)}
 .xc-dots{display:flex;gap:3px;justify-content:center}
 .xc-dots i,.xc-leg i{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--s) 45%,#fff) 0,var(--s) 55%,color-mix(in srgb,var(--s) 62%,#000) 100%);box-shadow:0 0 0 1px rgba(0,0,0,.4);display:inline-block;flex:none}
-.xc-leg-p{flex-basis:100%;color:var(--c-text-3)}.xc-leg-p i+*{margin:0}.xc-leg-p i:nth-of-type(2){margin-left:10px}
 .xc-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--fs-xs);color:var(--c-text-2)}.xc-leg span{display:inline-flex;align-items:center;gap:6px}
 .xc-det{display:flex;flex-direction:column;gap:var(--sp-2);border-top:1px solid var(--c-line);padding-top:var(--sp-3)}
 .xc-on{margin:0;display:flex;align-items:center;gap:8px;font-weight:var(--fw-semibold);color:var(--c-head)}
@@ -2143,7 +2143,6 @@ const EXAMS = {
   bio:     [{ p: 1, d: "2027-06-04", s: "AM", len: "1 hr 15 min" }, { p: 2, d: "2027-05-13", s: "AM", len: "2 hr 30 min" }],
   phys:    [{ p: 1, d: "2027-06-01", s: "PM", len: "1 hr 15 min" }, { p: 2, d: "2027-05-21", s: "PM", len: "2 hr 30 min" }]
 };
-const pcol = e => `color-mix(in srgb,${SUBJ[e.k].color} ${e.p === 1 ? "64%,#fff" : "70%,#000"})`;
 const examTime = e => e.s === "AM" ? "9:00am" : "1:00pm";
 const daysTo = d => daysBetween(today(), d);
 const dLabel = n => n < 0 ? "Done" : n === 0 ? "Today" : n === 1 ? "Tomorrow" : `${n} days`;
@@ -2238,7 +2237,7 @@ function liftSetForm(l, e) {
 let examSel = null;
 function vExams() {
   const ps = allPapers(), up = ps.filter(e => daysTo(e.d) >= 0), done = ps.filter(e => daysTo(e.d) < 0), t = today();
-  const row = e => `<button class="examcd-row" style="--s:${pcol(e)}" data-act="openSubject" data-v="${e.k}"><span class="grow"><span style="font-weight:650;display:block">${SUBJ[e.k].name} · Paper ${e.p}</span><span class="small muted">${DAYS[dow(e.d)]}, ${fmtLong(e.d)} · ${examTime(e)} · ${e.len}</span></span><span class="pill num">${dLabel(daysTo(e.d))}</span></button>`;
+  const row = e => `<button class="examcd-row" style="--s:${SUBJ[e.k].color}" data-act="openSubject" data-v="${e.k}"><span class="grow"><span style="font-weight:650;display:block">${SUBJ[e.k].name} · Paper ${e.p}</span><span class="small muted">${DAYS[dow(e.d)]}, ${fmtLong(e.d)} · ${examTime(e)} · ${e.len}</span></span><span class="pill num">${dLabel(daysTo(e.d))}</span></button>`;
   // a real calendar of every month that has a paper; exam days are red, tap one to see the paper
   const byDay = {}; ps.forEach(e => (byDay[e.d] = byDay[e.d] || []).push(e));
   const months = [...new Set(ps.map(e => e.d.slice(0, 7)))].sort(), MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -2246,13 +2245,13 @@ function vExams() {
   const cal = months.map(ym => { const y = +ym.slice(0, 4), m = +ym.slice(5) - 1, off = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
     let cells = Array.from({ length: off }, () => `<span class="xc-d blank"></span>`).join("");
     for (let i = 1; i <= n; i++) { const d = ymd(new Date(y, m, i)), ex = byDay[d];
-      cells += ex ? `<button class="xc-d ex ${d < t ? "past" : ""} ${d === t ? "today" : ""}" style="--s:${pcol(ex[0])}" data-act="examSel" data-d="${d}" aria-pressed="${d === sel}" aria-label="${fmtLong(d)}: ${ex.map(e => `${SUBJ[e.k].name} Paper ${e.p}`).join(" and ")}">${i}<span class="xc-dots">${ex.map(e => `<i style="--s:${pcol(e)}"></i>`).join("")}</span></button>`
+      cells += ex ? `<button class="xc-d ex ${d < t ? "past" : ""} ${d === t ? "today" : ""}" style="--s:${SUBJ[ex[0].k].color};--s2:${SUBJ[ex[ex.length - 1].k].color}" data-act="examSel" data-d="${d}" aria-pressed="${d === sel}" aria-label="${fmtLong(d)}: ${ex.map(e => `${SUBJ[e.k].name} Paper ${e.p}`).join(" and ")}">${i}<span class="xc-dots">${ex.map(e => `<i style="--s:${SUBJ[e.k].color}"></i>`).join("")}</span></button>`
         : `<span class="xc-d ${d === t ? "today" : ""}">${i}</span>`; }
     return `<div class="xc-m"><h3>${MONTHS[m]} ${y}</h3><div class="xc-h">${DAYS.map(x => `<span>${x.slice(0, 3)}</span>`).join("")}</div><div class="xc-g">${cells}</div></div>`; }).join("");
-  const detail = sel ? `<div class="xc-det" aria-live="polite"><p class="xc-on">On ${DAYS[dow(sel)]}, ${fmtLong(sel)} you have${byDay[sel].length > 1 ? ` ${byDay[sel].length} exams` : ""}:</p>${byDay[sel].slice().sort((a, b) => a.s.localeCompare(b.s)).map(e => `<button class="xc-ex" style="--s:${pcol(e)}" data-act="openSubject" data-v="${e.k}"><span class="grow"><b>${SUBJ[e.k].name} · Paper ${e.p}</b><span class="small muted">${examTime(e)} · ${e.len}</span></span><span class="pill num">${dLabel(daysTo(e.d))}</span></button>`).join("")}</div>` : "";
+  const detail = sel ? `<div class="xc-det" aria-live="polite"><p class="xc-on">On ${DAYS[dow(sel)]}, ${fmtLong(sel)} you have${byDay[sel].length > 1 ? ` ${byDay[sel].length} exams` : ""}:</p>${byDay[sel].slice().sort((a, b) => a.s.localeCompare(b.s)).map(e => `<button class="xc-ex" style="--s:${SUBJ[e.k].color}" data-act="openSubject" data-v="${e.k}"><span class="grow"><b>${SUBJ[e.k].name} · Paper ${e.p}</b><span class="small muted">${examTime(e)} · ${e.len}</span></span><span class="pill num">${dLabel(daysTo(e.d))}</span></button>`).join("")}</div>` : "";
   return `<div class="head"><div><h1>CSEC exams</h1><p class="sub">May–June 2027 · ${up.length} paper${up.length === 1 ? "" : "s"} to go${done.length ? ` · ${done.length} done` : ""}</p></div></div>
     <section class="card"><div class="card-h"><h2>Exam calendar</h2><span class="small muted">Tap a day with dots</span></div><div class="xc">${cal}</div>
-      <div class="xc-leg" aria-label="Subject colours">${SUBJECTS.filter(x => EXAMS[x.k]).map(x => `<span><i style="--s:${x.color}"></i>${x.short}</span>`).join("")}<span class="xc-leg-p"><i style="--s:color-mix(in srgb,#D9B440 64%,#fff)"></i>Paper 1 lighter<i style="--s:color-mix(in srgb,#D9B440 70%,#000)"></i>Paper 2 darker</span></div>${detail}</section>
+      <div class="xc-leg" aria-label="Subject colours">${SUBJECTS.filter(x => EXAMS[x.k]).map(x => `<span><i style="--s:${x.color}"></i>${x.short}</span>`).join("")}</div>${detail}</section>
     ${up.length ? `<section class="card"><h2>Coming up</h2><div class="exam-list">${up.map(row).join("")}</div></section>` : ""}
     ${done.length ? `<section class="card"><h2>Completed</h2><div class="exam-list done">${done.map(row).join("")}</div></section>` : ""}`;
 }
