@@ -497,10 +497,10 @@ button.stat:hover{background:var(--c-raised)}
 /* streaks: flame ring */
 .sk-hero{border-radius:18px;border:1px solid color-mix(in srgb,var(--c1) 45%,var(--line));background:radial-gradient(120% 75% at 50% 28%,color-mix(in srgb,var(--c1) 22%,var(--surface)),var(--surface) 68%);padding:18px 16px 20px;text-align:center;position:relative;overflow:hidden}
 .sk-rw{position:relative;width:250px;height:250px;margin:0 auto}
-.sk-rsvg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--c1) 60%,transparent))}
+.sk-rsvg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c1) 38%,transparent))}
 .sk-rsvg circle{fill:none;stroke-width:12}
 .sk-shim{transform-origin:125px 125px;animation:skSpin 5s linear infinite}@keyframes skSpin{to{transform:rotate(360deg)}}
-.sk-glow{position:absolute;left:50%;top:52%;width:180px;height:180px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 50%,transparent),transparent);animation:skGp 2.2s ease-in-out infinite alternate}
+.sk-glow{position:absolute;left:50%;top:52%;width:180px;height:180px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 32%,transparent),transparent);animation:skGp 2.2s ease-in-out infinite alternate}
 @keyframes skGp{to{opacity:.6;transform:translate(-50%,-50%) scale(1.1)}}
 .sk-fbox{position:absolute;left:50%;top:50%;width:150px;height:180px;transform:translate(-50%,-54%)}
 .sk-fsvg{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 95%}
@@ -993,6 +993,35 @@ span.switch{display:inline-block}
 .ws .hm{grid-auto-columns:minmax(0,22px)}
 .ws .wsm{height:150px}
 @media (max-height:640px){.ws-big{font-size:clamp(72px,26vw,120px)}.ws-s{gap:var(--sp-3)}.ws-bars{gap:9px}}
+
+/* ===== Part E: study, goals, streaks ===== */
+.subj-meta{font-size:var(--fs-xs);color:var(--c-text-2);line-height:1.35}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2)}
+.sec-h .btn{flex:none}
+.tbar{display:flex;height:8px;border-radius:var(--r-full);overflow:hidden;background:var(--c-sunken);gap:2px}
+.tbar i{display:block;height:100%;background:var(--c);min-width:0}
+.tkey{display:flex;gap:var(--sp-3);flex-wrap:wrap;font-size:var(--fs-xs);color:var(--c-text-2)}
+.tkey span{display:inline-flex;align-items:center;gap:5px}.tkey i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tstate{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--c-line));background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c-text);font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-semibold);cursor:pointer;white-space:nowrap;flex:none}
+.tstate i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ppc{display:flex;gap:6px;align-items:flex-end;height:120px;padding-top:20px;border-bottom:1px solid var(--c-line-strong)}
+.ppc div{flex:1;max-width:64px;position:relative;height:100%;display:flex;align-items:flex-end;min-width:0}
+.ppc i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:var(--c);min-height:2px}
+.ppc span{position:absolute;left:0;right:0;text-align:center;font-size:var(--fs-xs);font-weight:var(--fw-bold);margin-bottom:3px;font-variant-numeric:tabular-nums}
+.ppc-x{display:flex;gap:6px;font-size:var(--fs-2xs);color:var(--c-text-2);text-align:center;margin-top:6px}.ppc-x span{flex:1;max-width:64px;min-width:0}
+.examcd-row .grow{flex:1;min-width:0}
+.exam-list{display:flex;flex-direction:column;gap:6px}
+.exam-list .examcd-row{padding:10px 12px;font:inherit;width:100%}
+.exam-list.done .examcd-row{opacity:.6}
+.goal-next{margin:0;display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:10px;background:var(--c-bg-2);font-weight:var(--fw-semibold);overflow-wrap:anywhere}
+.goal-next span{font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--g)}
+.goal-link{display:flex;flex-direction:column;gap:var(--sp-2);width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--c-line);background:none;color:var(--c-text);text-align:left;cursor:pointer;font:inherit}
+.goal-link .goal-bar{display:block;flex:none}
+.sk-nd{padding:0;cursor:pointer;font:inherit}.sk-nd.d{border:0}
+.sk-nd::after{content:"";position:absolute;inset:-8px}
+.sk-nd[aria-pressed="true"]{outline:2px solid var(--c-head);outline-offset:2px}
+@media (max-width:860px){.subj{min-height:136px}}
+.exam-list .examcd-row .grow{font-size:var(--fs-md)}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1684,11 +1713,12 @@ function nextOcc(e, from) {
 function vEvents() {
   const t = today(), c = parseYMD(evCursor), cy = c.getFullYear(), cm = c.getMonth();
   const first = new Date(cy, cm, 1), off = (first.getDay() + 6) % 7, n = new Date(cy, cm + 1, 0).getDate();
+  const papersOn = d => allPapers().filter(p => p.d === d).map(p => ({ id: "", paper: p.k, type: "exam", title: `${SUBJ[p.k].short} Paper ${p.p}`, time: p.s === "AM" ? "09:00" : "13:00", notes: "CSEC exam" }));
   const fOk = e => !evFilter || (ETYPES[e.type] ? e.type : "event") === evFilter, tkey = e => ETYPES[e.type] ? e.type : "event";
   const prevN = new Date(cy, cm, 0).getDate();
   let cells = Array.from({ length: off }, (_, i) => `<span class="ec out num" aria-hidden="true">${prevN - off + 1 + i}</span>`).join("");
   for (let i = 1; i <= n; i++) {
-    const d = ymd(new Date(cy, cm, i)), evs = eventsOn(d).filter(fOk);
+    const d = ymd(new Date(cy, cm, i)), evs = [...eventsOn(d), ...papersOn(d)].filter(fOk);
     cells += `<button class="ec ${d === t ? "today" : ""} ${d === evSel ? "sel" : ""} ${d < t ? "past" : ""} ${evs.length ? "has" : ""}" ${evs.length ? `style="--k:${(ETYPES[evs[0].type] || ETYPES.event)[1]}"` : ""} data-act="evSel" data-d="${d}" aria-label="${fmtDate(d)}${evs.length ? ", " + evs.length + " event" + (evs.length > 1 ? "s" : "") : ""}">
       <span class="ec-n num">${i}</span>
       <span class="ec-list">${evs.slice(0, 2).map(e => `<span class="ec-chip" style="--c:${(ETYPES[e.type] || ETYPES.event)[1]}">${esc(e.title)}</span>`).join("")}${evs.length > 2 ? `<span class="ec-more">+${evs.length - 2} more</span>` : ""}</span>
@@ -1697,8 +1727,8 @@ function vEvents() {
     </button>`;
   }
   const tail = (7 - (off + n) % 7) % 7; cells += Array.from({ length: tail }, (_, i) => `<span class="ec out num" aria-hidden="true">${i + 1}</span>`).join("");
-  const selEvs = eventsOn(evSel), sd = parseYMD(evSel);
-  const up = upcomingEvents(365).filter(fOk).slice(0, 8);
+  const selEvs = [...eventsOn(evSel), ...papersOn(evSel)], sd = parseYMD(evSel);
+  const up = comingUp(365, 60).filter(fOk).slice(0, 8);
   const big = upcomingEvents(60).find(e => e.type === "exam" && e.date > t);
   const bdays = S.events.filter(e => e.type === "birthday").map(e => ({ e, nd: nextOcc(e, t) })).sort((a, b) => a.nd.localeCompare(b.nd));
   return `<div class="head evx-head"><div><h1>Events</h1></div></div>
@@ -1714,7 +1744,7 @@ function vEvents() {
     </section>
     <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
       <section class="card"><div class="card-h"><h2>${evSel === t ? "Today · " : ""}${DAYS[dow(evSel)]}, ${MON[sd.getMonth()]} ${sd.getDate()}</h2></div>
-        <div class="list">${selEvs.map(e => { const [l, col] = ETYPES[e.type] || ETYPES.event; return `<div class="item" data-act="editEvent" data-id="${e.id}" role="button" tabindex="0" style="cursor:pointer"><i style="width:4px;align-self:stretch;border-radius:4px;background:${col};flex:none"></i><span class="grow"><b>${esc(e.title)}</b><span class="small muted" style="display:block">${l}${e.time ? " · " + fmtTime(e.time) : ""}${e.repeat === "yearly" ? " · every year" : ""}${e.notes ? " · " + esc(e.notes) : ""}</span></span><i class="mk mk-${tkey(e)}" style="--c:${col}" aria-hidden="true"></i></div>`; }).join("") || `<p class="empty">Nothing on this day.</p>`}</div>
+        <div class="list">${selEvs.map(e => { const [l, col] = ETYPES[e.type] || ETYPES.event; return `<div class="item" ${e.paper ? `data-act="openSubj" data-v="${e.paper}"` : `data-act="editEvent" data-id="${e.id}"`} role="button" tabindex="0" style="cursor:pointer"><i style="width:4px;align-self:stretch;border-radius:4px;background:${col};flex:none"></i><span class="grow"><b>${esc(e.title)}</b><span class="small muted" style="display:block">${l}${e.time ? " · " + fmtTime(e.time) : ""}${e.repeat === "yearly" ? " · every year" : ""}${e.notes ? " · " + esc(e.notes) : ""}</span></span><i class="mk mk-${tkey(e)}" style="--c:${col}" aria-hidden="true"></i></div>`; }).join("") || `<p class="empty">Nothing on this day.</p>`}</div>
         <form class="addrow" data-form="quickEvent"><input class="input" id="qeIn" placeholder="Type an event for this day…" autocomplete="off"><button class="btn primary">Add</button></form>
         <button class="btn sm evx-more" style="align-self:flex-start" data-act="addEvent" data-d="${evSel}">More options (time, birthday, repeat)</button>
       </section>
@@ -1910,7 +1940,7 @@ const SUBJECTS = [
 ];
 const SUBJ = Object.fromEntries(SUBJECTS.map(s => [s.k, s]));
 
-const matsFor = k => S.study.filter(m => m.subject === k);
+const matsFor = k => S.study.filter(m => m.subject === k && !m.kind);
 
 /* ---------- CSEC May–June 2027 exam dates (CXC final timetable, 29 Sept 2026) ---------- */
 // session AM starts 09:00, PM starts 13:00
@@ -2015,34 +2045,84 @@ function liftSetForm(l, e) {
   setTimeout(() => document.querySelectorAll(".sheet input[type=number]").forEach(i => { i.step = "any"; i.min = "0"; i.inputMode = "decimal"; }));
 }
 
+/* study records live in the same list as notes, told apart by `kind`: topic, paper (past paper), mistake, session */
+const TSTATES = [["new", "Not started"], ["learning", "Learning"], ["revising", "Revising"], ["confident", "Confident"]];
+const TCOL = { new: "var(--c-text-3)", learning: "var(--c-sky)", revising: "var(--c-gold)", confident: "var(--c-success)" };
+const PCOL_P = { 1: "var(--c-gold)", 2: "var(--c-sky)", 3: "var(--c-violet)" };
+const stOf = (k, kind) => S.study.filter(m => m.kind === kind && (!k || m.subject === k));
+const pctOf = p => p.total > 0 ? Math.round(p.marks / p.total * 100) : null;
+const minsLabel = n => n >= 60 ? `${Math.floor(n / 60)}h${n % 60 ? " " + (n % 60) + "m" : ""}` : `${n}m`;
+let studyMk = "", studyMs = "open";
+const mistakeRow = (m, showSubj) => `<div class="item" style="align-items:flex-start"><button class="check ${m.reviewed ? "on" : ""}" data-act="mistakeToggle" data-id="${m.id}" aria-label="Mark ${esc(m.title)} ${m.reviewed ? "to review again" : "reviewed"}"></button><span class="grow" data-act="studyItem" data-k="mistake" data-id="${m.id}" role="button" tabindex="0" style="cursor:pointer"><b>${esc(m.title)}</b><span class="small muted" style="display:block">${[showSubj && SUBJ[m.subject] ? SUBJ[m.subject].short : "", m.topic ? esc(m.topic) : "", m.reviewed ? "Reviewed" : "To review"].filter(Boolean).join(" · ")}</span>${m.right ? `<span class="small" style="display:block;white-space:pre-wrap">${esc(m.right)}</span>` : ""}</span></div>`;
+function vExams() {
+  const ps = allPapers(), up = ps.filter(e => daysTo(e.d) >= 0), done = ps.filter(e => daysTo(e.d) < 0);
+  const row = e => `<button class="examcd-row" style="--s:${SUBJ[e.k].color}" data-act="openSubject" data-v="${e.k}"><span class="grow"><span style="font-weight:650;display:block">${SUBJ[e.k].name} · Paper ${e.p}</span><span class="small muted">${DAYS[dow(e.d)]}, ${fmtLong(e.d)} · ${examTime(e)} · ${e.len}</span></span><span class="pill num">${dLabel(daysTo(e.d))}</span></button>`;
+  return `<div class="head"><div><h1>CSEC exams</h1><p class="sub">May–June 2027 · ${up.length} paper${up.length === 1 ? "" : "s"} to go${done.length ? ` · ${done.length} done` : ""}</p></div></div>
+    ${up.length ? `<section class="card"><h2>Coming up</h2><div class="exam-list">${up.map(row).join("")}</div></section>` : ""}
+    ${done.length ? `<section class="card"><h2>Completed</h2><div class="exam-list done">${done.map(row).join("")}</div></section>` : ""}
+    <p class="small muted" style="margin:0">From CXC's final May–June 2027 timetable, the same dates as before. Always check your personal timetable from school in April.</p>`;
+}
+function vMistakes() {
+  const all = stOf("", "mistake"), subs = SUBJECTS.filter(s => all.some(m => m.subject === s.k));
+  const list = all.filter(m => (!studyMk || m.subject === studyMk) && (studyMs === "all" || (studyMs === "open") === !m.reviewed)).sort((a, b) => (b.created || "").localeCompare(a.created || ""));
+  return `<div class="head"><div><h1>Mistake journal</h1><p class="sub">${all.filter(m => !m.reviewed).length} to review · ${all.length} recorded</p></div><div class="row"><button class="btn primary" data-act="studyItem" data-k="mistake">Add mistake</button></div></div>
+    <div class="chips" role="group" aria-label="Status">${[["open", "To review"], ["done", "Reviewed"], ["all", "All"]].map(([k, l]) => `<button class="chip" data-act="studyMs" data-v="${k}" aria-pressed="${studyMs === k}">${l}</button>`).join("")}</div>
+    ${subs.length > 1 ? `<div class="chips" role="group" aria-label="Subject"><button class="chip" data-act="studyMk" data-v="" aria-pressed="${!studyMk}">All subjects</button>${subs.map(s => `<button class="chip" data-act="studyMk" data-v="${s.k}" aria-pressed="${studyMk === s.k}"><i class="mk mk-event" style="--c:${s.color}"></i>${s.short}</button>`).join("")}</div>` : ""}
+    <section class="card"><div class="list">${list.map(m => mistakeRow(m, true)).join("") || `<p class="empty">${all.length ? "Nothing here with these filters." : "When you get something wrong in a past paper or in revision, write it here with the correct method. Tick it once you have gone over it again."}</p>`}</div></section>`;
+}
 function vStudy() {
   const s = studySubject && SUBJ[studySubject];
   if (!s) {
-    const tabs = `<div class="tabs" role="tablist">${[["subjects","Subjects"],["timetable","Timetable"]].map(([k, l]) => `<button class="tab" role="tab" aria-selected="${studyTab === k}" data-act="studyTab" data-v="${k}">${l}</button>`).join("")}</div>`;
+    const tabs = `<div class="tabs" role="tablist">${[["subjects","Subjects"],["timetable","Timetable"],["exams","Exams"],["mistakes","Mistakes"]].map(([k, l]) => `<button class="tab" role="tab" aria-selected="${studyTab === k}" data-act="studyTab" data-v="${k}">${l}</button>`).join("")}</div>`;
     if (studyTab === "timetable") return tabs + packCard() + vSchool();
-    return `${tabs}${examCountdownCard()}<div class="head"><div><h1>CSEC subjects</h1><p class="sub">${SUBJECTS.length} subjects · tap one to open its syllabus and your notes</p></div></div>
-    <div class="subjgrid">${SUBJECTS.map((x, i) => { const n = matsFor(x.k).length; return `<button class="subj" style="--s:${x.color}" data-act="openSubject" data-v="${x.k}" aria-label="Open ${x.name}">
-      <span class="subj-top"><span class="subj-no num">${String(i + 1).padStart(2, "0")}</span><span class="subj-area">${x.area}</span></span>
+    if (studyTab === "exams") return tabs + vExams();
+    if (studyTab === "mistakes") return tabs + vMistakes();
+    const ws = weekStart(today()), wk = stOf("", "session").filter(x => x.date >= ws).reduce((a, x) => a + (+x.minutes || 0), 0), open = stOf("", "mistake").filter(m => !m.reviewed).length;
+    return `${tabs}${examCountdownCard()}<div class="head"><div><h1>CSEC subjects</h1><p class="sub">${[wk ? `<b>${minsLabel(wk)}</b> studied this week` : "", open ? `<b>${open}</b> mistake${open === 1 ? "" : "s"} to review` : ""].filter(Boolean).join(" · ") || "Tap a subject to open its workspace"}</p></div></div>
+    <div class="subjgrid">${SUBJECTS.map(x => { const n = matsFor(x.k).length, tp = stOf(x.k, "topic"), cf = tp.filter(t => t.state === "confident").length, lp = stOf(x.k, "paper").filter(p => pctOf(p) !== null).sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0], np = nextPaper(x.k);
+      return `<button class="subj" style="--s:${x.color}" data-act="openSubject" data-v="${x.k}" aria-label="Open ${x.name}">
       <span class="subj-sym" style="--len:${x.sym.length}">${x.sym}</span>
-      <span class="subj-name">${x.sym === x.name.toUpperCase() ? "CSEC " + x.area.replace(/s$/, "") : x.name}</span>
-      <span class="subj-foot">${(() => { const np = nextPaper(x.k); return np ? `<span class="subj-cd"><b class="num">${daysTo(np.d)}</b> days to P${np.p}</span>` : `<span>Exams done</span>`; })()}<span class="num">${n} note${n === 1 ? "" : "s"}</span></span>
+      ${x.sym === x.name.toUpperCase() ? "" : `<span class="subj-name">${x.name}</span>`}
+      ${tp.length || lp ? `<span class="subj-meta num">${[tp.length ? `${cf}/${tp.length} topics confident` : "", lp ? `last paper ${pctOf(lp)}%` : ""].filter(Boolean).join(" · ")}</span>` : ""}
+      <span class="subj-foot">${np ? `<span class="subj-cd"><b class="num">${daysTo(np.d)}</b> days to P${np.p}</span>` : `<span>Exams done</span>`}<span class="num">${n} note${n === 1 ? "" : "s"}</span></span>
     </button>`; }).join("")}</div>`;
   }
   const mats = matsFor(s.k).sort((a, b) => (b.created || "").localeCompare(a.created || ""));
+  const topics = stOf(s.k, "topic"), papers = stOf(s.k, "paper").sort((a, b) => (b.date || "").localeCompare(a.date || "")), mistakes = stOf(s.k, "mistake").sort((a, b) => (a.reviewed ? 1 : 0) - (b.reviewed ? 1 : 0) || (b.created || "").localeCompare(a.created || "")), sess = stOf(s.k, "session").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const tc = Object.fromEntries(TSTATES.map(([k]) => [k, topics.filter(t => (t.state || "new") === k).length]));
+  const scored = papers.filter(p => pctOf(p) !== null).slice().reverse(), totalM = sess.reduce((a, x) => a + (+x.minutes || 0), 0);
+  const add = (k, l) => `<button class="btn sm" data-act="studyItem" data-k="${k}">${ic("plus", "ic-sm")}${l}</button>`;
   return `<div class="row"><button class="btn ghost" data-act="openSubject" data-v="">${ic("arrowL")}All subjects</button></div>
   <section class="subj-hero" style="--s:${s.color}">
     <span class="subj-sym big" style="--len:${s.sym.length}">${s.sym}</span>
     <div><p class="subj-area" style="margin:0">${s.area} · CSEC</p><h1>${s.name}</h1></div>
   </section>
   ${subjExamCard(s)}
+  <section class="card"><div class="sec-h"><h2>Topics</h2><span class="small muted num">${topics.length ? `${tc.confident} of ${topics.length} confident` : ""}</span></div>
+    ${topics.length ? `<div class="tbar" role="img" aria-label="Topics by revision state">${TSTATES.map(([k]) => tc[k] ? `<i style="--c:${TCOL[k]};flex:${tc[k]}"></i>` : "").join("")}</div><div class="tkey">${TSTATES.map(([k, l]) => `<span><i style="--c:${TCOL[k]}"></i>${l} ${tc[k]}</span>`).join("")}</div>` : ""}
+    <div class="list">${topics.map(t => { const st = t.state || "new", lab = TSTATES.find(x => x[0] === st)[1]; return `<div class="item"><span class="grow" data-act="studyItem" data-k="topic" data-id="${t.id}" role="button" tabindex="0" style="cursor:pointer">${esc(t.title)}</span><button class="tstate" style="--c:${TCOL[st]}" data-act="topicCycle" data-id="${t.id}" aria-label="${esc(t.title)}: ${lab}. Tap to change"><i></i>${lab}</button></div>`; }).join("") || `<p class="empty">Add the topics from your ${s.short} syllabus, then tap the tag beside each one as you move from Not started to Learning, Revising and Confident.</p>`}</div>
+    <form class="addrow" data-form="topic"><input class="input" id="topicIn" placeholder="Add a topic…" autocomplete="off" aria-label="Add a topic"><button class="btn">Add</button></form>
+  </section>
+  <section class="card"><div class="sec-h"><h2>Past papers</h2>${add("paper", "Add")}</div>
+    ${scored.length > 1 ? `<div><div class="ppc">${scored.map(p => `<div style="--c:${PCOL_P[p.paper] || "var(--c-gold)"}"><i style="height:${pctOf(p)}%"></i><span style="bottom:${pctOf(p)}%">${pctOf(p)}%</span></div>`).join("")}</div><div class="ppc-x">${scored.map(p => `<span>P${p.paper} ’${String(p.year).slice(2)}</span>`).join("")}</div></div><p class="small muted" style="margin:0">In the order you did them. Colours show the paper number: compare Paper 1 with Paper 1 and Paper 2 with Paper 2, since they are marked differently.</p>` : ""}
+    <div class="list">${papers.map(p => `<button class="item hrow" data-act="studyItem" data-k="paper" data-id="${p.id}"><i style="width:4px;align-self:stretch;border-radius:4px;background:${PCOL_P[p.paper] || "var(--c-gold)"};flex:none"></i><span class="grow">${esc(p.title)}<span class="small muted" style="display:block">${p.date ? fmtLong(p.date) : ""}${p.weak ? " · struggled with: " + esc(p.weak) : ""}</span></span>${pctOf(p) !== null ? `<b class="num">${p.marks}/${p.total}</b><span class="pill num">${pctOf(p)}%</span>` : ""}${p.retry ? `<span class="pill accent">Redo</span>` : ""}</button>`).join("") || `<p class="empty">Record each past paper you finish with your mark, and your scores will chart here.</p>`}</div>
+  </section>
+  <section class="card"><div class="sec-h"><h2>Mistakes</h2>${add("mistake", "Add")}</div>
+    <div class="list">${mistakes.slice(0, 6).map(m => mistakeRow(m, false)).join("") || `<p class="empty">Write down what went wrong and the correct method. Tick a mistake once you have gone over it again.</p>`}</div>
+    ${mistakes.length > 6 ? `<button class="btn ghost sm" style="align-self:flex-start" data-act="openMistakes" data-v="${s.k}">See all ${mistakes.length}</button>` : ""}
+  </section>
+  <section class="card"><div class="sec-h"><h2>Study sessions</h2>${add("session", "Log")}</div>
+    ${sess.length ? `<p class="small muted" style="margin:0"><b class="num" style="color:var(--c-text)">${minsLabel(totalM)}</b> logged in ${sess.length} session${sess.length === 1 ? "" : "s"} · last on ${fmtDate(sess[0].date)}</p>` : ""}
+    <div class="list">${sess.slice(0, 4).map(x => `<button class="item hrow" data-act="studyItem" data-k="session" data-id="${x.id}"><span class="grow">${esc(x.title)}<span class="small muted" style="display:block">${fmtDate(x.date)}${x.resources ? " · " + esc(x.resources) : ""}</span></span><b class="num">${minsLabel(+x.minutes || 0)}</b></button>`).join("") || `<p class="empty">Log how long you studied and what you covered.</p>`}</div>
+  </section>
+  <section class="card"><div class="card-h"><h2>Your notes and links</h2><button class="btn sm" data-act="addStudy">${ic("plus", "ic-sm")}Add</button></div>
+    <div class="list">${mats.map(m => `<div class="item" data-act="editStudy" data-id="${m.id}" role="button" tabindex="0" style="cursor:pointer;align-items:flex-start"><i style="width:4px;align-self:stretch;border-radius:4px;background:${s.color};flex:none"></i><span class="grow"><b>${esc(m.title)}</b>${m.notes ? `<span class="small muted" style="display:block;white-space:pre-wrap">${esc(m.notes)}</span>` : ""}${m.link ? `<a class="small" href="${esc(m.link)}" target="_blank" rel="noopener" data-stop="1">Open link ${ic("ext", "ic-sm")}</a>` : ""}</span></div>`).join("") || `<p class="empty">Nothing saved for ${s.short} yet. Add notes, past paper links or videos.</p>`}</div>
+  </section>
   <section class="card" style="--s:${s.color}"><h2>Syllabus</h2>
-    <div class="list">${s.syl.map((y, i) => `<a class="syl" href="${y.url}" target="_blank" rel="noopener" data-stop="1">
+    <div class="list">${s.syl.map(y => `<a class="syl" href="${y.url}" target="_blank" rel="noopener" data-stop="1">
       <span class="syl-ic" aria-hidden="true">PDF</span>
       <span class="grow"><b>${y.label}</b><span class="small muted" style="display:block">${y.note}</span></span>
       <span class="muted" style="display:grid">${ic("ext")}</span></a>`).join("")}</div>
-  </section>
-  <section class="card"><div class="card-h"><h2>Your notes and links</h2><button class="btn primary sm" style="background:${s.color};border-color:${s.color};color:#fff" data-act="addStudy">Add</button></div>
-    <div class="list">${mats.map(m => `<div class="item" data-act="editStudy" data-id="${m.id}" role="button" tabindex="0" style="cursor:pointer;align-items:flex-start"><i style="width:4px;align-self:stretch;border-radius:4px;background:${s.color};flex:none"></i><span class="grow"><b>${esc(m.title)}</b>${m.notes ? `<span class="small muted" style="display:block;white-space:pre-wrap">${esc(m.notes)}</span>` : ""}${m.link ? `<a class="small" href="${esc(m.link)}" target="_blank" rel="noopener" data-stop="1">Open link ${ic("ext", "ic-sm")}</a>` : ""}</span></div>`).join("") || `<p class="empty">Nothing saved for ${s.short} yet. Add notes, topics to revise, past paper links or videos.</p>`}</div>
   </section>`;
 }
 
@@ -2078,7 +2158,7 @@ function goalCard(g) {
     </div>
     ${g.why ? `<p class="goal-why">${esc(g.why)}</p>` : ""}
     ${g.created || g.target ? `<span class="small muted goal-dates">${[g.created ? `Added ${fmtLong(g.created)}` : "", g.target ? `Target ${fmtLong(g.target)}` : ""].filter(Boolean).join(" · ")}</span>` : ""}
-    ${goalLinks(g)}
+    ${goalLinked(g)}${goalLinks(g)}
     ${steps.length ? `<div class="goal-prog"><div class="goal-bar"><i data-pk="g-${g.id}" style="width:${Math.round(pct * 100)}%"></i></div><span class="num">${doneN}/${steps.length} steps</span></div>` : ""}
     <div class="list">${steps.map(x => `<div class="item ${x.done ? "done" : ""}"><button class="check ${x.done ? "on" : ""}" data-act="goalStep" data-id="${g.id}" data-s="${x.id}" aria-label="Mark ${esc(x.text)} ${x.done ? "not done" : "done"}"></button><span class="grow"><span class="step-t">${esc(x.text)}</span>${x.created ? `<span class="step-date">Added ${fmtShort(x.created)}</span>` : ""}</span><button class="btn ghost sm icon x" data-act="delGoalStep" data-id="${g.id}" data-s="${x.id}" aria-label="Delete step">${ic("x", "ic-sm")}</button></div>`).join("")}</div>
     ${g.done ? "" : `<form class="addrow" data-form="goalStep" data-id="${g.id}"><input class="input" id="gs-${g.id}" placeholder="Add a step towards this goal" aria-label="Add a step to ${esc(g.title)}"><button class="btn sm">Add</button></form>`}
@@ -2203,6 +2283,7 @@ const FLAME_P = ["M100 8C128 58 178 92 172 152C167 205 136 236 100 236C64 236 33
 const flameSVG = (c, cls = "") => `<svg ${cls ? `class="${cls}"` : ""} viewBox="0 0 200 250" aria-hidden="true">${FLAME_P.map((d, i) => `<path fill="${c[i]}" d="${d}"/>`).join("")}</svg>`;
 const SK_ICON = { check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', flame: '<path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 3-7 1 2 1.5 2.5 2 3 0-2.5 0-4.5 1-7z"/>' };
 const skIc = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${SK_ICON[k]}</svg>`;
+let skSel = null;
 function vStreaks() {
   const L = lockInfo();
   if (!L) return `<div class="head"><div><h1>Streaks</h1></div></div><section class="card"><button class="btn primary" data-act="lockStart">Start a Locked in streak</button></section>`;
@@ -2217,7 +2298,7 @@ function vStreaks() {
   const road = `<div class="sk-line"></div><div class="sk-fill" style="width:${Math.max(0, px - 1)}%"></div>` + win.map((m, i) => {
     const tc = FTIERS[ftIdx(m)], kk = m <= d ? "d" : m === L.next ? "n" : "f";
     const st = kk === "d" ? `background:${tc[2][1]};color:${tc[3]}` : kk === "n" ? `--nn:${tc[2][1]}` : "";
-    return `<div class="sk-nd ${kk}" style="left:${x(i)}%;${st}">${skIc(kk === "d" ? "check" : kk === "f" ? "lock" : "flame")}</div><div class="sk-nl" style="left:${x(i)}%;${kk === "n" ? `color:${tc[2][1]}` : ""}"><b>${m}</b>${kk === "n" ? `in ${m - d}d` : "days"}</div>`;
+    return `<button class="sk-nd ${kk}" data-act="skMs" data-v="${m}" aria-pressed="${skSel === m}" aria-label="${m} days" style="left:${x(i)}%;${st}">${skIc(kk === "d" ? "check" : kk === "f" ? "lock" : "flame")}</button><div class="sk-nl" style="left:${x(i)}%;${kk === "n" ? `color:${tc[2][1]}` : ""}"><b>${m}</b>${kk === "n" ? `in ${m - d}d` : "days"}</div>`;
   }).join("") + `<div class="sk-pin" style="left:${px}%">${flameSVG(c)}TODAY</div>`;
   return `<div class="head"><div><h1>Streaks</h1><p class="sub">One streak. Every day counts.</p></div></div>
   <div style="${vars};display:flex;flex-direction:column;gap:16px">
@@ -2235,7 +2316,8 @@ function vStreaks() {
   <div class="sk-stats"><div class="sk-st"><b>${L.next - d}</b><span>days to next</span></div><div class="sk-st"><b ${nt ? `style="color:${nt[2][1]}"` : ""}>${nt ? nt[1] : "Max"}</b><span>${nt ? `next colour in ${nt[0] - d}d` : "every colour unlocked"}</span></div><div class="sk-st"><b>${toYear[0]}</b><span>${toYear[1]}</span></div></div>
   <section class="card"><div class="card-h"><h2>Flame ranks</h2><span class="small muted">${k + 1} of ${FTIERS.length} unlocked</span></div>
     <div class="sk-ranks">${FTIERS.map((x, i) => `<div class="sk-rk ${i > k ? "sk-lk" : i === k ? "cur" : ""}"><span class="sk-fl" title="${x[1]}">${flameSVG(x[2])}</span><b>${x[0] ? x[0] + "d" : "start"}</b></div>`).join("")}</div></section>
-  <section class="card"><div class="card-h"><h2>Milestone road</h2><span class="small muted">${MS.filter(m => m <= d).length} of ${MS.length} hit · best ${L.best}</span></div><div class="sk-road">${road}</div></section>
+  <section class="card"><div class="card-h"><h2>Milestone road</h2><span class="small muted">${MS.filter(m => m <= d).length} of ${MS.length} hit · best ${L.best}</span></div><div class="sk-road">${road}</div><p class="small muted" style="margin:0" aria-live="polite">${skSel ? (() => { const dt = addDays(L.start, skSel - 1), hit = skSel <= d; return `<b style="color:var(--c-text)">${skSel} days</b> · ${hit ? `reached ${fmtLong(dt)} · unlocked a new flame colour` : `${skSel - d} day${skSel - d === 1 ? "" : "s"} to go, on ${fmtLong(dt)} · unlocks a new flame colour`}`; })() : "Tap a milestone to see its date."}</p></section>
+  ${(S.meta.lockHistory || []).length ? `<section class="card"><div class="card-h"><h2>Previous streaks</h2><span class="small muted num">best ${L.best} days</span></div><div class="list">${S.meta.lockHistory.slice().reverse().map(h => `<div class="item"><span class="grow">${fmtLong(h.start)} – ${fmtLong(h.end)}</span><b class="num">${h.days} day${h.days === 1 ? "" : "s"}</b></div>`).join("")}</div></section>` : ""}
   </div>
   <div class="row" style="justify-content:flex-end"><button class="btn ghost sm" data-act="lockEdit">Change start date</button><button class="btn ghost sm" style="color:var(--flame)" data-act="lockReset">Reset to day 0</button></div>`;
 }
@@ -2428,16 +2510,28 @@ if (window.visualViewport) {
   vv.addEventListener("resize", kb); vv.addEventListener("scroll", kb);
   document.addEventListener("focusin", e => { if (e.target.closest && e.target.closest(".sheet") && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) setTimeout(() => e.target.scrollIntoView({ block: "center", behavior: "auto" }), 280); });
 }
+/* a goal's next step, and its linked lift / subject (the link is chosen by you in the goal form) */
+function goalLinked(g) {
+  let out = ""; const nx = !g.done && (g.steps || []).find(x => !x.done);
+  if (nx) out += `<p class="goal-next"><span>Next step</span>${esc(nx.text)}</p>`;
+  const l = g.liftId && liftById(g.liftId), tg = +g.targetLb || 0;
+  if (l) { const st = liftStats(l), bw = st ? st.best : null, p = tg > 0 && bw ? Math.min(1, bw.weight / tg) : 0;
+    out += `<button class="goal-link" data-act="openLift" data-id="${l.id}"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${esc(l.name)}</b><span class="num">${bw ? `${lb(bw.weight)} × ${bw.reps}` : "no sets yet"}${tg ? ` <span class="muted">of ${lb(tg)}</span>` : ""}</span></span>${tg ? `<span class="goal-bar"><i data-pk="gl-${g.id}" style="width:${Math.round(p * 100)}%"></i></span>` : ""}<span class="small muted">${bw ? `Your heaviest logged set (${fmtDate(bw.date)}): a recorded set of ${bw.reps} rep${bw.reps === 1 ? "" : "s"}, not a one-rep max.` : "Log a set on the Lifts tab to track this."}${tg && bw && bw.weight >= tg && !g.done ? ` <b style="color:var(--c-gold)">Target weight reached. Complete the goal when you are happy it counts.</b>` : ""}</span></button>`; }
+  const sj = g.subject && SUBJ[g.subject];
+  if (sj) { const np = nextPaper(sj.k), tp = stOf(sj.k, "topic"), cf = tp.filter(x => x.state === "confident").length;
+    out += `<button class="goal-link" data-act="openSubj" data-v="${sj.k}"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${sj.name}</b><span class="num">${np ? `${daysTo(np.d)} days to Paper ${np.p}` : "Exams done"}</span></span>${tp.length ? `<span class="small muted num">${cf} of ${tp.length} topics confident</span>` : ""}</button>`; }
+  return out;
+}
 /* links from a goal to the lift or subject it is about (matched by name; nothing is stored) */
 function goalLinks(g) {
   const t = " " + (g.title || "") + " ", out = [], chev = ic("chevR", "ic-sm");
-  const lift = (S.lifts || []).find(l => l.name && t.toLowerCase().includes(l.name.toLowerCase()));
+  const lift = !g.liftId && (S.lifts || []).find(l => l.name && t.toLowerCase().includes(l.name.toLowerCase()));
   if (lift) out.push(`<button class="chip" data-act="openLift" data-id="${lift.id}">${esc(lift.name)} history${chev}</button>`);
   const tests = { addmath: /add(itional)?\.? ?math/i, math: /\bmath(s|ematics)?\b/i, english: /\benglish\b/i, pob: /\bpob\b|principles of business/i, it: /\bIT\b|information technology/, chem: /\bchem(istry)?\b/i, bio: /\bbio(logy)?\b/i, phys: /\bphys(ics)?\b/i };
-  let subs = SUBJECTS.filter(s => tests[s.k].test(t)).map(s => s.k);
+  let subs = SUBJECTS.filter(s => tests[s.k].test(t) && s.k !== g.subject).map(s => s.k);
   if (subs.includes("addmath")) subs = subs.filter(k => k !== "math");
   subs.slice(0, 2).forEach(k => out.push(`<button class="chip" data-act="openSubj" data-v="${k}">${SUBJ[k].short} notes and exams${chev}</button>`));
-  if (!subs.length && !lift && g.area === "school" && /csec|exam|grade|subject/i.test(t)) out.push(`<button class="chip" data-act="openSubj" data-v="">CSEC subjects${chev}</button>`);
+  if (!subs.length && !lift && !g.subject && g.area === "school" && /csec|exam|grade|subject/i.test(t)) out.push(`<button class="chip" data-act="openSubj" data-v="">CSEC subjects${chev}</button>`);
   return out.length ? `<div class="goal-links">${out.join("")}</div>` : "";
 }
 /* ---------- workout summary: calculations (pure: no screen, no saved state; give it data and dates, get numbers back) ---------- */
@@ -2560,7 +2654,7 @@ function wsPlay() {
 let slideDir = "";
 const SUBTABS = {
   workouts: { get: () => gymTab === "summary" ? null : gymTab, set: v => { liftSel = null; gymTab = v; gymCursor = today(); gymSel = null; }, list: ["today", "lifts", "week", "month", "year", "freq"] },
-  study: { get: () => studySubject ? null : studyTab, set: v => { studySubject = null; studyTab = v; }, list: ["subjects", "timetable"] },
+  study: { get: () => studySubject ? null : studyTab, set: v => { studySubject = null; studyTab = v; }, list: ["subjects", "timetable", "exams", "mistakes"] },
   goals: { get: () => goalTab, set: v => { goalTab = v; }, list: ["active", "achieved"] }
 };
 function swipeStep(dir, sub) {
@@ -2699,8 +2793,25 @@ const F = {
   block: () => [{ k: "title", label: "What", req: true }, { k: "day", label: "Day", type: "select", opts: DAYS.map((d, i) => [i, d]) }, [{ k: "start", label: "Starts", type: "time", req: true, def: "09:00" }, { k: "end", label: "Ends", type: "time", req: true, def: "10:00" }], { k: "color", label: "Color", type: "select", opts: [["addmath", "Add Maths (indigo)"], ["math", "Maths (sky)"], ["english", "English A (rose)"], ["pob", "POB (amber)"], ["it", "IT (teal)"], ["chem", "Chemistry (purple)"], ["bio", "Biology (green)"], ["phys", "Physics (orange)"], ["blue", "Blue"], ["coral", "Coral"], ["green", "Green"], ["amber", "Amber"], ["violet", "Violet"]] }, { k: "remind", label: "Reminder 30 min before", type: "select", opts: [["yes", "Yes"], ["no", "No"]] }],
   study: () => [{ k: "title", label: "Title", req: true }, { k: "link", label: "Link (optional)", type: "url" }, { k: "notes", label: "Notes", type: "textarea" }],
   streak: [{ k: "name", label: "Habit", req: true }],
-  goal: () => [{ k: "title", label: "Goal", req: true }, [{ k: "area", label: "Area", type: "select", opts: Object.entries(GAREAS).map(([k, v]) => [k, v[0]]) }, { k: "target", label: "Target date (optional)", type: "date" }], { k: "why", label: "Why it matters / notes", type: "textarea" }]
+  goal: () => [{ k: "title", label: "Goal", req: true }, [{ k: "area", label: "Area", type: "select", opts: Object.entries(GAREAS).map(([k, v]) => [k, v[0]]) }, { k: "target", label: "Target date (optional)", type: "date" }], { k: "why", label: "Why it matters / notes", type: "textarea" }, [{ k: "liftId", label: "Link a lift (optional)", type: "select", opts: [["", "None"], ...(S.lifts || []).map(l => [l.id, l.name])] }, { k: "targetLb", label: "Target weight (lb)", type: "number" }], { k: "subject", label: "Link a subject (optional)", type: "select", opts: [["", "None"], ...SUBJECTS.map(s => [s.k, s.name])] }]
 };
+F.topic = () => [{ k: "title", label: "Topic", req: true }, { k: "state", label: "How well do you know it?", type: "select", opts: TSTATES }];
+F.paper = () => [[{ k: "year", label: "Paper year", type: "number" }, { k: "sitting", label: "Sitting", type: "select", opts: [["May–June", "May–June"], ["January", "January"]] }], [{ k: "paper", label: "Paper", type: "select", opts: [["1", "Paper 1"], ["2", "Paper 2"], ["3", "Paper 3"]] }, { k: "date", label: "Date attempted", type: "date", req: true }], [{ k: "marks", label: "Marks", type: "number" }, { k: "total", label: "Out of", type: "number" }], { k: "weak", label: "Topics I struggled with" }, { k: "review", label: "Mistakes to review", type: "textarea" }, { k: "retry", label: "Do it again later?", type: "select", opts: [["", "No"], ["yes", "Yes"]] }];
+F.mistake = () => [...(studySubject ? [] : [{ k: "subject", label: "Subject", type: "select", opts: SUBJECTS.map(s => [s.k, s.name]) }]), { k: "topic", label: "Topic" }, { k: "title", label: "The question, or a short summary", req: true }, { k: "wrong", label: "What I did wrong", type: "textarea" }, { k: "right", label: "The correct method", type: "textarea" }, { k: "why", label: "Why I made the mistake" }, { k: "reviewed", label: "Gone over it again?", type: "select", opts: [["", "Not yet"], ["yes", "Yes"]] }];
+F.session = () => [[{ k: "date", label: "Date", type: "date", req: true }, { k: "minutes", label: "Minutes", type: "number" }], { k: "topic", label: "Topic" }, { k: "resources", label: "What I used (book, video, past paper)" }, { k: "notes", label: "Reflection (optional)", type: "textarea" }];
+function studyItem(kind, id) {
+  const it = id ? S.study.find(x => x.id === id) : null, names = { paper: "past paper", session: "study session", mistake: "mistake", topic: "topic" };
+  const defs = { paper: { date: today(), year: +today().slice(0, 4) - 1, sitting: "May–June", paper: "2" }, session: { date: today(), minutes: 30 }, mistake: { reviewed: "", subject: studyMk || SUBJECTS[0].k }, topic: { state: "new" } }[kind];
+  const vals = it ? { ...it, reviewed: it.reviewed ? "yes" : "", retry: it.retry ? "yes" : "", marks: it.marks || "", total: it.total || "" } : defs;
+  openForm(it ? `Edit ${names[kind]}` : `Add ${names[kind]}`, F[kind](), vals, v => {
+    if (kind === "paper") { if (!(v.year > 1990 && v.year < 2100)) return; if (v.total > 0 && v.marks > v.total) v.marks = v.total; v.retry = v.retry === "yes"; v.title = `${v.sitting} ${v.year} Paper ${v.paper}`; if (v.date > today()) v.date = today(); }
+    if (kind === "session") { if (!(v.minutes > 0)) return; v.minutes = Math.min(1440, Math.round(v.minutes)); v.title = v.topic || "Study session"; if (v.date > today()) v.date = today(); }
+    if (kind === "mistake") { if (!v.title) return; v.reviewed = v.reviewed === "yes"; }
+    if (kind === "topic" && !v.title) return;
+    if (it) Object.assign(it, v, { updated: today() }); else S.study.push({ id: uid(), kind, subject: v.subject || studySubject, ...v, created: today() });
+    save("study"); render();
+  }, it ? () => { S.study = S.study.filter(x => x !== it); save("study"); render(); } : null);
+}
 function crud(listName, form, title, item, defaults = {}) {
   const isNew = !item;
   openForm(isNew ? title : "Edit", typeof form === "function" ? form() : form, item || defaults, vals => {
@@ -2733,6 +2844,13 @@ document.addEventListener("click", e => {
     case "moreEdit": moreEdit = el.dataset.v ? pinnedTabs().slice() : null; moreSheet(); break;
     case "morePin": { const k = el.dataset.v, i = moreEdit.indexOf(k); if (i >= 0) moreEdit.splice(i, 1); else if (moreEdit.length < 4) moreEdit.push(k); else { toast("Turn one off first: the bar holds 4"); break; } moreSheet(); break; }
     case "moreSave": if (moreEdit && moreEdit.length === 4) { const ord = NAV.map(n => n[0]); try { localStorage.setItem("aurum-tabs", JSON.stringify(moreEdit.slice().sort((a, b) => ord.indexOf(a) - ord.indexOf(b)))); } catch (e) {} moreEdit = null; closeSheet(); render(); toast("Tabs updated"); } break;
+    case "studyItem": studyItem(el.dataset.k, id); break;
+    case "topicCycle": { const t = S.study.find(x => x.id === id); if (t) { const ks = TSTATES.map(x => x[0]); t.state = ks[(ks.indexOf(t.state || "new") + 1) % ks.length]; t.updated = today(); save("study"); render(); } break; }
+    case "mistakeToggle": { const m = S.study.find(x => x.id === id); if (m) { m.reviewed = !m.reviewed; save("study"); popSel = m.reviewed ? `.check[data-act="mistakeToggle"][data-id="${id}"]` : null; render(); } break; }
+    case "studyMs": studyMs = el.dataset.v; render(); break;
+    case "studyMk": studyMk = el.dataset.v || ""; render(); break;
+    case "openMistakes": studyMk = el.dataset.v || ""; studyMs = "all"; studySubject = null; studyTab = "mistakes"; render(); $("#main").scrollTop = 0; break;
+    case "skMs": skSel = skSel === +el.dataset.v ? null : +el.dataset.v; render(); break;
     case "wsKey": wsKey = el.dataset.v; render(); break;
     case "wsPlay": wsPlay(); break;
     case "goTasks": taskDate = today(); go("tasks"); break;
@@ -2814,7 +2932,7 @@ document.addEventListener("click", e => {
     case "openSubject": if (el.dataset.v) { studySubject = el.dataset.v; render(); $("#main").scrollTop = 0; } else backOr(() => { studySubject = null; }); break;
     case "lockEdit": openForm("Change start date", [{ k: "start", label: "Locked in since", type: "date", req: true }], { start: S.meta.lockedIn ? S.meta.lockedIn.start : today() }, v => { if (v.start > today()) return; S.meta.lockedIn = { ...(S.meta.lockedIn || {}), start: v.start }; save("meta"); render(); }); break;
     case "lockStart": S.meta.lockedIn = { start: today() }; save("meta"); render(); break;
-    case "lockReset": { openForm("Reset to day 0?", [], {}, () => {}, () => { const L = lockInfo(); S.meta.lockedIn = { start: addDays(today(), 1), best: L ? L.best : 0 }; save("meta"); render(); });
+    case "lockReset": { openForm("Reset to day 0?", [], {}, () => {}, () => { const L = lockInfo(); if (L && L.days > 0) S.meta.lockHistory = [...(S.meta.lockHistory || []), { start: L.start, end: today(), days: L.days }]; S.meta.lockedIn = { start: addDays(today(), 1), best: L ? L.best : 0 }; save("meta"); render(); });
       setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Hold to reset streak"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); break; }
     case "clearSample": openForm("Clear all sample data?", [], {}, () => {}, () => { S = { todos: {}, schedule: [], events: [], gym: {}, study: [], goals: S.goals, streaks: [], meta: { sample: false, created: today(), studyV2: true, lockV1: true, schedV1: true, debateV1: true, dailyV1: true, dailyV2: true, dailyV3: true, dailyTasks: S.meta.dailyTasks, dailySince: S.meta.dailySince, lockedIn: S.meta.lockedIn } }; save(...SECTIONS); render(); });
       setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Hold to clear everything"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); break;
@@ -2844,6 +2962,7 @@ document.addEventListener("submit", e => {
     if (vals.start && vals.end && vals.end <= vals.start) { alertField("f-end", "End time must be after the start time."); return; }
     const h = sheetHandlers; closeSheet(); h.onSave(vals);
   }
+  if (kind === "topic") { const inp = form.querySelector("input"), v = inp.value.trim(); if (!v || !studySubject) return; S.study.push({ id: uid(), kind: "topic", subject: studySubject, title: v, state: "new", created: today() }); save("study"); render(); const q = document.getElementById("topicIn"); q && q.focus(); }
   if (kind === "daily") { const inp = form.querySelector("input"), v = inp.value.trim(); if (!v) return; S.meta.dailyTasks = [...dailyList(), { id: uid(), text: v }]; if (!S.meta.dailySince) S.meta.dailySince = today(); save("meta"); render(); const q = document.getElementById("dailyIn"); q && q.focus(); }
   if (kind === "quickEvent") { const inp = form.querySelector("input"), v = inp.value.trim(); if (!v) return; const isB = /birthday|b-day|bday/i.test(v); S.events.push({ id: uid(), title: v, date: evSel, time: "", notes: "", type: isB ? "birthday" : "event", repeat: isB ? "yearly" : "" }); save("events"); render(); const q = document.getElementById("qeIn"); q && q.focus(); }
   if (kind === "goalStep") { const inp = form.querySelector("input"), v = inp.value.trim(), g = goalById(form.dataset.id); if (!v || !g) return; (g.steps || (g.steps = [])).push({ id: uid(), text: v, done: false, created: today() }); save("goals"); render(); const q = document.getElementById(inp.id); q && q.focus(); }
