@@ -1586,7 +1586,7 @@ function exportLessons() {
   const a = document.createElement("a"); a.href = url; a.download = "aurum-lessons.ics"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
-let weekSel = today(), weekMode = "day";
+let weekSel = today();
 function vWeek() {
   const t = today(), ws = weekStart(weekSel), we = addDays(ws, 6), days = Array.from({ length: 7 }, (_, i) => addDays(ws, i));
   const md = s => `${MON[parseYMD(s).getMonth()]} ${parseYMD(s).getDate()}`, sd = parseYMD(weekSel);
@@ -1594,12 +1594,10 @@ function vWeek() {
   const sel = all[weekSel] || [];
   return `<div class="head"><div><h1>My week</h1><p class="sub">${md(ws)} – ${md(we)}${ws === weekStart(t) ? " · this week" : ""}</p></div><div class="row"><button class="btn primary" data-act="addBlock" data-day="${dow(weekSel)}">Add block</button></div></div>
   <div class="wk-nav"><button class="btn icon" data-act="weekNav" data-n="-1" aria-label="Previous week">${ic("chevL")}</button>
-    <div class="row">${weekSel !== t ? `<button class="btn" data-act="weekNav" data-n="0">Back to today</button>` : ""}<div class="chips wk-mob">${[["day", "Day"], ["all", "Whole week"]].map(([k, l]) => `<button class="chip" data-act="weekMode" data-v="${k}" aria-pressed="${weekMode === k}">${l}</button>`).join("")}</div></div>
+    <div class="row">${weekSel !== t ? `<button class="btn" data-act="weekNav" data-n="0">Back to today</button>` : ""}</div>
     <button class="btn icon" data-act="weekNav" data-n="1" aria-label="Next week">${ic("chevR")}</button></div>
   <div class="wstrip wk-mob" role="group" aria-label="Days of the week">${days.map((d, i) => `<button class="wday ${d === t ? "today" : ""}" data-act="weekSel" data-d="${d}" aria-pressed="${d === weekSel}" aria-label="${fmtDate(d)}, ${all[d].length} item${all[d].length === 1 ? "" : "s"}"><span>${DAYS[i].slice(0, 3)}</span><b>${parseYMD(d).getDate()}</b><i>${[...new Set(all[d].map(x => x.color))].slice(0, 4).map(c => `<u style="--c:${c}"></u>`).join("")}</i></button>`).join("")}</div>
-  ${weekMode === "day"
-    ? `<section class="card wk-mob"><div class="card-h"><h2>${weekSel === t ? "Today · " : ""}${DAYS[dow(weekSel)]}, ${MON[sd.getMonth()]} ${sd.getDate()}</h2><span class="small muted num">${sel.length} item${sel.length === 1 ? "" : "s"}</span></div>${sel.length ? timelineHTML(sel, weekSel) : `<p class="empty">A free day. Tap Add block to plan something for ${DAYS[dow(weekSel)]}s.</p>`}</section>`
-    : `<section class="card wk-mob">${days.map((d, i) => `<div class="wk-sec ${d === t ? "today" : ""}"><h3>${DAYS[i]} <span class="small muted num">${md(d)}</span></h3>${all[d].length ? timelineHTML(all[d], d) : `<p class="empty small">Free</p>`}</div>`).join("")}</section>`}
+  ${`<section class="card wk-mob"><div class="card-h"><h2>${weekSel === t ? "Today · " : ""}${DAYS[dow(weekSel)]}, ${MON[sd.getMonth()]} ${sd.getDate()}</h2><span class="small muted num">${sel.length} item${sel.length === 1 ? "" : "s"}</span></div>${sel.length ? timelineHTML(sel, weekSel) : `<p class="empty">A free day. Tap Add block to plan something for ${DAYS[dow(weekSel)]}s.</p>`}</section>`}
   <div class="week wk-desk">${days.map((d, i) => `<div class="day ${d === t ? "today" : ""}"><h3><span>${DAYS[i].slice(0, 3)}<b class="num">${parseYMD(d).getDate()}</b></span><button class="btn ghost sm icon" data-act="addBlock" data-day="${i}" aria-label="Add block on ${DAYS[i]}">${ic("plus", "ic-sm")}</button></h3>${all[d].map(x => { const live = d === t && x.end && x.start <= nowHM() && nowHM() < x.end; return `<button class="block ${live ? "now" : ""}" style="--c:${x.color}" ${x.attrs}><span class="t">${x.title}</span><span class="tm num">${x.allDay ? "All day" : fmtTime(x.start)}${x.end ? "–" + fmtTime(x.end) : ""}${x.overlap ? " · overlaps" : ""}</span></button>`; }).join("") || `<p class="empty small">Free</p>`}</div>`).join("")}</div>
   <p class="small muted" style="margin:0">Blocks you add repeat every week. School classes, events and CSEC papers appear on their own dates.</p>`;
 }
@@ -1698,12 +1696,6 @@ function savePast() {
 let gymNote = "";
 document.addEventListener("input", e => { if (e.target.id === "gymNote") gymNote = e.target.value; });
 const liftsOn = d => (S.lifts || []).flatMap(l => (l.entries || []).filter(e => e.date === d).map(e => `${esc(l.name)} ${lb(e.weight)} × ${e.reps}`));
-function gymHistory(from, to) {
-  const ds = gymDays().filter(d => d >= from && d <= to && (!gymGroup || (S.gym[d].groups || []).includes(gymGroup))).reverse();
-  return `<section class="card"><div class="card-h"><h2>Workouts this month</h2><span class="small muted num">${ds.length} shown</span></div>
-    <div class="chips" role="group" aria-label="Filter by muscle group"><button class="chip" data-act="gymGroup" data-v="" aria-pressed="${!gymGroup}">All</button>${GROUPS.map(([k, n]) => `<button class="chip" data-act="gymGroup" data-v="${k}" aria-pressed="${gymGroup === k}"><i class="mk mk-event" style="--c:${GCOL[k]}"></i>${n}</button>`).join("")}</div>
-    <div>${ds.map(d => { const g = S.gym[d], lf = liftsOn(d); return `<button class="gh-row" data-act="gymSel" data-d="${d}" aria-current="${d === gymSel}"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${fmtDate(d)}</b>${g.late ? `<span class="small muted">added later</span>` : ""}</span><span class="row">${gpills(d)}</span>${g.note ? `<span class="small muted">${esc(g.note)}</span>` : ""}${lf.length ? `<span class="small muted">${lf.join(" · ")}</span>` : ""}</button>`; }).join("") || `<p class="empty">${gymGroup ? `No ${GNAME[gymGroup].toLowerCase()} days this month.` : "No workouts logged this month."}</p>`}</div></section>`;
-}
 function gymMonthly(cy) {
   const t = today(), cnt = Array.from({ length: 12 }, (_, m) => gymCount(`${cy}-${pad(m + 1)}-01`, ymd(new Date(cy, m + 1, 0)))), mx = Math.max(4, ...cnt);
   const cm = +t.slice(0, 4) === cy ? +t.slice(5, 7) - 1 : -1, wks = cm >= 0 ? Math.max(1, (daysBetween(`${cy}-01-01`, t) + 1) / 7) : (isLeap(cy) ? 366 : 365) / 7, tot = cnt.reduce((a, b) => a + b, 0);
@@ -1775,7 +1767,7 @@ function vGym() {
       <button class="stat" data-act="goGym" data-v="freq"><b>${gymDays().length}</b><span>all time</span></button>
     </div>
     <section class="card"><h2>Last trained</h2><div class="list">${GROUPS.map(([k, n]) => { const l = lastTrained(k), ago = l ? daysBetween(l, t) : null;
-      return `<button class="item lt-row" data-act="gymHist" data-v="${k}" ${l ? `data-d="${l}"` : ""} aria-label="${n} history"><i style="width:10px;height:10px;border-radius:50%;background:${GCOL[k]};flex:none"></i><span class="grow">${n}<span class="small muted">${l ? fmtDate(l) : "Not logged yet"}</span></span><span class="pill num">${ago === null ? "–" : ago === 0 ? "Today" : ago === 1 ? "Yesterday" : ago + " days ago"}</span><span class="muted" style="display:grid">${ic("chevR", "ic-sm")}</span></button>`; }).join("")}</div></section>`;
+      return `<button class="item lt-row" data-act="gymHist" data-v="${k}" ${l ? `data-d="${l}"` : ""} aria-label="${n} history"><i style="width:10px;height:10px;border-radius:50%;background:${GCOL[k]};flex:none"></i><span class="grow">${n}<span class="small muted">${l ? fmtDate(l) : "Not logged yet"}</span></span><span class="pill num ${ago === null ? "" : ago >= 7 ? "flame" : ago <= 2 ? "good" : "accent"}">${ago === null ? "–" : ago === 0 ? "Today" : ago === 1 ? "Yesterday" : ago + " days ago"}</span><span class="muted" style="display:grid">${ic("chevR", "ic-sm")}</span></button>`; }).join("")}</div></section>`;
   }
 
   if (gymTab === "week") {
@@ -1790,7 +1782,7 @@ function vGym() {
     const c = parseYMD(gymCursor), cy = c.getFullYear(), cm = c.getMonth();
     const from = `${cy}-${pad(cm + 1)}-01`, to = ymd(new Date(cy, cm + 1, 0));
     return `${head}<section class="card">${nav(`${["January","February","March","April","May","June","July","August","September","October","November","December"][cm]} ${cy}`)}
-      ${monthCal(cy, cm)}<p class="sub"><b class="num">${gymCount(from, to)}</b> gym day${gymCount(from, to) === 1 ? "" : "s"} this month</p>${dayDetail(gymSel && gymSel >= from && gymSel <= to ? gymSel : null)}</section>${gymHistory(from, to)}`;
+      ${monthCal(cy, cm)}<p class="sub"><b class="num">${gymCount(from, to)}</b> gym day${gymCount(from, to) === 1 ? "" : "s"} this month</p>${dayDetail(gymSel && gymSel >= from && gymSel <= to ? gymSel : null)}</section>`;
   }
 
   if (gymTab === "freq") {
@@ -2303,10 +2295,10 @@ function toggleGoalDone(id) { const g = goalById(id); if (g) { g.done = !g.done;
 })();
 /* ---------- navigation state, Back/Forward and scroll restore ---------- */
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const navState = () => ({ weekSel, weekMode, evFilter, gymGroup, view, taskDate, studySubject, studyTab, ttDay, liftSel, gymTab, gymFreq, gymCursor, gymSel, goalTab, goalArea, evSel, evCursor });
+const navState = () => ({ weekSel, evFilter, gymGroup, view, taskDate, studySubject, studyTab, ttDay, liftSel, gymTab, gymFreq, gymCursor, gymSel, goalTab, goalArea, evSel, evCursor });
 function applyNav(s) {
   if (VIEWS[s.view]) view = s.view;
-  weekSel = s.weekSel || today(); weekMode = s.weekMode || "day"; evFilter = s.evFilter || ""; gymGroup = s.gymGroup || "";
+  weekSel = s.weekSel || today(); evFilter = s.evFilter || ""; gymGroup = s.gymGroup || "";
   taskDate = s.taskDate || today(); studySubject = s.studySubject || null; studyTab = s.studyTab || "subjects"; ttDay = s.ttDay || null;
   liftSel = s.liftSel || null; gymTab = s.gymTab || "today"; gymFreq = s.gymFreq || "year"; gymCursor = s.gymCursor || today(); gymSel = s.gymSel || null;
   goalTab = s.goalTab || "active"; goalArea = s.goalArea || ""; evSel = s.evSel || today(); evCursor = s.evCursor || today();
@@ -2588,13 +2580,12 @@ document.addEventListener("click", e => {
       toast(`Stopped repeating "${gone.text}"`, "", { label: "Undo", fn() { S.meta.dailyTasks = prev; for (const k in removed) S.todos[k] = [...(S.todos[k] || []), ...removed[k]]; save("meta", "todos"); render(); } }); break; }
     case "dailyMove": { const l = dailyList().slice(), i = l.findIndex(x => x.id === id), j = i + +el.dataset.n; if (i < 0 || j < 0 || j >= l.length) break; [l[i], l[j]] = [l[j], l[i]]; S.meta.dailyTasks = l; save("meta"); render(); break; }
     case "taskGo": taskDate = el.dataset.d; render(); break;
-    case "openWeekDay": weekSel = el.dataset.d; weekMode = "day"; go("week"); break;
+    case "openWeekDay": weekSel = el.dataset.d; go("week"); break;
     case "weekNav": { const n = +el.dataset.n; weekSel = n === 0 ? today() : addDays(weekSel, 7 * n); render(); break; }
     case "weekSel": weekSel = el.dataset.d; render(); break;
-    case "weekMode": weekMode = el.dataset.v; render(); break;
     case "evFilter": evFilter = el.dataset.v || ""; render(); break;
-    case "gymHist": gymGroup = el.dataset.v || ""; gymTab = "month"; liftSel = null; gymCursor = el.dataset.d || today(); gymSel = el.dataset.d || null; render(); $("#main").scrollTop = 0; break;
-    case "gymGroup": gymGroup = el.dataset.v || ""; render(); break;
+    case "gymHist": gymTab = "month"; liftSel = null; gymCursor = el.dataset.d || today(); gymSel = el.dataset.d || null; render(); $("#main").scrollTop = 0; break;
+
     case "taskDay": taskDate = el.dataset.n === "0" ? today() : addDays(taskDate, +el.dataset.n); render(); break;
     case "carry": { const y = addDays(taskDate, -1), left = todosFor(y).filter(x => !x.done && !x.daily && !x.hidden); S.todos[y] = todosFor(y).filter(x => x.done || x.daily || x.hidden); todosFor(taskDate).push(...left); save("todos"); render(); break; }
     case "addEvent": crud("events", F.event, "New event", null, { date: el.dataset.d || today(), type: "event" }); break;
