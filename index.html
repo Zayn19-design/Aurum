@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#26272B">
+<meta name="theme-color" content="#222325">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -35,7 +35,7 @@
   --c-head:#F3E8C9;          /* cream headings */
   --c-text:#E5E3DF;          /* body */
   --c-text-2:#A6A5A0;        /* supporting */
-  --c-text-3:#8A8984;        /* hints, placeholders */
+  --c-text-3:#9C9B96;        /* hints, placeholders: 4.9:1 on cards */
 
   /* brand gold: selection, emphasis, accomplishment, primary actions */
   --c-gold:#D9B440;
@@ -646,7 +646,7 @@ button.stat:hover{background:var(--c-raised)}
 .verse-k{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--c-gold)}
 .verse-k svg{width:10px;height:13px;flex:none}
 .verse blockquote{margin:0;font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:23px;color:var(--c-head);line-height:1.3;text-wrap:pretty;max-width:60ch}
-.verse-ref{margin:var(--sp-3) 0 0;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--c-gold-muted)}
+.verse-ref{margin:var(--sp-3) 0 0;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--c-gold)}
 .verse-ref span{color:var(--c-text-3);font-weight:var(--fw-medium)}
 @media (max-width:860px){.verse{padding:var(--sp-4) var(--sp-4) 14px}.verse blockquote{font-size:21px}}
 
@@ -995,20 +995,8 @@ span.switch{display:inline-block}
 @media (max-height:640px){.ws-big{font-size:clamp(72px,26vw,120px)}.ws-s{gap:var(--sp-3)}.ws-bars{gap:9px}}
 
 /* ===== Part E: study, goals, streaks ===== */
-.subj-meta{font-size:var(--fs-xs);color:var(--c-text-2);line-height:1.35}
 .sec-h{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2)}
 .sec-h .btn{flex:none}
-.tbar{display:flex;height:8px;border-radius:var(--r-full);overflow:hidden;background:var(--c-sunken);gap:2px}
-.tbar i{display:block;height:100%;background:var(--c);min-width:0}
-.tkey{display:flex;gap:var(--sp-3);flex-wrap:wrap;font-size:var(--fs-xs);color:var(--c-text-2)}
-.tkey span{display:inline-flex;align-items:center;gap:5px}.tkey i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.tstate{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--c-line));background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c-text);font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-semibold);cursor:pointer;white-space:nowrap;flex:none}
-.tstate i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.ppc{display:flex;gap:6px;align-items:flex-end;height:120px;padding-top:20px;border-bottom:1px solid var(--c-line-strong)}
-.ppc div{flex:1;max-width:64px;position:relative;height:100%;display:flex;align-items:flex-end;min-width:0}
-.ppc i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:var(--c);min-height:2px}
-.ppc span{position:absolute;left:0;right:0;text-align:center;font-size:var(--fs-xs);font-weight:var(--fw-bold);margin-bottom:3px;font-variant-numeric:tabular-nums}
-.ppc-x{display:flex;gap:6px;font-size:var(--fs-2xs);color:var(--c-text-2);text-align:center;margin-top:6px}.ppc-x span{flex:1;max-width:64px;min-width:0}
 .examcd-row .grow{flex:1;min-width:0}
 .exam-list{display:flex;flex-direction:column;gap:6px}
 .exam-list .examcd-row{padding:10px 12px;font:inherit;width:100%}
@@ -1102,6 +1090,8 @@ button.wl{cursor:pointer}
 .wl .ws-lift-d{display:none}.wl[aria-expanded="true"] .ws-lift-d{display:block}
 .wp-row b em.down{color:var(--c-error)}
 .wp-row b em{color:var(--c-sky)}
+.load-msg{display:flex;flex-direction:column;gap:var(--sp-3);align-items:flex-start}
+.more-foot .btn{min-height:36px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1171,7 +1161,12 @@ function seed() {
 
 /* ---------- persistence: synced db, with this-device cache as fallback ---------- */
 let db = null, colPath = null, syncState = "local";
-const timers = {}, timerActive = {}, writing = {};
+const timers = {}, timerActive = {}, writing = {}, failedSecs = new Set();
+// a save that failed is tried again when the connection comes back, and every 30 seconds until it goes through (the data is safe on this device meanwhile)
+function retrySaves() { if (!db || !failedSecs.size) return; const s = [...failedSecs]; failedSecs.clear(); s.forEach(sec => flush(sec)); }
+window.addEventListener("online", () => { if (syncState !== "local") setSync("wait"); retrySaves(); });
+window.addEventListener("offline", () => { if (syncState !== "local") setSync("wait"); });
+setInterval(retrySaves, 30000);
 function cacheLocal() { try { localStorage.setItem("aurum-cache", JSON.stringify(S)); } catch (e) {} }
 function loadLocal() { try { const raw = localStorage.getItem("aurum-cache"); if (raw) { const v = JSON.parse(raw); SECTIONS.forEach(k => { if (v[k] !== undefined) S[k] = v[k]; }); return true; } } catch (e) {} return false; }
 function save(...secs) {
@@ -1184,24 +1179,24 @@ async function flush(sec) {
   if (writing[sec]) { timerActive[sec] = true; timers[sec] = setTimeout(() => flush(sec), 300); return; }
   writing[sec] = true;
   try { await db.collection(colPath).doc(sec).set({ json: JSON.stringify(S[sec]), updated: Date.now() }); setSync("ok"); }
-  catch (e) { setSync("err"); }
+  catch (e) { setSync("err"); failedSecs.add(sec); }
   finally { writing[sec] = false; }
 }
 function setSync(s) { syncState = s; const el = document.querySelectorAll(".syncText"); const txt = s === "ok" ? "Synced across your devices" : s === "err" ? "Sync problem: saved on this device" : s === "wait" ? "Offline: changes will sync" : "Saved on this device only"; el.forEach(e => { e.textContent = txt; e.previousElementSibling.className = "dot " + (s === "ok" ? "ok" : s === "err" ? "err" : ""); }); }
 
-let fbUser = null, unsub = null;
+let fbUser = null, unsub = null, hydrated = true, loadFailed = false;
 async function connect() {
   setSync("wait");
   try {
     db = firebase.firestore(); colPath = "users/" + fbUser.uid + "/data";
     let first = true;
-    const loadTimer = setTimeout(() => { if (first) setSync("err"); }, 10000);
+    const loadTimer = setTimeout(() => { if (first) { setSync("err"); if (!hydrated) { loadFailed = true; render(); } } }, 10000);
     const handle = snap => {
       clearTimeout(loadTimer);
       const docs = snap.docs || [];
       if (first) {
         if (!docs.length && snap.metadata && snap.metadata.fromCache) return; // wait for the server before deciding this is a new account
-        first = false;
+        first = false; if (!hydrated) { hydrated = true; loadFailed = false; }
         if (!docs.length) { seed(); migrate(); save(...SECTIONS); render(); setSync("ok"); return; }
       }
       let changed = false;
@@ -1252,14 +1247,6 @@ function todosFor(d) {
   return list;
 }
 const visibleTodos = d => { const ord = dailyList().map(x => `daily-${x.id}-${d}`), rank = t => (ord.indexOf(t.id) + 1) || 99; return todosFor(d).filter(t => t.daily).sort((a, b) => rank(a) - rank(b)); };
-function streakInfo(s) {
-  const set = new Set(s.dates), t = today();
-  let d = set.has(t) ? t : addDays(t, -1), cur = 0;
-  while (set.has(d)) { cur++; d = addDays(d, -1); }
-  const sorted = [...set].sort(); let best = 0, run = 0, prev = null;
-  sorted.forEach(x => { run = prev && daysBetween(prev, x) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = x; });
-  return { cur, best, doneToday: set.has(t) };
-}
 function upcomingEvents(days = 3650) {
   const t = today();
   return S.events.map(e => e.repeat === "yearly" ? { ...e, date: nextOcc(e, t) } : e).filter(e => { const n = daysBetween(t, e.date); return n >= 0 && n <= days; })
@@ -1316,7 +1303,7 @@ function moreSheet() {
       <div class="more-list">${NAV.map(([k]) => row(k, `<span class="switch" aria-hidden="true" aria-checked="${moreEdit.includes(k)}"></span>`, `data-act="morePin" data-v="${k}" role="switch" aria-checked="${moreEdit.includes(k)}" aria-pressed="${moreEdit.includes(k)}"`)).join("")}</div>
       <div class="row" style="justify-content:space-between"><span class="small muted num">${moreEdit.length} of 4 chosen</span><div class="row"><button class="btn" data-act="moreEdit" data-v="">Cancel</button><button class="btn primary" data-act="moreSave" ${moreEdit.length === 4 ? "" : "disabled"}>Save</button></div></div>`
     : `<h2>More</h2><div class="more-list">${rest.map(k => row(k, `<span class="muted" style="display:grid">${ic("chevR")}</span>`, `data-act="moreGo" data-v="${k}" ${view === k ? 'aria-current="page"' : ""}`)).join("")}</div>
-      <button class="btn" data-act="moreEdit" data-v="1">Change the tabs in the bar</button>
+      <div class="row"><button class="btn" style="flex:1" data-act="moreEdit" data-v="1">Change tabs</button><button class="btn" style="flex:1" data-act="backup">Download backup</button></div>
       <div class="more-foot"><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="dot"></span><span class="syncText"></span></span><button class="signout" data-act="signOut" style="padding:0;min-height:32px">Sign out</button></div>`;
   $("#sheetRoot").innerHTML = `<div class="overlay" data-act="closeSheet"><div class="sheet more-sheet" role="dialog" aria-modal="true" aria-label="More">${body}</div></div>`;
   sheetHandlers = { fields: [], onSave() {}, onDelete: null };
@@ -1338,17 +1325,10 @@ function renderNav() {
 }
 
 /* ---------- views ---------- */
-function sampleBanner() {
-  return S.meta && S.meta.sample ? `<div class="banner"><span>These are sample entries so you can see how everything works. Clear them when you're ready to start with your own.</span><button class="btn sm" data-act="clearSample">Clear sample data</button></div>` : "";
-}
 function todoList(d, opts = {}) {
   const list = visibleTodos(d);
   const items = list.map(t => `<div class="item ${t.done ? "done" : ""}"><button class="check ${t.done ? "on" : ""}" data-act="toggleTodo" data-d="${d}" data-id="${t.id}" aria-label="Mark ${esc(t.text)} ${t.done ? "not done" : "done"}"></button><span class="grow">${esc(t.text)}</span><button hidden class="btn ghost sm icon x" data-act="delTodo" data-d="${d}" data-id="${t.id}" aria-label="Delete task">${ic("x", "ic-sm")}</button></div>`).join("");
   return `<div class="list">${items || `<p class="empty">No daily tasks yet. Add them on the Tasks page.</p>`}</div>`;
-}
-function blockHTML(b, isToday) {
-  const now = nowHM(), live = isToday && b.start <= now && now < b.end;
-  return `<button class="block ${live ? "now" : ""}" style="--c:${COLORS[b.color] || COLORS.blue}" data-act="editBlock" data-id="${b.id}"><span class="t">${esc(b.title)}</span><span class="tm num">${fmtTime(b.start)}–${fmtTime(b.end)}${live ? " · now" : ""}${remindOn(b) ? " · reminder" : ""}</span></button>`;
 }
 function evRow(e) {
   const d = parseYMD(e.date); if (e.type === "birthday" && !/birthday/i.test(e.notes || "")) e = { ...e, notes: ["Birthday", e.notes].filter(Boolean).join(" · ") };
@@ -1740,26 +1720,6 @@ function vSchool() {
 
 /* ---------- lesson reminders via iPhone Calendar (.ics) ---------- */
 const remindOn = b => b.remind === true || b.remind === "yes" ? true : b.remind === false || b.remind === "no" ? false : !/debate/i.test(b.title);
-function lessonsICS() {
-  const t = today(), pad2 = n => String(n).padStart(2, "0");
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
-  const esc2 = s => String(s).replace(/[\\,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
-  const ev = S.schedule.filter(remindOn).map(b => {
-    let d = t; while (dow(d) !== b.day) d = addDays(d, 1);
-    const ds = d.replace(/-/g, ""), st = b.start.replace(":", "") + "00", en = b.end.replace(":", "") + "00";
-    return ["BEGIN:VEVENT", `UID:aurum-${b.id}@zayn19-design.github.io`, `DTSTAMP:${stamp}`, `SUMMARY:${esc2(b.title)}`,
-      `DTSTART;TZID=America/Port_of_Spain:${ds}T${st}`, `DTEND;TZID=America/Port_of_Spain:${ds}T${en}`, "RRULE:FREQ=WEEKLY",
-      "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc2(b.title)} in 30 minutes`, "TRIGGER:-PT30M", "END:VALARM", "END:VEVENT"].join("\r\n");
-  });
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Aurum//Lessons//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Aurum lessons",
-    "BEGIN:VTIMEZONE", "TZID:America/Port_of_Spain", "BEGIN:STANDARD", "DTSTART:19700101T000000", "TZOFFSETFROM:-0400", "TZOFFSETTO:-0400", "TZNAME:AST", "END:STANDARD", "END:VTIMEZONE",
-    ...ev, "END:VCALENDAR"].join("\r\n");
-}
-function exportLessons() {
-  const txt = lessonsICS(), blob = new Blob([txt], { type: "text/calendar" }), url = URL.createObjectURL(blob);
-  const a = document.createElement("a"); a.href = url; a.download = "aurum-lessons.ics"; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-}
 let weekSel = today();
 function vWeek() {
   const t = today(), ws = weekStart(weekSel), we = addDays(ws, 6), days = Array.from({ length: 7 }, (_, i) => addDays(ws, i));
@@ -1929,7 +1889,7 @@ function vGym() {
     const monthStart = `${y}-${pad(d.getMonth() + 1)}-01`;
     const logCard = done
       ? `<div class="locked"><div class="seal">${ic("check")}</div><div><b style="font-size:17px">Workout logged for today</b><div class="small muted">Locked at ${new Date(S.gym[t].at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}. Come back tomorrow.</div><div class="row" style="margin-top:6px">${gpills(t)}</div>${S.gym[t].note ? `<div class="small muted" style="margin-top:6px">${esc(S.gym[t].note)}</div>` : ""}</div></div>`
-      : `<p class="muted" style="margin:0">What did you hit today? Pick everything you trained, then log it. You can log once per day and it locks after that.</p>
+      : `<p class="muted small" style="margin:0">Pick what you trained. One log per day, then it locks.</p>
         <div class="mg">${GROUPS.map(([k, n]) => `<button class="mgbtn" style="--g:${GCOL[k]}" aria-pressed="${gymPick.has(k)}" data-act="gymPick" data-v="${k}"><i></i>${n}</button>`).join("")}</div>
         <input class="input" id="gymNote" maxlength="140" placeholder="Add a note (optional)" autocomplete="off" value="${esc(gymNote)}" aria-label="Workout note">
         <button class="btn primary logbtn" data-act="gymLog" ${gymPick.size ? "" : "disabled"}>${gymPick.size ? `Log today's workout (${[...gymPick].map(k => GNAME[k]).join(", ")})` : "Pick at least one muscle group"}</button>`;
@@ -2139,7 +2099,7 @@ function vStudy() {
     const tabs = `<div class="tabs" role="tablist">${[["subjects","Subjects"],["timetable","Timetable"],["exams","Exams"]].map(([k, l]) => `<button class="tab" role="tab" aria-selected="${studyTab === k}" data-act="studyTab" data-v="${k}">${l}</button>`).join("")}</div>`;
     if (studyTab === "timetable") return tabs + packCard() + vSchool();
     if (studyTab === "exams") return tabs + vExams();
-    return `${tabs}${examCountdownCard()}<div class="head"><div><h1>CSEC subjects</h1><p class="sub">Tap a subject for its exam dates and syllabus</p></div></div>
+    return `${tabs}${examCountdownCard()}<div class="head"><div><h1>CSEC subjects</h1></div></div>
     <div class="subjgrid">${SUBJECTS.map(x => { const n = matsFor(x.k).length, np = nextPaper(x.k);
       return `<button class="subj" style="--s:${x.color}" data-act="openSubject" data-v="${x.k}" aria-label="Open ${x.name}">
       <span class="subj-sym" style="--len:${x.sym.length}">${x.sym}</span>
@@ -2161,7 +2121,7 @@ function vStudy() {
       <span class="muted" style="display:grid">${ic("ext")}</span></a>`).join("")}</div>
   </section>
   <section class="card"><div class="card-h"><h2>Your notes and links</h2><button class="btn sm" data-act="addStudy">${ic("plus", "ic-sm")}Add</button></div>
-    <div class="list">${mats.map(m => `<div class="item" data-act="editStudy" data-id="${m.id}" role="button" tabindex="0" style="cursor:pointer;align-items:flex-start"><i style="width:4px;align-self:stretch;border-radius:4px;background:${s.color};flex:none"></i><span class="grow"><b>${esc(m.title)}</b>${m.notes ? `<span class="small muted" style="display:block;white-space:pre-wrap">${esc(m.notes)}</span>` : ""}${m.link ? `<a class="small" href="${esc(m.link)}" target="_blank" rel="noopener" data-stop="1">Open link ${ic("ext", "ic-sm")}</a>` : ""}</span></div>`).join("") || `<p class="empty">Nothing saved for ${s.short} yet. Add notes, past paper links or videos.</p>`}</div>
+    <div class="list">${mats.map(m => `<div class="item" data-act="editStudy" data-id="${m.id}" role="button" tabindex="0" style="cursor:pointer;align-items:flex-start"><i style="width:4px;align-self:stretch;border-radius:4px;background:${s.color};flex:none"></i><span class="grow"><b>${esc(m.title)}</b>${m.notes ? `<span class="small muted" style="display:block;white-space:pre-wrap">${esc(m.notes)}</span>` : ""}${/^https?:\/\//i.test(m.link || "") ? `<a class="small" href="${esc(m.link)}" target="_blank" rel="noopener" data-stop="1">Open link ${ic("ext", "ic-sm")}</a>` : ""}</span></div>`).join("") || `<p class="empty">Nothing saved for ${s.short} yet. Add notes, past paper links or videos.</p>`}</div>
   </section>`;
 }
 
@@ -2212,7 +2172,6 @@ function vGoals() {
   const head = `<div class="head"><div><h1>Goals</h1></div><button class="btn primary" data-act="addGoal">Add goal</button></div>`;
   if (!S.goals.length) return `${tabs}${head}<section class="card"><h2>Set your first goal</h2><p class="muted" style="margin:0">Big or small, this term or five years out. Add your own, or start from one of these:</p>
     <div class="goal-ideas">${GOAL_IDEAS.map((x, i) => `<button class="chip" data-act="goalIdea" data-v="${i}">${esc(x.title)}</button>`).join("")}</div></section>`;
-  const stats = `<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b>${active.length}</b><span>active goals</span></div><div class="stat"><b>${achieved.length}</b><span>achieved</span></div></div>`;
   let list = (goalTab === "achieved" ? achieved : active);
   const areas = [...new Set(list.map(g => GAREAS[g.area] ? g.area : "other"))];
   if (goalArea && !areas.includes(goalArea)) goalArea = "";
@@ -2221,7 +2180,7 @@ function vGoals() {
   list = goalTab === "achieved" ? list.slice().sort((a, b) => (b.doneOn || "").localeCompare(a.doneOn || ""))
     : list.slice().sort((a, b) => (a.target || "9999").localeCompare(b.target || "9999") || (a.created || "").localeCompare(b.created || ""));
   const empty = goalTab === "achieved" ? `<p class="empty">Nothing achieved yet. Your first one is coming.</p>` : `<p class="empty">No active goals. Tap "Add goal" to set a new one.</p>`;
-  return `${tabs}${head}${stats}${chips}${list.length ? `<div class="goalgrid">${list.map(goalCard).join("")}</div>` : empty}`;
+  return `${tabs}${head}${chips}${list.length ? `<div class="goalgrid">${list.map(goalCard).join("")}</div>` : empty}`;
 }
 
 /* ---------- goal completed: level up ---------- */
@@ -2778,6 +2737,12 @@ function canStep(dir, sub) {
 function render() {
   const active = document.activeElement, focusId = active && active.id, val = active && active.id === "askIn" ? active.value : null;
   renderNav();
+  if (!hydrated) { // first time on this device: wait for the saved data instead of showing empty defaults
+    $("#main").innerHTML = loadFailed
+      ? `<div class="wrap"><div class="load-msg"><h1>Can't reach your data</h1><p class="muted" style="margin:0">Aurum couldn't load your saved data. Check your internet connection and try again. Nothing has been changed.</p><button class="btn primary" data-act="reload">Try again</button></div></div>`
+      : `<div class="wrap" aria-label="Loading your Aurum"><span class="skel" style="height:34px;width:62%"></span><span class="skel" style="height:120px"></span><span class="skel" style="height:96px"></span><span class="skel" style="height:220px"></span></div>`;
+    $("#main").setAttribute("aria-busy", String(!loadFailed)); return;
+  }
   $("#main").removeAttribute("aria-busy");
   $("#main").innerHTML = `<div class="wrap ${slideDir ? "slide-" + slideDir : ""}">${VIEWS[view]()}</div>`;
   slideDir = "";
@@ -2850,7 +2815,18 @@ function openForm(title, fields, values, onSave, onDelete) {
   const first = $("#sheetRoot input, #sheetRoot select, #sheetRoot textarea"); first && first.focus();
 }
 let sheetHandlers = null;
-function closeSheet() { $("#sheetRoot").innerHTML = ""; sheetHandlers = null; }
+let sheetOpener = null;
+function closeSheet() { $("#sheetRoot").innerHTML = ""; sheetHandlers = null; if (sheetOpener && sheetOpener.isConnected) sheetOpener.focus({ preventScroll: true }); sheetOpener = null; }
+// remember what opened a sheet, move focus into it, and keep Tab inside it while it is open
+let lastTrigger = null;
+document.addEventListener("click", e => { if (!document.querySelector("#sheetRoot .sheet")) lastTrigger = e.target.closest ? e.target.closest("button, a, [data-act]") : null; }, true);
+new MutationObserver(() => { const sh = document.querySelector("#sheetRoot .sheet"); if (!sh) return; if (!sheetOpener) sheetOpener = lastTrigger;
+  if (!sh.contains(document.activeElement)) { const f = sh.querySelector("button, input, select, textarea"); f && f.focus({ preventScroll: true }); } }).observe(document.getElementById("sheetRoot"), { childList: true });
+document.addEventListener("keydown", e => {
+  if (e.key === "Tab") { const sh = document.querySelector("#sheetRoot .sheet") || document.getElementById("ws"); if (!sh) return; const f = [...sh.querySelectorAll("button:not([disabled]), input, select, textarea, a[href]")].filter(x => x.offsetParent !== null); if (!f.length) return;
+    const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } else if (!sh.contains(document.activeElement)) { e.preventDefault(); first.focus(); } }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('[role="button"][data-act]')) { e.preventDefault(); e.target.click(); }
+});
 
 const F = {
   event: [{ k: "title", label: "What", req: true }, [{ k: "type", label: "Type", type: "select", opts: Object.entries(ETYPES).map(([k, v]) => [k, v[0]]) }, { k: "repeat", label: "Repeats", type: "select", opts: [["", "Doesn't repeat"], ["yearly", "Every year"]] }], [{ k: "date", label: "Date", type: "date", req: true }, { k: "time", label: "Time (optional)", type: "time" }], { k: "notes", label: "Notes", type: "textarea" }],
@@ -2871,8 +2847,6 @@ function crud(listName, form, title, item, defaults = {}) {
 }
 
 /* ---------- actions ---------- */
-function toggleStreak(s, d = today()) { const i = s.dates.indexOf(d); if (i >= 0) s.dates.splice(i, 1); else s.dates.push(d); save("streaks"); }
-
 document.addEventListener("click", e => {
   if (e.target.closest("[data-stop]")) return;
   const el = e.target.closest("[data-act]"); if (!el) return;
@@ -2896,6 +2870,10 @@ document.addEventListener("click", e => {
     case "wsPlay": wsPlay(); break;
     case "wsMenu": wsMenu(); buzz(6); break;
     case "wsOpen": { const s = wsGet(el.dataset.v); closeSheet(); if (s.empty || !s.n) { toast("No gym days logged in that period yet"); break; } wsKey = el.dataset.v; wsPlay(); break; }
+    case "reload": location.reload(); break;
+    case "backup": { // a private copy of everything, saved as a file on this device
+      const blob = new Blob([JSON.stringify({ app: "Aurum", exported: new Date().toISOString(), data: S }, null, 1)], { type: "application/json" }), url = URL.createObjectURL(blob), a2 = document.createElement("a");
+      a2.href = url; a2.download = `aurum-backup-${today()}.json`; document.body.appendChild(a2); a2.click(); a2.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); closeSheet(); toast("Backup saved to your downloads"); break; }
     case "goTasks": taskDate = today(); go("tasks"); break;
     case "goGym": liftSel = null; gymTab = el.dataset.v; gymCursor = today(); gymSel = null; if (gymTab === "freq") gymFreq = "year"; go("workouts"); break;
     case "openTT": studySubject = null; studyTab = "timetable"; ttDay = +el.dataset.v || null; go("study"); break;
@@ -2941,7 +2919,6 @@ document.addEventListener("click", e => {
     case "editEvent": crud("events", F.event, "", S.events.find(x => x.id === id)); break;
     case "addBlock": crud("schedule", () => F.block(), "New schedule block", null, { day: el.dataset.day ?? dow(today()), remind: "yes" }); break;
     case "editBlock": { const bl = S.schedule.find(x => x.id === id); if (bl) crud("schedule", () => F.block(), "", Object.assign(bl, { remind: remindOn(bl) ? "yes" : "no" })); break; }
-    case "exportLessons": exportLessons(); break;
     case "gymTab": liftSel = null; gymTab = el.dataset.v; gymCursor = today(); gymSel = null; render(); break;
     case "gymPick": { if (wentOn(today())) break; const k = el.dataset.v; gymPick.has(k) ? gymPick.delete(k) : gymPick.add(k); render(); break; }
     case "gymLog": if (logGymToday()) { render(); toast("Workout logged"); buzz(12); } break;
@@ -3085,7 +3062,7 @@ User: ${q}`;
   if (!window.AURUM_FIREBASE || !window.AURUM_FIREBASE.apiKey) { $("#main").innerHTML = `<div class="wrap"><h1>Almost there</h1><p class="muted">Add your Firebase settings to firebase-config.js to finish setup.</p></div>`; return; }
   firebase.initializeApp(window.AURUM_FIREBASE);
   try { firebase.firestore().enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch (e) {}
-  if (!loadLocal()) seed();
+  hydrated = loadLocal(); if (!hydrated) seed();
   migrate(); render();
   // login
   let mode = "in";
@@ -3106,8 +3083,17 @@ User: ${q}`;
     fbUser = u; box.hidden = !!u;
     if (u) connect(); else setSync("local");
   });
+  // when the date changes (midnight, or reopening days later), anything that was showing "today" moves to the new today
+  let lastDay = today();
+  const dayCheck = () => { const t = today(); if (t === lastDay) return false; if (taskDate === lastDay) taskDate = t; if (evSel === lastDay) { evSel = t; evCursor = t; } if (weekSel === lastDay) weekSel = t; if (gymCursor === lastDay) gymCursor = t; lastDay = t; return true; };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; dayCheck(); if (!sheetHandlers && !document.getElementById("ws")) render(); navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
+  setInterval(dayCheck, 20000);
   setInterval(() => { if (!sheetHandlers && !liftDragging && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") render(); }, 60000);
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    const had = !!navigator.serviceWorker.controller; // only announce updates, not the first install
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) toast("A new version of Aurum is ready", "", { label: "Reload", fn: () => location.reload() }); });
+  }
 })();
 </script>
 </body>
