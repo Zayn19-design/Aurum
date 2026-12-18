@@ -385,6 +385,47 @@ button.stat:hover{background:var(--c-raised)}
 
 
 
+/* ===== Streaks v2: ring shows progress to the next milestone; rank names stay hidden until earned ===== */
+.s2-head{justify-content:center;text-align:center}.s2-head h1{font-family:var(--font-serif);font-size:38px;letter-spacing:.01em}
+.s2{display:flex;flex-direction:column;gap:var(--sp-5)}
+.s2-hero{text-align:center}
+.s2-ring{position:relative;width:min(250px,72vw);aspect-ratio:1;margin:0 auto}
+.s2-rsvg{position:absolute;inset:0;width:100%;height:100%}.s2-rsvg circle{fill:none;stroke-width:7;stroke-linecap:round}
+.s2-trk{stroke:#3A3B3F}.s2-arc{filter:drop-shadow(0 0 5px rgba(217,180,64,.45));transition:stroke-dashoffset var(--dur-slow,.5s) ease}
+.s2-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:4%}
+.s2-glow{position:absolute;left:50%;top:34%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 30%,transparent),transparent);animation:skGp 2.6s ease-in-out infinite alternate}
+.s2-fl{position:relative;width:29%;height:auto;margin-bottom:-3%}
+.s2-num{position:relative;font-family:var(--font-serif);font-weight:600;line-height:.95;color:var(--c-head);font-variant-numeric:lining-nums tabular-nums}
+.s2-cap{position:relative;font-size:15px;color:var(--c-text);margin-top:2px}
+.s2-since{margin:var(--sp-4) 0 var(--sp-3);color:var(--c-text-2,var(--muted));font-size:15px}
+.s2-pill{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 20px;border-radius:999px;border:1px solid var(--c-gold-line);background:color-mix(in srgb,var(--c-gold) 14%,transparent);color:var(--c-gold);font-weight:var(--fw-semibold);font-size:15px;font-variant-numeric:tabular-nums}.s2-pill b{font-weight:var(--fw-bold)}.s2-pill i{font-style:normal;opacity:.7}
+.s2-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--c-line);border-radius:var(--r-lg);background:var(--c-surface);padding:var(--sp-4) 0}
+.s2-stats>div{text-align:center;padding:0 6px;min-width:0}.s2-stats>div+div{border-left:1px solid var(--c-line)}
+.s2-stats b{display:block;font-family:var(--font-serif);font-weight:600;font-size:30px;line-height:1.1;color:var(--c-head);font-variant-numeric:lining-nums tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.s2-stats b.gold{color:var(--c-gold)}
+.s2-stats span{font-size:13px;color:var(--c-text-2,var(--muted))}
+.s2-sec h2{margin:0 0 var(--sp-3);font-size:var(--fs-h2,19px)}
+.s2-road{display:flex;align-items:center;padding:6px 2px}
+.s2-ln{flex:1;height:2px;background:#4A4B50;min-width:6px}.s2-ln.d{background:var(--c-gold)}
+.s2-nd{position:relative;flex:none;width:40px;height:40px;border-radius:50%;padding:0;font:inherit;font-family:var(--font-serif);font-weight:600;font-variant-numeric:lining-nums tabular-nums;cursor:pointer;display:grid;place-items:center;background:var(--c-bg,var(--bg));border:2px solid #55565C;color:var(--c-text)}
+.s2-nd::after{content:"";position:absolute;inset:-6px}
+.s2-nd.d{background:linear-gradient(135deg,#F0D58A,#D9B440 55%,#B8963D);border-color:#D9B440;color:var(--c-gold-ink,#1D1A12)}
+.s2-nd.n{border-color:var(--c-gold);color:var(--c-gold);box-shadow:0 0 0 4px rgba(217,180,64,.12),0 0 14px rgba(217,180,64,.3)}
+.s2-nd[aria-pressed="true"]{outline:2px solid var(--c-head);outline-offset:3px}
+.s2-det{margin:var(--sp-2) 0 0}
+.s2-ranks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-4) 4px}
+.s2-rk{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;min-width:0}
+.s2-rk svg{width:34px;height:42px;display:block;margin-bottom:2px}
+.s2-rk.cur svg{filter:drop-shadow(0 0 8px var(--c1))}
+.s2-rk b{font-size:13px;font-weight:var(--fw-semibold);color:var(--c-text);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s2-rk span{font-size:12.5px;color:var(--c-text-3);font-variant-numeric:tabular-nums}.s2-rk.lk span{color:var(--c-text-2,var(--muted))}
+.s2-rk em{font-style:normal;font-size:12px;font-weight:var(--fw-semibold);color:var(--c-gold);background:color-mix(in srgb,var(--c-gold) 18%,transparent);border-radius:999px;padding:1px 10px}
+.s2-foot{display:flex;align-items:stretch;border-top:1px solid var(--c-line);padding-top:var(--sp-2)}.s2-foot>i{width:1px;background:var(--c-line);margin:8px 0}
+.s2-fb{flex:1;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:none;border:0;border-radius:var(--r-md);color:var(--c-text);font:inherit;font-size:15px;cursor:pointer;padding:0 6px}
+.s2-fb svg{width:20px;height:20px;flex:none}
+.s2-hold{position:relative;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.s2-hold::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--flame) 34%,transparent);transform-origin:left;transform:scaleX(0);transition:transform .25s ease-out}
+.s2-hold.holding::before{transform:scaleX(1);transition:transform 1.2s linear}
+@media (prefers-reduced-motion:reduce){.s2-glow{animation:none}}
 /* ---------- buttons with feel: slide, hold, plus menu, pop ---------- */
 .slide-cf{position:relative;flex:1;max-width:260px;height:42px;border-radius:999px;background:var(--c-sunken);border:1px solid color-mix(in srgb,var(--g,var(--accent)) 55%,var(--line));overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .sc-fill{position:absolute;left:0;top:0;bottom:0;width:42px;border-radius:999px;background:color-mix(in srgb,var(--g,var(--accent)) 28%,transparent)}
@@ -1203,6 +1244,7 @@ button.wl{cursor:pointer}
 const $ = s => document.querySelector(s);
 /* one icon set for the whole app: 24px grid, 2px round strokes */
 const IC = {
+  cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>', undo: '<path d="M4 4v5h5"/><path d="M4.6 9A8 8 0 1 1 4 13"/>',
   chevL: '<path d="M15 18l-6-6 6-6"/>', chevR: '<path d="M9 18l6-6-6-6"/>', arrowL: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
   x: '<path d="M18 6L6 18M6 6l12 12"/>', plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   ext: '<path d="M7 17L17 7M9 7h8v8"/>', history: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7.5V12l3 2"/>',
@@ -2469,42 +2511,35 @@ const SK_ICON = { check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', lock: '<rect x="5
 const skIc = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${SK_ICON[k]}</svg>`;
 let skSel = null;
 function vStreaks() {
-  const L = lockInfo();
-  if (!L) return `<div class="head"><div><h1>Streaks</h1></div></div><section class="card"><button class="btn primary" data-act="lockStart">Start a Locked in streak</button></section>`;
-  const d = L.days, k = ftIdx(d), t = FTIERS[k], c = t[2], nt = FTIERS[k + 1], sd = parseYMD(L.start), C = 2 * Math.PI * 112;
-  const vars = `--c0:${c[0]};--c1:${c[1]};--c2:${c[2]};--nc:${t[3]}`;
-  const embers = Array.from({ length: k >= 11 ? 16 : k >= 7 ? 11 : 7 }, () => `<span class="sk-emb" style="left:${(40 + Math.random() * 70).toFixed(0)}px;--dx:${(Math.random() * 50 - 25).toFixed(0)}px;animation-duration:${(1.5 + Math.random() * 1.8).toFixed(2)}s;animation-delay:${(-Math.random() * 3).toFixed(2)}s"></span>`).join("");
-  const toYear = d >= 365 ? [(d / 365).toFixed(1).replace(/\.0$/, "") + " yr", "locked in"] : [Math.round(d / 365 * 100) + "%", "of the way to 1 year"];
-  // milestone road
-  const MS = MILESTONES, ni0 = MS.findIndex(m => m > d), ni = ni0 < 0 ? MS.length : ni0, s0 = Math.min(Math.max(0, ni - 2), MS.length - 6), win = MS.slice(s0, s0 + 6);
-  const x = i => 8 + i * 16.8;
-  const px = ni0 < 0 ? 99 : L.prev === 0 ? 1 + (x(0) - 1) * L.pct : x(MS.indexOf(L.prev) - s0) + L.pct * 16.8;
-  const road = `<div class="sk-line"></div><div class="sk-fill" style="width:${Math.max(0, px - 1)}%"></div>` + win.map((m, i) => {
-    const tc = FTIERS[ftIdx(m)], kk = m <= d ? "d" : m === L.next ? "n" : "f";
-    const st = kk === "d" ? `background:${tc[2][1]};color:${tc[3]}` : kk === "n" ? `--nn:${tc[2][1]}` : "";
-    return `<button class="sk-nd ${kk}" data-act="skMs" data-v="${m}" aria-pressed="${skSel === m}" aria-label="${m} days" style="left:${x(i)}%;${st}">${skIc(kk === "d" ? "check" : kk === "f" ? "lock" : "flame")}</button><div class="sk-nl" style="left:${x(i)}%;${kk === "n" ? `color:${tc[2][1]}` : ""}"><b>${m}</b>${kk === "n" ? `in ${m - d}d` : "days"}</div>`;
-  }).join("") + `<div class="sk-pin" style="left:${px}%">${flameSVG(c)}TODAY</div>`;
-  return `<div class="head"><div><h1>Streaks</h1><p class="sub">One streak. Every day counts.</p></div></div>
-  <div style="${vars};display:flex;flex-direction:column;gap:16px">
-  <section class="sk-hero ${t[1] === "Aurora" ? "sk-aur" : ""}">
-    <div class="sk-rw"><div class="sk-glow"></div>
-      <svg class="sk-rsvg" viewBox="0 0 250 250" aria-hidden="true"><defs><linearGradient id="skRg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[2]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient></defs>
-        <circle cx="125" cy="125" r="112" stroke="url(#skRg)"/><circle class="sk-shim" cx="125" cy="125" r="112" stroke="#fff" stroke-opacity=".55" stroke-linecap="round" stroke-dasharray="46 ${(C - 46).toFixed(1)}" style="stroke-width:6"/></svg>
-      <div class="sk-fbox">${embers}<svg class="sk-fsvg" viewBox="0 0 200 250" aria-hidden="true" style="transform:scale(${(.66 + k * .025).toFixed(3)})"><g class="sk-fo"><path fill="${c[0]}" d="${FLAME_P[0]}"/></g><g class="sk-fm"><path fill="${c[1]}" d="${FLAME_P[1]}"/></g><g class="sk-fc"><path fill="${c[2]}" d="${FLAME_P[2]}"/></g></svg>
-        <div class="sk-num" style="font-size:${d >= 1000 ? 30 : d >= 100 ? 36 : 42}px">${d}<small>DAY${d === 1 ? "" : "S"}</small></div></div>
+  const L = lockInfo(), brand = `<div class="g-brand" aria-hidden="true"><i></i><span>${wsGem.replace('class="ws-gem"', "")}AURUM</span><i></i></div>`;
+  if (!L) return `${brand}<div class="head s2-head"><h1>Streaks</h1></div><section class="card"><button class="btn primary" data-act="lockStart">Start a Locked in streak</button></section>`;
+  const d = L.days, k = ftIdx(d), t = FTIERS[k], c = t[2], sd = parseYMD(L.start), R = 112, C = 2 * Math.PI * R, pct = Math.max(0, Math.min(1, L.pct));
+  // milestone road: the same milestones as before, six at a time around where you are
+  const MS = MILESTONES, ni0 = MS.findIndex(m => m > d), ni = ni0 < 0 ? MS.length : ni0, s0 = Math.min(Math.max(0, ni - 1), MS.length - 6), win = MS.slice(s0, s0 + 6);
+  const road = win.map((m, i) => { const kk = m <= d ? "d" : m === L.next ? "n" : "f";
+    return `${i ? `<i class="s2-ln ${m <= d ? "d" : ""}"></i>` : ""}<button class="s2-nd ${kk}" data-act="skMs" data-v="${m}" aria-pressed="${skSel === m}" aria-label="${m} days, ${kk === "d" ? "reached" : kk === "n" ? "next" : "not yet"}" style="font-size:${m >= 1000 ? 11 : m >= 100 ? 13 : 15}px">${m}</button>`; }).join("");
+  const lockFl = `<svg viewBox="0 0 200 250" aria-hidden="true"><path fill="#3B3C40" d="${FLAME_P[0]}"/><path fill="#303135" d="${FLAME_P[1]}"/><g transform="translate(100 172)" fill="none" stroke="#8B8A86" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-8" width="48" height="38" rx="8" fill="#232427"/><path d="M-14 -8v-10a14 14 0 0 1 28 0v10"/></g></svg>`;
+  const ranks = FTIERS.map((x, i) => { const un = i <= k, days = x[0] ? x[0] + "d" : "Start";
+    return `<div class="s2-rk ${un ? (i === k ? "cur" : "un") : "lk"}"${i === k ? ` style="--c1:${x[2][1]}"` : ""} aria-label="${un ? x[1] : "Locked rank"}, ${x[0] ? x[0] + " days" : "start"}${i === k ? ", current" : ""}">${un ? flameSVG(x[2]) : lockFl}${un ? `<b>${x[1]}</b>` : ""}${i === k ? `<em>Now</em>` : `<span>${days}</span>`}</div>`; }).join("");
+  return `${brand}<div class="head s2-head"><h1>Streaks</h1></div>
+  <div class="s2" style="--c0:${c[0]};--c1:${c[1]};--c2:${c[2]}">
+  <section class="s2-hero ${t[1] === "Aurora" ? "sk-aur" : ""}">
+    <div class="s2-ring"><svg class="s2-rsvg" viewBox="0 0 250 250" aria-hidden="true"><defs><linearGradient id="s2Rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D58A"/><stop offset=".5" stop-color="#D9B440"/><stop offset="1" stop-color="#B8963D"/></linearGradient></defs>
+        <circle cx="125" cy="125" r="${R}" class="s2-trk"/><circle cx="125" cy="125" r="${R}" class="s2-arc" stroke="url(#s2Rg)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct)).toFixed(1)}" data-pk="lockring" data-pp="strokeDashoffset" transform="rotate(-90 125 125)"/></svg>
+      <div class="s2-in"><div class="s2-glow"></div><svg class="s2-fl sk-fsvg2" viewBox="0 0 200 250" aria-hidden="true"><g class="sk-fo"><path fill="${c[0]}" d="${FLAME_P[0]}"/></g><g class="sk-fm"><path fill="${c[1]}" d="${FLAME_P[1]}"/></g><g class="sk-fc"><path fill="${c[2]}" d="${FLAME_P[2]}"/></g></svg>
+        <b class="s2-num" style="font-size:${d >= 1000 ? 44 : d >= 100 ? 52 : 60}px">${d}</b><span class="s2-cap">day${d === 1 ? "" : "s"} locked in</span></div>
     </div>
-    <h2 class="sk-big">${lockSpan(d)} strong.</h2>
-    <p class="sk-since">${d === 0 ? "Day 1 starts tomorrow" : `Since ${DAYS[dow(L.start)]}, ${MON[sd.getMonth()]} ${sd.getDate()}, ${sd.getFullYear()}`}</p>
-    <p class="sk-nx">Next: <b>${L.next} days</b> · ${L.next - d} to go · ${fmtDate(L.nextDate)}</p>
+    <p class="s2-since">${d === 0 ? "Day 1 starts tomorrow" : `Since ${DAYS[dow(L.start)]}, ${MON[sd.getMonth()]} ${sd.getDate()}, ${sd.getFullYear()}`}</p>
+    <p class="s2-pill"><b>${L.next} days</b><i>·</i>${L.next - d} to go</p>
   </section>
-  <div class="sk-stats"><div class="sk-st"><b>${L.next - d}</b><span>days to next</span></div><div class="sk-st"><b ${nt ? `style="color:${nt[2][1]}"` : ""}>${nt ? nt[1] : "Max"}</b><span>${nt ? `next colour in ${nt[0] - d}d` : "every colour unlocked"}</span></div><div class="sk-st"><b>${toYear[0]}</b><span>${toYear[1]}</span></div></div>
-  <section class="card"><div class="card-h"><h2>Flame ranks</h2><span class="small muted">${k + 1} of ${FTIERS.length} unlocked</span></div>
-    <div class="sk-ranks">${FTIERS.map((x, i) => `<div class="sk-rk ${i > k ? "sk-lk" : i === k ? "cur" : ""}"><span class="sk-fl" title="${x[1]}">${flameSVG(x[2])}</span><b>${x[0] ? x[0] + "d" : "start"}</b></div>`).join("")}</div></section>
-  <section class="card"><div class="card-h"><h2>Milestone road</h2><span class="small muted">${MS.filter(m => m <= d).length} of ${MS.length} hit · best ${L.best}</span></div><div class="sk-road">${road}</div><p class="small muted" style="margin:0" aria-live="polite">${skSel ? (() => { const dt = addDays(L.start, skSel - 1), hit = skSel <= d; return `<b style="color:var(--c-text)">${skSel} days</b> · ${hit ? `reached ${fmtLong(dt)} · unlocked a new flame colour` : `${skSel - d} day${skSel - d === 1 ? "" : "s"} to go, on ${fmtLong(dt)} · unlocks a new flame colour`}`; })() : "Tap a milestone to see its date."}</p></section>
+  <div class="s2-stats"><div><b class="num">${L.best}</b><span>Best streak</span></div><div><b class="num">${L.next - d}</b><span>Days to next</span></div><div><b class="gold">${t[1]}</b><span>Current rank</span></div></div>
+  <section class="s2-sec"><h2>Milestone road</h2><div class="s2-road">${road}</div><p class="small muted s2-det" aria-live="polite">${skSel ? (() => { const dt = addDays(L.start, skSel - 1), hit = skSel <= d; return `<b style="color:var(--c-text)">${skSel} days</b> · ${hit ? `reached ${fmtLong(dt)}` : `${skSel - d} day${skSel - d === 1 ? "" : "s"} to go, on ${fmtLong(dt)}`}`; })() : "Tap a milestone to see its date."}</p></section>
+  <section class="s2-sec"><h2>Flame ranks</h2><div class="s2-ranks">${ranks}</div></section>
   ${(S.meta.lockHistory || []).length ? `<section class="card"><div class="card-h"><h2>Previous streaks</h2><span class="small muted num">best ${L.best} days</span></div><div class="list">${S.meta.lockHistory.slice().reverse().map(h => `<div class="item"><span class="grow">${fmtLong(h.start)} – ${fmtLong(h.end)}</span><b class="num">${h.days} day${h.days === 1 ? "" : "s"}</b></div>`).join("")}</div></section>` : ""}
-  </div>
-  <div class="row" style="justify-content:flex-end"><button class="btn ghost sm" data-act="lockEdit">Change start date</button><button class="btn ghost sm" style="color:var(--flame)" data-act="lockReset">Reset to day 0</button></div>`;
+  <div class="s2-foot"><button class="s2-fb" data-act="lockEdit">${ic("cal")}Change start date</button><i></i><button class="s2-fb s2-hold" data-act="lockReset" data-hold="lockReset" aria-label="Reset streak. Hold to reset.">${ic("undo")}<span>Reset streak</span></button></div>
+  </div>`;
 }
+function lockResetNow() { const L = lockInfo(); if (L && L.days > 0) S.meta.lockHistory = [...(S.meta.lockHistory || []), { start: L.start, end: today(), days: L.days }]; S.meta.lockedIn = { start: addDays(today(), 1), best: L ? L.best : 0 }; save("meta"); render(); }
 function streakLevelUp(m) {
   const k = ftIdx(m), t = FTIERS[k], c = t[2], newColour = t[0] === m;
   levelUp({ ac: c[1], rim: c[1], nc: t[3], ban: "MILESTONE UNLOCKED", badge: `${flameSVG(c, "lv-fl")}<b class="lv-n" style="color:${t[3]};${m >= 1000 ? "font-size:24px" : ""}">${m}</b>`,
@@ -2617,7 +2652,17 @@ function toggleGoalDone(id) { const g = goalById(id); if (g) { g.done = !g.done;
   document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
   document.addEventListener("keydown", e => { const t = e.target.closest && e.target.closest(".slide-cf"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tr = t; kn = t.querySelector(".sc-knob"); fill = t.querySelector(".sc-fill"); txt = t.querySelector(".sc-txt"); max = t.clientWidth - kn.offsetWidth - 6; finish(true); } });
 })();
+let holdSkip = false;
 (function holdToConfirm() {
+  /* Reset streak: nothing happens on a tap; the button fills while held and resets when full */
+  document.addEventListener("pointerdown", e => {
+    const b = e.target.closest("[data-hold]"); if (!b) return;
+    e.preventDefault(); holdSkip = true; b.classList.add("holding"); buzz(6); const lab = b.querySelector("span"), txt = lab.textContent; lab.textContent = "Keep holding…"; let fired = false;
+    const t = setTimeout(() => { fired = true; done(); buzz([30, 40, 70]); lockResetNow(); toast("Streak reset. Day 1 starts tomorrow."); }, 1200);
+    const done = () => { clearTimeout(t); b.classList.remove("holding"); lab.textContent = fired ? txt : "Hold to reset"; if (!fired) setTimeout(() => { if (lab.isConnected && !b.classList.contains("holding")) lab.textContent = txt; }, 1800); setTimeout(() => { holdSkip = false; }, 400); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.removeEventListener(ev, done)); };
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, done));
+  });
+  document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest("[data-hold]")) e.preventDefault(); });
   document.addEventListener("pointerdown", e => {
     const b = e.target.closest('[data-act="sheetDelete"]'); if (!b) return;
     e.preventDefault(); b.classList.add("holding"); buzz(6);
@@ -3132,7 +3177,7 @@ document.addEventListener("click", e => {
     case "openSubject": if (el.dataset.v) { studySubject = el.dataset.v; render(); $("#main").scrollTop = 0; } else backOr(() => { studySubject = null; }); break;
     case "lockEdit": openForm("Change start date", [{ k: "start", label: "Locked in since", type: "date", req: true }], { start: S.meta.lockedIn ? S.meta.lockedIn.start : today() }, v => { if (v.start > today()) return; S.meta.lockedIn = { ...(S.meta.lockedIn || {}), start: v.start }; save("meta"); render(); }); break;
     case "lockStart": S.meta.lockedIn = { start: today() }; save("meta"); render(); break;
-    case "lockReset": { openForm("Reset to day 0?", [], {}, () => {}, () => { const L = lockInfo(); if (L && L.days > 0) S.meta.lockHistory = [...(S.meta.lockHistory || []), { start: L.start, end: today(), days: L.days }]; S.meta.lockedIn = { start: addDays(today(), 1), best: L ? L.best : 0 }; save("meta"); render(); });
+    case "lockReset": { if (holdSkip) { holdSkip = false; break; } /* keyboard: a confirm sheet stands in for holding */ openForm("Reset to day 0?", [], {}, () => {}, lockResetNow);
       setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Hold to reset streak"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); break; }
     case "clearSample": openForm("Clear all sample data?", [], {}, () => {}, () => { S = { todos: {}, schedule: [], events: [], gym: {}, study: [], goals: S.goals, streaks: [], meta: { sample: false, created: today(), studyV2: true, lockV1: true, schedV1: true, debateV1: true, dailyV1: true, dailyV2: true, dailyV3: true, dailyTasks: S.meta.dailyTasks, dailySince: S.meta.dailySince, lockedIn: S.meta.lockedIn } }; save(...SECTIONS); render(); });
       setTimeout(() => { const b = document.querySelector('[data-act="sheetDelete"]'); if (b) b.textContent = "Hold to clear everything"; const s = document.querySelector('.sheet .btn.primary'); if (s) s.remove(); }); break;
