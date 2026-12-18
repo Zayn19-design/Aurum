@@ -928,6 +928,71 @@ span.switch{display:inline-block}
 @media (max-width:860px){.tl-row{grid-template-columns:58px 14px minmax(0,1fr) auto}}
 @media (max-width:860px){.fq-x{font-size:9px;letter-spacing:-.01em}.fq-x span{overflow-wrap:normal;white-space:nowrap}}
 @media (max-width:350px){.fq-x{font-size:8px}}
+
+/* ===== Part D: workout summary ===== */
+.ws-entry{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:68px;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-lg);border:1px solid var(--c-gold-line);background:linear-gradient(180deg,rgba(217,180,64,.08),rgba(217,180,64,0) 80%),var(--c-surface);color:var(--c-text);text-align:left;cursor:pointer;font:inherit}
+.ws-entry .grow{display:flex;flex-direction:column;min-width:0;flex:1}
+.ws-entry b{color:var(--c-head)}
+.ws-gem{width:36px;height:36px;flex:none;color:var(--c-gold)}
+.ws-hero{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-5);border-radius:var(--r-lg);border:1px solid var(--c-gold-line);background:linear-gradient(180deg,rgba(217,180,64,.08),rgba(217,180,64,0) 70%),var(--c-surface)}
+.ws-hero h1{font-size:var(--fs-page)}
+.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,26px);gap:3px;justify-content:center}
+.hm i{display:block;aspect-ratio:1;border-radius:3px;background:var(--c-raised)}
+.hm i.on{background:var(--c-gold)}
+.hm i.na{background:none;box-shadow:inset 0 0 0 1px var(--c-line)}
+.hm-key{display:flex;gap:var(--sp-4);flex-wrap:wrap;font-size:var(--fs-xs);color:var(--c-text-2)}
+.hm-key span{display:inline-flex;align-items:center;gap:6px}.hm-key i{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--c-raised)}.hm-key i.on{background:var(--c-gold)}.hm-key i.na{background:none;box-shadow:inset 0 0 0 1px var(--c-line-strong)}
+.wsm{display:flex;gap:6px;align-items:flex-end;height:120px;padding-top:20px;border-bottom:1px solid var(--c-line-strong)}
+.wsm div{flex:1;position:relative;height:100%;display:flex;align-items:flex-end;min-width:0}
+.wsm i{display:block;width:100%;max-width:56px;margin:0 auto;border-radius:5px 5px 2px 2px;background:var(--c-gold-muted);min-height:2px}
+.wsm div:last-child i{background:var(--c-gold)}
+.wsm span{position:absolute;left:0;right:0;text-align:center;font-size:var(--fs-xs);font-weight:var(--fw-bold);color:var(--c-text);margin-bottom:3px;font-variant-numeric:tabular-nums}
+.wsm-x{display:flex;gap:6px;font-size:var(--fs-2xs);color:var(--c-text-2);text-align:center;margin-top:6px}.wsm-x span{flex:1;min-width:0}
+/* the story */
+.ws{position:fixed;inset:0;z-index:120;background:var(--c-sunken);display:flex;flex-direction:column;gap:var(--sp-3);padding:calc(14px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));animation:fadeIn var(--dur-3) ease-out;user-select:none;-webkit-user-select:none}
+.ws-top{display:flex;gap:var(--sp-3);align-items:center;max-width:560px;width:100%;margin:0 auto}
+.ws-prog{flex:1;display:flex;gap:4px}
+.ws-prog i{flex:1;height:3px;border-radius:3px;background:var(--c-line-strong);transition:background var(--dur-2)}
+.ws-prog i.on{background:var(--c-gold)}
+.ws-stage{flex:1;position:relative;min-height:0;max-width:560px;width:100%;margin:0 auto;cursor:pointer}
+.ws-s{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:var(--sp-4);overflow:hidden}
+.ws-s.active{display:flex}
+.ws-s.active>*{animation:wsIn .55s var(--ease-out) both}
+.ws-s.active>:nth-child(2){animation-delay:.08s}.ws-s.active>:nth-child(3){animation-delay:.18s}.ws-s.active>:nth-child(4){animation-delay:.28s}.ws-s.active>:nth-child(5){animation-delay:.38s}
+@keyframes wsIn{from{opacity:0;transform:translateY(14px)}}
+.ws-k{margin:0;font-size:var(--fs-md);font-weight:var(--fw-semibold);color:var(--c-gold)}
+.ws-big{margin:0;font-size:clamp(88px,32vw,160px);font-weight:var(--fw-heavy);line-height:.86;color:var(--c-head);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.ws-big small{font-size:.26em;font-weight:var(--fw-bold);letter-spacing:-.01em;color:var(--c-text-2);margin-left:.3em}
+.ws-h{margin:0;font-size:clamp(30px,8.6vw,44px);font-weight:var(--fw-bold);color:var(--c-head);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+.ws-h em{font-style:normal;color:var(--c-gold)}
+.ws-p{margin:0;font-size:var(--fs-lg);line-height:1.45;color:var(--c-text-2);text-wrap:pretty}
+.ws-p b{color:var(--c-text)}
+.ws-note{margin:0;font-size:var(--fs-sm);color:var(--c-text-3)}
+.ws-list{display:flex;flex-direction:column;gap:var(--sp-3)}
+.ws-li{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);padding-bottom:var(--sp-3);border-bottom:1px solid var(--c-line)}
+.ws-li:last-child{border-bottom:0}
+.ws-li b{font-size:var(--fs-2xl);font-weight:var(--fw-bold);color:var(--c-head);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ws-li span{font-size:var(--fs-lg);color:var(--c-text);min-width:0}.ws-li small{display:block;font-size:var(--fs-sm);color:var(--c-text-2)}
+.ws-bars{display:flex;flex-direction:column;gap:14px}
+.ws-bar{display:grid;grid-template-columns:96px 1fr 28px;gap:10px;align-items:center;font-size:var(--fs-md);font-weight:var(--fw-semibold)}
+.ws-bar div{height:12px;border-radius:var(--r-full);background:var(--c-raised);overflow:hidden}
+.ws-bar div i{display:block;height:100%;border-radius:var(--r-full);background:var(--g);transform-origin:left;animation:wsGrow .8s var(--ease-out) .3s both}
+@keyframes wsGrow{from{transform:scaleX(0)}}
+.ws-bar b{text-align:right;font-variant-numeric:tabular-nums}
+.ws-geo{width:min(64vw,260px);align-self:center;color:var(--c-gold)}
+.ws-geo path{stroke-dasharray:1;animation:wsDraw 1.4s var(--ease-out) both}
+.ws-geo path:nth-child(2){animation-delay:.2s;opacity:.6}.ws-geo path:nth-child(3){animation-delay:.4s;opacity:.35}
+@keyframes wsDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ws-line{height:2px;width:72px;border-radius:2px;background:var(--c-gold);transform-origin:left;animation:wsGrow .7s var(--ease-out) .25s both!important}
+.ws-verse{margin:0;font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:21px;line-height:1.3;color:var(--c-head)}
+.ws-verse small{display:block;font-family:var(--font-sans);font-style:normal;font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--c-gold-muted);margin-top:4px}
+.ws-dude{width:64px;height:64px;overflow:visible}.ws-dude .shades{opacity:1!important;transform:none!important}
+.ws-sign{display:flex;align-items:center;gap:var(--sp-4)}
+.ws-nav{display:flex;justify-content:space-between;align-items:center;max-width:560px;width:100%;margin:0 auto}
+.ws-nav .small{color:var(--c-text-3)}
+.ws .hm{grid-auto-columns:minmax(0,22px)}
+.ws .wsm{height:150px}
+@media (max-height:640px){.ws-big{font-size:clamp(72px,26vw,120px)}.ws-s{gap:var(--sp-3)}.ws-bars{gap:9px}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1748,6 +1813,7 @@ function vGym() {
   const nav = (label) => `<div class="row" style="justify-content:space-between"><button class="btn icon" data-act="gymNav" data-n="-1" aria-label="Previous">${ic("chevL")}</button><h2>${label}</h2><button class="btn icon" data-act="gymNav" data-n="1" aria-label="Next">${ic("chevR")}</button></div>`;
 
   if (gymTab === "lifts") return vLifts(head);
+  if (gymTab === "summary") return vSummary(head);
   if (gymTab === "today") {
     const done = wentOn(t), ws = weekStart(t);
     const monthStart = `${y}-${pad(d.getMonth() + 1)}-01`;
@@ -1766,6 +1832,7 @@ function vGym() {
       <button class="stat" data-act="goGym" data-v="year"><b>${gymCount(y + "-01-01", t)}</b><span>this year</span></button>
       <button class="stat" data-act="goGym" data-v="freq"><b>${gymDays().length}</b><span>all time</span></button>
     </div>
+    ${wsEntry()}
     <section class="card"><h2>Last trained</h2><div class="list">${GROUPS.map(([k, n]) => { const l = lastTrained(k), ago = l ? daysBetween(l, t) : null;
       return `<button class="item lt-row" data-act="gymHist" data-v="${k}" ${l ? `data-d="${l}"` : ""} aria-label="${n} history"><i style="width:10px;height:10px;border-radius:50%;background:${GCOL[k]};flex:none"></i><span class="grow">${n}<span class="small muted">${l ? fmtDate(l) : "Not logged yet"}</span></span><span class="pill num ${ago === null ? "" : ago >= 7 ? "flame" : ago <= 2 ? "good" : "accent"}">${ago === null ? "–" : ago === 0 ? "Today" : ago === 1 ? "Yesterday" : ago + " days ago"}</span><span class="muted" style="display:grid">${ic("chevR", "ic-sm")}</span></button>`; }).join("")}</div></section>`;
   }
@@ -1795,7 +1862,7 @@ function vGym() {
     const top = Math.max(4, Math.ceil(mx / 4) * 4), ticks = [0, 1, 2, 3, 4].map(i => top * i / 4);
     const sessions = gymCount(from, to), ranked = GROUPS.map(([k, n]) => [n, counts[k] || 0]).sort((a, b) => b[1] - a[1]);
     const missed = ranked.filter(x => x[1] === 0).map(x => x[0]);
-    return `${head}<section class="card">
+    return `${head}${wsEntry()}<section class="card">
       <div class="row" style="justify-content:space-between"><div class="chips">${[["year","Per year"],["month","Per month"]].map(([k, l]) => `<button class="chip" data-act="gymFreq" data-v="${k}" aria-pressed="${gymFreq === k}">${l}</button>`).join("")}</div></div>
       ${nav(label)}
       <div class="fq">
@@ -2295,16 +2362,16 @@ function toggleGoalDone(id) { const g = goalById(id); if (g) { g.done = !g.done;
 })();
 /* ---------- navigation state, Back/Forward and scroll restore ---------- */
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const navState = () => ({ weekSel, evFilter, gymGroup, view, taskDate, studySubject, studyTab, ttDay, liftSel, gymTab, gymFreq, gymCursor, gymSel, goalTab, goalArea, evSel, evCursor });
+const navState = () => ({ wsKey, weekSel, evFilter, gymGroup, view, taskDate, studySubject, studyTab, ttDay, liftSel, gymTab, gymFreq, gymCursor, gymSel, goalTab, goalArea, evSel, evCursor });
 function applyNav(s) {
   if (VIEWS[s.view]) view = s.view;
-  weekSel = s.weekSel || today(); evFilter = s.evFilter || ""; gymGroup = s.gymGroup || "";
+  wsKey = s.wsKey || "month"; weekSel = s.weekSel || today(); evFilter = s.evFilter || ""; gymGroup = s.gymGroup || "";
   taskDate = s.taskDate || today(); studySubject = s.studySubject || null; studyTab = s.studyTab || "subjects"; ttDay = s.ttDay || null;
   liftSel = s.liftSel || null; gymTab = s.gymTab || "today"; gymFreq = s.gymFreq || "year"; gymCursor = s.gymCursor || today(); gymSel = s.gymSel || null;
   goalTab = s.goalTab || "active"; goalArea = s.goalArea || ""; evSel = s.evSel || today(); evCursor = s.evCursor || today();
 }
 // a new history entry is made when the screen changes (section, or opening a subject / an exercise); tabs and filters update the current entry
-const navKey = () => [view, view === "study" ? studySubject || "" : "", view === "workouts" && gymTab === "lifts" ? liftSel || "" : ""].join("|");
+const navKey = () => [view, view === "study" ? studySubject || "" : "", view === "workouts" ? (gymTab === "lifts" ? liftSel || "" : gymTab === "summary" ? "summary" : "") : ""].join("|");
 let navId = Date.now(), navKeyLast = null, navPopping = false;
 const scrollPos = {};
 function syncHistory() {
@@ -2373,10 +2440,126 @@ function goalLinks(g) {
   if (!subs.length && !lift && g.area === "school" && /csec|exam|grade|subject/i.test(t)) out.push(`<button class="chip" data-act="openSubj" data-v="">CSEC subjects${chev}</button>`);
   return out.length ? `<div class="goal-links">${out.join("")}</div>` : "";
 }
+/* ---------- workout summary: calculations (pure: no screen, no saved state; give it data and dates, get numbers back) ---------- */
+// Rules: a "gym day" is a day with a logged workout (Aurum allows one per day). Muscle-group counts are logged days that included
+// the group, not sets or volume. Lift values are recorded sets in lb, never estimates. Days before the first record are "unknown", not rest.
+function workoutSummary(data, from, to, now) {
+  const gym = data.gym || {}, lifts = data.lifts || [], goals = data.goals || [];
+  const allDays = Object.keys(gym).sort(), liftDates = lifts.flatMap(l => (l.entries || []).map(e => e.date)).sort();
+  const first = [allDays[0], liftDates[0]].filter(Boolean).sort()[0] || null;
+  if (to > now) to = now;
+  if (!first || !from || from > to || to < first) return { empty: true, from, to, first };
+  const effFrom = from < first ? first : from, span = daysBetween(effFrom, to) + 1;
+  const days = allDays.filter(d => d >= from && d <= to), n = days.length;
+  const len = daysBetween(from, to) + 1, pf = addDays(from, -len), pt = addDays(from, -1);
+  const prev = first <= pf ? { from: pf, to: pt, n: allDays.filter(d => d >= pf && d <= pt).length, len } : null;
+  const set = new Set(days), weeks = [];
+  for (let w = weekStart(from); w <= to; w = addDays(w, 7)) weeks.push({ start: w, days: Array.from({ length: 7 }, (_, i) => { const d = addDays(w, i); return { d, known: d >= effFrom && d <= to, went: set.has(d) }; }) });
+  const bestWeek = weeks.reduce((m, w) => Math.max(m, w.days.filter(x => x.went).length), 0);
+  let run = 0, best = 0, prevD = null; days.forEach(d => { run = prevD && daysBetween(prevD, d) === 1 ? run + 1 : 1; best = Math.max(best, run); prevD = d; });
+  const gc = {}; days.forEach(d => (gym[d].groups || []).forEach(g => gc[g] = (gc[g] || 0) + 1));
+  const groups = Object.entries(gc).map(([k, c]) => ({ k, n: c })).sort((a, b) => b.n - a.n);
+  const prs = [], perLift = [];
+  lifts.forEach(l => {
+    const es = (l.entries || []).slice().sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id)), inR = es.filter(e => e.date >= from && e.date <= to); if (!inR.length) return;
+    let top = es.filter(e => e.date < from).reduce((m, e) => Math.max(m, e.weight), -Infinity); const base = top === -Infinity ? inR[0].weight : top;
+    if (top === -Infinity) top = null;
+    inR.forEach(e => { if (top !== null && e.weight > top) prs.push({ id: l.id, name: l.name, date: e.date, w: e.weight, r: e.reps, up: e.weight - top }); if (top === null || e.weight > top) top = e.weight; });
+    const heavy = inR.reduce((m, e) => e.weight > m.weight ? e : m, inR[0]);
+    perLift.push({ id: l.id, name: l.name, sets: inR.length, days: new Set(inR.map(e => e.date)).size, heavy, gain: heavy.weight - base });
+  });
+  prs.sort((a, b) => b.date.localeCompare(a.date));
+  const gains = perLift.filter(x => x.gain > 0).sort((a, b) => b.gain - a.gain);
+  const mostLogged = perLift.filter(x => x.sets >= 3).sort((a, b) => b.sets - a.sets || b.days - a.days)[0] || null;
+  const monthly = [];
+  for (let y = +effFrom.slice(0, 4), m = +effFrom.slice(5, 7) - 1; ymd(new Date(y, m, 1)) <= to; m++) { const a = ymd(new Date(y, m, 1)), b = ymd(new Date(y, m + 1, 0)); monthly.push({ key: a.slice(0, 7), n: days.filter(d => d >= a && d <= b).length, partial: a < effFrom || b > to }); }
+  const miles = [];
+  if (allDays[0] && allDays[0] >= from && allDays[0] <= to) miles.push({ kind: "first", date: allDays[0] });
+  [10, 25, 50, 75, 100, 150, 200, 250, 300, 365, 500, 750, 1000].forEach(th => { const d = allDays[th - 1]; if (d && d >= from && d <= to) miles.push({ kind: "count", n: th, date: d }); });
+  if (prs.length) miles.push({ kind: "pr", n: prs.length, date: prs[0].date });
+  goals.forEach(g => { if (g.done && g.area === "fitness" && g.doneOn && g.doneOn >= from && g.doneOn <= to) miles.push({ kind: "goal", title: g.title, date: g.doneOn }); });
+  return { empty: false, from, to, first, effFrom, span, n, perWeek: span > 0 ? n / (span / 7) : 0, prev, weeks, bestWeek, longestRun: best, groups, prs, gains, mostLogged, perLift, totalSets: perLift.reduce((a, x) => a + x.sets, 0), monthly, miles };
+}
+/* ---------- workout summary: screens ---------- */
+const WS_RANGES = [["month", "This month"], ["last", "Last month"], ["3m", "Last 3 months"], ["6m", "Last 6 months"], ["year", "This year"], ["all", "All time"]];
+let wsKey = "month";
+function wsRange(k) {
+  const t = today(), y = +t.slice(0, 4), m = +t.slice(5, 7) - 1, ms = (yy, mm) => ymd(new Date(yy, mm, 1)), me = (yy, mm) => ymd(new Date(yy, mm + 1, 0));
+  const firstDay = [Object.keys(S.gym || {}).sort()[0], (S.lifts || []).flatMap(l => (l.entries || []).map(e => e.date)).sort()[0]].filter(Boolean).sort()[0] || t;
+  return k === "last" ? [ms(y, m - 1), me(y, m - 1)] : k === "3m" ? [ms(y, m - 2), t] : k === "6m" ? [ms(y, m - 5), t] : k === "year" ? [`${y}-01-01`, t] : k === "all" ? [firstDay, t] : [ms(y, m), t];
+}
+const wsLabel = k => (WS_RANGES.find(r => r[0] === k) || WS_RANGES[0])[1];
+const wsGet = k => { const [a, b] = wsRange(k); return workoutSummary({ gym: S.gym, lifts: S.lifts, goals: S.goals }, a, b, today()); };
+const wsGem = `<svg class="ws-gem" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M18 3l15 15-15 15L3 18z"/><path d="M18 10l8 8-8 8-8-8z" opacity=".55"/></svg>`;
+const wsEntry = () => `<button class="ws-entry" data-act="goGym" data-v="summary">${wsGem}<span class="grow"><b>Zayn's workout summary</b><span class="small muted">Your training story, built from your own logs</span></span><span class="muted" style="display:grid">${ic("chevR")}</span></button>`;
+const wsCmp = s => !s.prev ? `No earlier records to compare with yet.` : s.n === s.prev.n ? `The same as the ${s.prev.len} days before.` : `<b>${Math.abs(s.n - s.prev.n)} ${s.n > s.prev.n ? "more" : "fewer"}</b> than the ${s.prev.len} days before (${s.prev.n}).`;
+const wsHeat = s => `<div class="hm" role="img" aria-label="Calendar of gym days">${s.weeks.map(w => w.days.map(x => `<i class="${!x.known ? "na" : x.went ? "on" : ""}" title="${fmtDate(x.d)}"></i>`).join("")).join("")}</div>`;
+const wsMonths = s => `<div class="wsm">${(() => { const mx = Math.max(1, ...s.monthly.map(x => x.n)); return s.monthly.map(x => `<div><i style="height:${x.n / mx * 100}%"></i><span style="bottom:${x.n / mx * 100}%">${x.n}</span></div>`).join(""); })()}</div><div class="wsm-x">${s.monthly.map(x => `<span>${MON[+x.key.slice(5) - 1]}${x.partial ? "*" : ""}</span>`).join("")}</div>`;
+function wsMile(m) { return m.kind === "first" ? ["First recorded workout", fmtLong(m.date)] : m.kind === "count" ? [`${m.n} gym days logged`, `reached ${fmtLong(m.date)}`] : m.kind === "pr" ? [`${m.n} personal record${m.n === 1 ? "" : "s"}`, "heaviest recorded sets"] : [`Goal completed: ${esc(m.title)}`, fmtLong(m.date)]; }
+function vSummary(head) {
+  const s = wsGet(wsKey), chips = `<div class="chips" role="group" aria-label="Period">${WS_RANGES.map(([k, l]) => `<button class="chip" data-act="wsKey" data-v="${k}" aria-pressed="${wsKey === k}">${l}</button>`).join("")}</div>`;
+  const top = `<section class="ws-hero"><div><p class="eyebrow">Zayn's workout summary</p><h1>${wsLabel(wsKey)}</h1><p class="sub num">${fmtLong(s.from)} – ${fmtLong(s.to)}</p></div>${s.empty || !s.n ? "" : `<button class="btn primary" data-act="wsPlay" style="align-self:flex-start">${ic("play")}Play my story</button>`}</section>${chips}`;
+  if (s.empty || !s.n) return `${head}${top}<section class="card"><p class="empty">${s.first && !s.empty ? "No gym days logged in this period." : s.first ? `Nothing recorded in this period. Your records start ${fmtLong(s.first)}.` : "Log your first workout and your summary will start here."}</p></section>`;
+  const mx = Math.max(1, ...s.groups.map(g => g.n));
+  return `${head}${top}
+  <div class="stats"><div class="stat"><b>${s.n}</b><span>gym days</span></div><div class="stat"><b>${s.perWeek.toFixed(1)}</b><span>days a week on average</span></div><div class="stat"><b>${s.bestWeek}</b><span>days in your best week</span></div><div class="stat"><b>${s.longestRun}</b><span>days in a row at most</span></div></div>
+  <p class="small muted" style="margin:0">${wsCmp(s)}${s.from < s.first ? ` Your records start ${fmtLong(s.first)}; earlier days are unknown, not rest days.` : ""}</p>
+  <section class="card"><h2>When you trained</h2>${wsHeat(s)}<div class="hm-key"><span><i class="on"></i>Gym day</span><span><i></i>Rest day</span><span><i class="na"></i>Outside this period</span></div></section>
+  <section class="card"><h2>Muscle groups</h2><div class="hb">${s.groups.map(g => `<span>${GNAME[g.k] || g.k}</span><div class="hbt"><div style="width:${g.n / mx * 100}%;background:${GCOL[g.k] || "var(--c-gold)"}"></div></div><span class="num">${g.n}</span>`).join("")}</div><p class="small muted" style="margin:0">Counted in logged gym days that included each muscle group, not sets or weight lifted.</p></section>
+  <section class="card"><div class="card-h"><h2>Lifts</h2><span class="small muted num">${s.totalSets} set${s.totalSets === 1 ? "" : "s"} logged</span></div>
+    ${s.perLift.length ? `<div class="list">${s.perLift.slice().sort((a, b) => b.sets - a.sets).map(x => `<button class="item hrow" data-act="openLift" data-id="${x.id}"><span class="grow">${esc(x.name)}<span class="small muted" style="display:block">${x.sets} set${x.sets === 1 ? "" : "s"} on ${x.days} day${x.days === 1 ? "" : "s"}</span></span><b class="num">${lb(x.heavy.weight)}</b><span class="num muted">× ${x.heavy.reps}</span>${x.gain > 0 ? `<span class="pill accent">+${lb(x.gain)}</span>` : ""}</button>`).join("")}</div><p class="small muted" style="margin:0">Weights are your heaviest recorded set in this period. The gold tag is the gain over your heaviest set before this period (or your first set in it)${s.prs.length ? `. ${s.prs.length} new personal record${s.prs.length === 1 ? "" : "s"}` : ""}.</p>` : `<p class="empty">No sets logged in this period.</p>`}</section>
+  ${s.monthly.length > 1 ? `<section class="card"><h2>Month by month</h2>${wsMonths(s)}<p class="small muted" style="margin:0">Gym days in each month.${s.monthly.some(x => x.partial) ? " * part of the month only." : ""}</p></section>` : ""}
+  ${s.miles.length ? `<section class="card"><h2>Milestones</h2><div class="list">${s.miles.map(m => { const [a, b] = wsMile(m); return `<div class="item"><span class="grow">${a}<span class="small muted" style="display:block">${b}</span></span></div>`; }).join("")}</div></section>` : ""}`;
+}
+IC.play = '<path d="M7 5l12 7-12 7z"/>';
+/* the story: one idea per screen, built only from what the numbers support (screens without enough data are left out) */
+let wsI = 0, wsN = 0;
+function wsPlay() {
+  const s = wsGet(wsKey); if (s.empty || !s.n) return;
+  const L = lockInfo(), per = wsLabel(wsKey).toLowerCase(), scr = [];
+  scr.push(`<svg class="ws-geo" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M100 8l92 92-92 92L8 100z"/><path pathLength="1" d="M100 38l62 62-62 62-62-62z"/><path pathLength="1" d="M100 68l32 32-32 32-32-32z"/></svg>
+    <p class="ws-k">Zayn's workout summary</p><h2 class="ws-h">${wsLabel(wsKey)}</h2><p class="ws-p num">${fmtLong(s.from)} – ${fmtLong(s.to)}</p><p class="ws-note">Tap to begin</p>`);
+  scr.push(`<p class="ws-k">Showing up</p><p class="ws-big">${s.n}</p><h2 class="ws-h">gym day${s.n === 1 ? "" : "s"}, Zayn.</h2><p class="ws-p">${wsCmp(s)}</p>`);
+  scr.push(`<p class="ws-k">Consistency</p><h2 class="ws-h">About <em>${s.perWeek.toFixed(1)}</em> days a week.</h2>${wsHeat(s)}<p class="ws-p">Your best week had <b>${s.bestWeek} gym day${s.bestWeek === 1 ? "" : "s"}</b>${s.longestRun > 1 ? `, and your longest run was <b>${s.longestRun} days in a row</b>` : ""}. Gold squares are gym days. The rest are rest days.</p>`);
+  if (s.groups.length) { const mx = s.groups[0].n, topG = s.groups.filter(g => g.n === mx).map(g => GNAME[g.k] || g.k);
+    scr.push(`<p class="ws-k">What you trained</p><h2 class="ws-h">${topG.length > 2 ? `${topG.slice(0, -1).join(", ")} and ${topG[topG.length - 1]} tied` : topG.join(" and ") + (topG.length > 1 ? " tied" : " led the way")}.</h2><div class="ws-bars">${s.groups.slice(0, 6).map(g => `<div class="ws-bar" style="--g:${GCOL[g.k] || "var(--c-gold)"}"><span>${GNAME[g.k] || g.k}</span><div><i style="width:${g.n / mx * 100}%"></i></div><b>${g.n}</b></div>`).join("")}</div><p class="ws-note">Numbers are logged gym days that included each muscle group, not sets.</p>`); }
+  if (s.prs.length || s.gains.length) { const rows = s.prs.length ? Object.values(s.prs.reduce((o, p) => { if (!o[p.id] || p.w > o[p.id].w) o[p.id] = p; return o; }, {})).sort((a, b) => b.w - a.w).slice(0, 4).map(p => `<div class="ws-li"><span>${esc(p.name)}<small>${fmtDate(p.date)}</small></span><b>${lb(p.w)} × ${p.r}</b></div>`) : s.gains.slice(0, 4).map(x => `<div class="ws-li"><span>${esc(x.name)}<small>up ${lb(x.gain)} in this period</small></span><b>${lb(x.heavy.weight)} × ${x.heavy.reps}</b></div>`);
+    scr.push(`<p class="ws-k">Your strongest lifts</p><h2 class="ws-h">${s.prs.length ? `<em>${s.prs.length}</em> new personal record${s.prs.length === 1 ? "" : "s"}.` : "Heavier than when you started."}</h2><div class="ws-list">${rows.join("")}</div><p class="ws-note">These are sets you actually logged, in lb. Nothing here is estimated.</p>`); }
+  if (s.mostLogged) scr.push(`<p class="ws-k">Your most logged exercise</p><h2 class="ws-h">${esc(s.mostLogged.name)}</h2><p class="ws-big">${s.mostLogged.sets}<small>sets</small></p><p class="ws-p">Logged on <b>${s.mostLogged.days} day${s.mostLogged.days === 1 ? "" : "s"}</b>, more than any other exercise in this period.</p>`);
+  if (s.monthly.length > 1) { const hi = s.monthly.reduce((m, x) => x.n > m.n ? x : m, s.monthly[0]);
+    scr.push(`<p class="ws-k">The journey</p><h2 class="ws-h">Month by month.</h2>${wsMonths(s)}<p class="ws-p"><b>${MON[+hi.key.slice(5) - 1]}</b> was your busiest month with <b>${hi.n} gym days</b>.${s.monthly.some(x => x.partial) ? " Months marked * are only partly inside this period." : ""}</p>`); }
+  if (s.miles.length) scr.push(`<p class="ws-k">Milestones</p><h2 class="ws-h">You earned ${s.miles.length === 1 ? "this" : "these"}.</h2><div class="ws-list">${s.miles.slice(0, 5).map(m => { const [a, b] = wsMile(m); return `<div class="ws-li"><span>${a}<small>${b}</small></span></div>`; }).join("")}</div>`);
+  const hl = [`${s.n} gym day${s.n === 1 ? "" : "s"}`, s.prs.length ? `${s.prs.length} personal record${s.prs.length === 1 ? "" : "s"}` : "", s.bestWeek > 1 ? `a ${s.bestWeek}-day best week` : ""].filter(Boolean);
+  scr.push(`<i class="ws-line" aria-hidden="true"></i><h2 class="ws-h">${L && L.days > 0 ? `Day <em>${L.days}</em>. Still locked in, Zayn.` : "Keep it pushing, Zayn."}</h2><p class="ws-p">${per[0].toUpperCase() + per.slice(1)}: <b>${hl.join("</b>, <b>")}</b>.</p>
+    <div class="ws-sign">${SALUTE_DUDE.replace('class="lv-dude"', 'class="lv-dude ws-dude"')}<p class="ws-verse">I can do all things through Christ who gives me strength.<small>Philippians 4:13</small></p></div>
+    <div class="row" data-ws-stop="1"><button class="btn primary" data-ws="close">See the full summary</button><button class="btn" data-ws="replay">${ic("history")}Replay</button></div>`);
+  wsN = scr.length; wsI = 0;
+  const el = document.createElement("div"); el.className = "ws"; el.id = "ws"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Zayn's workout summary story");
+  el.innerHTML = `<div class="ws-top"><div class="ws-prog" aria-hidden="true">${scr.map(() => "<i></i>").join("")}</div><button class="btn ghost icon sm" data-ws="close" aria-label="Close">${ic("x")}</button></div>
+    <div class="ws-stage">${scr.map(h => `<section class="ws-s">${h}</section>`).join("")}</div>
+    <div class="ws-nav"><button class="btn ghost icon" data-ws="prev" aria-label="Previous">${ic("chevL")}</button><span class="small num" id="wsCount" aria-live="polite"></span><button class="btn ghost icon" data-ws="next" aria-label="Next">${ic("chevR")}</button></div>`;
+  const old = document.getElementById("ws"); if (old) old.remove();
+  document.body.appendChild(el);
+  const show = i => { wsI = Math.max(0, Math.min(wsN - 1, i)); el.querySelectorAll(".ws-s").forEach((x, k) => x.classList.toggle("active", k === wsI)); el.querySelectorAll(".ws-prog i").forEach((x, k) => x.classList.toggle("on", k <= wsI)); el.querySelector("#wsCount").textContent = `${wsI + 1} of ${wsN}`; el.querySelector('[data-ws="prev"]').disabled = wsI === 0; el.querySelector('[data-ws="next"]').disabled = wsI === wsN - 1; };
+  const close = () => { el.remove(); document.removeEventListener("keydown", key); };
+  const key = e => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight" || e.key === " ") show(wsI + 1); else if (e.key === "ArrowLeft") show(wsI - 1); };
+  document.addEventListener("keydown", key);
+  let sx = null;
+  el.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { el.dataset.swiped = "1"; show(wsI + (dx < 0 ? 1 : -1)); setTimeout(() => delete el.dataset.swiped, 350); } }, { passive: true });
+  el.addEventListener("click", e => {
+    if (el.dataset.swiped) return;
+    const b = e.target.closest("[data-ws]");
+    if (b) { const a = b.dataset.ws; if (a === "close") close(); else if (a === "replay") show(0); else show(wsI + (a === "next" ? 1 : -1)); return; }
+    if (e.target.closest("[data-ws-stop]")) return;
+    const st = e.target.closest(".ws-stage"); if (!st) return; const r = st.getBoundingClientRect(); show(wsI + (e.clientX - r.left < r.width * 0.3 ? -1 : 1));
+  });
+  show(0); buzz(8);
+}
 /* ---------- swipe between sections and their sub-tabs ---------- */
 let slideDir = "";
 const SUBTABS = {
-  workouts: { get: () => gymTab, set: v => { liftSel = null; gymTab = v; gymCursor = today(); gymSel = null; }, list: ["today", "lifts", "week", "month", "year", "freq"] },
+  workouts: { get: () => gymTab === "summary" ? null : gymTab, set: v => { liftSel = null; gymTab = v; gymCursor = today(); gymSel = null; }, list: ["today", "lifts", "week", "month", "year", "freq"] },
   study: { get: () => studySubject ? null : studyTab, set: v => { studySubject = null; studyTab = v; }, list: ["subjects", "timetable"] },
   goals: { get: () => goalTab, set: v => { goalTab = v; }, list: ["active", "achieved"] }
 };
@@ -2550,6 +2733,8 @@ document.addEventListener("click", e => {
     case "moreEdit": moreEdit = el.dataset.v ? pinnedTabs().slice() : null; moreSheet(); break;
     case "morePin": { const k = el.dataset.v, i = moreEdit.indexOf(k); if (i >= 0) moreEdit.splice(i, 1); else if (moreEdit.length < 4) moreEdit.push(k); else { toast("Turn one off first: the bar holds 4"); break; } moreSheet(); break; }
     case "moreSave": if (moreEdit && moreEdit.length === 4) { const ord = NAV.map(n => n[0]); try { localStorage.setItem("aurum-tabs", JSON.stringify(moreEdit.slice().sort((a, b) => ord.indexOf(a) - ord.indexOf(b)))); } catch (e) {} moreEdit = null; closeSheet(); render(); toast("Tabs updated"); } break;
+    case "wsKey": wsKey = el.dataset.v; render(); break;
+    case "wsPlay": wsPlay(); break;
     case "goTasks": taskDate = today(); go("tasks"); break;
     case "goGym": liftSel = null; gymTab = el.dataset.v; gymCursor = today(); gymSel = null; if (gymTab === "freq") gymFreq = "year"; go("workouts"); break;
     case "openTT": studySubject = null; studyTab = "timetable"; ttDay = +el.dataset.v || null; go("study"); break;
