@@ -1092,6 +1092,93 @@ button.wl{cursor:pointer}
 .wp-row b em{color:var(--c-sky)}
 .load-msg{display:flex;flex-direction:column;gap:var(--sp-3);align-items:flex-start}
 .more-foot .btn{min-height:36px}
+
+/* ===== Goals: brand line, coloured filters, compact cards, milestone road ===== */
+.g-brand{display:flex;align-items:center;gap:var(--sp-3);color:var(--c-gold)}
+.g-brand i{flex:1;height:1px;background:var(--c-gold-line)}
+.g-brand span{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-serif);font-weight:600;font-size:15px;letter-spacing:.42em;color:var(--c-head);padding-left:.2em}
+.g-brand svg{width:18px;height:18px;color:var(--c-gold)}
+.g-verse{margin:0;text-align:center}
+.g-verse p{margin:0;font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:clamp(18px,4.9vw,22px);line-height:1.25;color:var(--c-head)}
+.g-verse span{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:var(--fs-2xs);font-weight:var(--fw-semibold);letter-spacing:.28em;color:var(--c-gold)}
+.g-verse svg{width:8px;height:11px}
+.g-tabs{width:100%!important}.g-tabs .tab{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;color:var(--c-text)}
+.g-tabs .tab b{color:var(--c-gold);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums}
+.g-tabs .tab[aria-selected="true"]{color:var(--c-head)}
+.gchip{border-radius:var(--r-full);border-color:color-mix(in srgb,var(--g) 60%,var(--c-line));color:var(--g);padding:0 var(--sp-4)}
+.gchip[aria-pressed="true"]{background:color-mix(in srgb,var(--g) 18%,transparent);border-color:var(--g);color:var(--g)}
+.gchip.all{--g:var(--c-gold)}.gchip.all[aria-pressed="true"]{background:var(--c-gold);color:var(--c-gold-ink)}
+@media (hover:none){.gchip:hover{color:var(--g);border-color:color-mix(in srgb,var(--g) 60%,var(--c-line))}.gchip[aria-pressed="true"]:hover{border-color:var(--g)}.gchip.all[aria-pressed="true"]:hover{color:var(--c-gold-ink)}}
+.gc{gap:var(--sp-3);padding-left:calc(var(--sp-4) + 4px)}
+.goal.gc::before{width:5px}
+.gc-top{display:flex;gap:var(--sp-3);align-items:stretch}
+.gc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.gc-area{font-size:var(--fs-xs);font-weight:var(--fw-bold);letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
+.gc-main h3{margin:0;font-size:var(--fs-xl);font-weight:var(--fw-bold);color:var(--c-head);line-height:1.2;letter-spacing:var(--ls-snug);overflow-wrap:anywhere;cursor:pointer}
+.goal.achieved .gc-main h3{text-decoration:none}
+.gc-emb{flex:none;width:104px;display:grid;place-items:center;border-left:1px solid var(--c-line);padding-left:var(--sp-3);color:var(--g)}
+.gc-emb svg{max-width:100%}
+.gc-stars{display:grid;grid-template-columns:repeat(4,20px);gap:5px;justify-content:center}
+.gc-stars svg{width:20px;height:20px}
+.gc-pct{flex:none;font-size:var(--fs-xl);font-weight:var(--fw-bold);color:var(--c-gold);font-variant-numeric:tabular-nums}
+.gc-prog{display:flex;flex-direction:column;gap:6px}
+.gc-prog>span{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);font-size:var(--fs-sm);color:var(--c-text-2)}
+.gc-view{border:0;background:none;color:var(--c-text-2);font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-semibold);cursor:pointer;padding:6px 0 6px 8px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--c-line-strong)}
+.gc-foot{display:flex;align-items:center;gap:2px;flex-wrap:wrap;border-top:1px solid var(--c-line);padding-top:var(--sp-2);margin-top:2px}
+.gc-foot .btn.ghost{color:var(--c-text);gap:6px;padding:0 var(--sp-2)}
+.gc-foot .btn.ghost .ic{color:var(--c-gold)}
+.gc-foot .btn{font-size:13px}
+@media (max-width:410px){.gc-foot .gc-wide{display:none}.gc.open .gc-head-r .gc-wide{display:inline}}
+.gc-foot .sep{width:1px;height:18px;background:var(--c-line-strong);margin:0 4px}
+.gc-done{margin-left:auto;border-radius:var(--r-full);border-color:var(--c-gold-line);background:none;color:var(--c-gold);gap:6px}
+.gc-done:hover{background:var(--c-gold-soft)}
+/* milestone pathway */
+.rd{position:relative;width:100%;max-width:440px;margin:0 auto;border-radius:var(--r-md);overflow:hidden;background:radial-gradient(120% 70% at 50% 100%,rgba(217,180,64,.05),transparent 70%),var(--c-bg-2)}
+.rd-svg{position:absolute;inset:0;width:100%;height:100%}
+.rd-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rd-topo path{stroke:var(--c-head);stroke-width:.7;opacity:.085}
+.rd-spark{fill:var(--c-gold);opacity:.45}
+.rd-edge{stroke:#7A6626;stroke-width:25}
+.rd-bed{stroke:#2A2B2E;stroke-width:21.5}
+.rd-dash{stroke:rgba(217,180,64,.34);stroke-width:1.3;stroke-dasharray:5 8}
+.rd-gold{stroke:url(#rdGold);stroke-width:4.5;stroke-dasharray:1;transition:stroke-dashoffset .9s var(--ease)}
+.rd-goldglow{stroke:rgba(217,180,64,.2);stroke-width:21.5;stroke-dasharray:1;transition:stroke-dashoffset .9s var(--ease)}
+.rd-n{position:absolute;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;font:inherit;border:0;transition:transform var(--dur-1)}
+.rd-n:active{transform:translate(-50%,-50%) scale(.93)}
+.rd-n svg{width:21px;height:21px;position:relative}
+.rd-n::before{content:"";position:absolute;inset:-7px;border-radius:50%}
+.rd-n.done{background:radial-gradient(circle at 34% 28%,#7BE3AF 0%,#2FA873 45%,#16764B 100%);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 0 -5px 8px rgba(0,0,0,.25),0 0 0 3px #134D33,0 4px 10px rgba(0,0,0,.45)}
+.rd-n.next{background:radial-gradient(circle at 34% 28%,#3A3320 0%,#26231A 70%);color:var(--c-gold-hi);box-shadow:inset 0 0 0 2.5px var(--c-gold),inset 0 -5px 8px rgba(0,0,0,.3),0 0 0 3px #4A3D14,0 0 16px rgba(217,180,64,.35);animation:rdPulse 2.6s ease-in-out infinite}
+@keyframes rdPulse{50%{box-shadow:inset 0 0 0 2.5px var(--c-gold-hi),inset 0 -5px 8px rgba(0,0,0,.3),0 0 0 3px #4A3D14,0 0 26px rgba(217,180,64,.6)}}
+.rd-n.lock{background:radial-gradient(circle at 34% 28%,#63646A 0%,#36373B 55%,#232427 100%);color:#C9C8C3;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),inset 0 -5px 8px rgba(0,0,0,.35),0 0 0 3px #1D1E20,0 4px 10px rgba(0,0,0,.45)}
+.rd-n.final{width:124px;height:132px;border-radius:0;background:none;box-shadow:none;animation:none}
+.rd-n.final::before{display:none}
+.rd-n.final svg.crest{position:absolute;inset:0;width:100%;height:100%}
+.crest-body{fill:url(#rdShield);stroke:url(#rdGold);stroke-width:3}
+.crest-in{fill:none;stroke:rgba(217,180,64,.35);stroke-width:1}
+.crest-leaf{fill:url(#rdGold);opacity:.9}
+.crest-ic{fill:none;stroke:var(--c-gold-hi);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crest-lock{fill:none;stroke:var(--c-gold-muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crest-t{fill:var(--c-head);font-weight:800;font-size:14px;text-anchor:middle;font-family:var(--font-sans)}
+.crest-s{fill:var(--c-gold-hi);font-weight:800;font-size:6.5px;letter-spacing:.12em;text-anchor:middle;font-family:var(--font-sans)}
+.rd-n.final.open .crest-body{fill:url(#rdGoldSoft)}
+.rd-n.final.open svg.crest{filter:drop-shadow(0 0 12px rgba(217,180,64,.45))}
+.rd-n.final.unlock{animation:rdUnlock 1.1s var(--ease-out) both}
+@keyframes rdUnlock{0%{transform:translate(-50%,-50%) scale(.82);filter:brightness(.7)}45%{transform:translate(-50%,-50%) scale(1.14);filter:brightness(1.6)}100%{transform:translate(-50%,-50%) scale(1);filter:none}}
+.rd-l{position:absolute;display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:6px 0;font:inherit;color:var(--c-head);cursor:pointer;font-size:17px;font-weight:var(--fw-bold);line-height:1.15;overflow-wrap:anywhere;transform:translateY(-50%)}
+.rd-l.long{font-size:13px;font-weight:var(--fw-semibold)}
+.rd-l.r{text-align:left;align-items:flex-start}.rd-l.l{text-align:right;align-items:flex-end}.rd-l.c{text-align:center;align-items:center;transform:none}
+.rd-l.lock{color:var(--c-text)}
+.rd-tag{font-size:10px;font-weight:var(--fw-heavy);letter-spacing:.08em;padding:3px 9px;border-radius:3px;background:linear-gradient(180deg,var(--c-gold-hi),var(--c-gold));color:var(--c-gold-ink);transform:skewX(-12deg);white-space:nowrap}
+.rd-tag.ok{transform:none;border-radius:var(--r-full);background:#12402B;color:#8FE5B8;box-shadow:inset 0 0 0 1px #2FA873;font-size:8px;letter-spacing:.05em;padding:3px 7px}
+.gc-chev{flex:none;display:grid;place-items:center;color:var(--c-text-2);transition:transform var(--dur-2) var(--ease)}
+.gc.open .gc-chev{transform:rotate(90deg)}
+.gc-top[role="button"]{cursor:pointer}
+.gc-head-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.gc.open .gc-done{margin-left:0}
+@media (prefers-reduced-motion: reduce){.rd-n.next{animation:none}}
+@media (max-width:380px){.gc-emb{width:88px}.gc-stars{grid-template-columns:repeat(4,17px);gap:4px}.gc-stars svg{width:17px;height:17px}}
+@media (max-width:350px){.rd-l{font-size:14px}.rd-l.long{font-size:12px}.rd-tag.ok{font-size:7px;padding:2px 5px}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2147,40 +2234,91 @@ function goalWhen(date) {
 }
 function fmtShort(s) { const d = parseYMD(s); return `${MON[d.getMonth()]} ${d.getDate()}${d.getFullYear() !== parseYMD(today()).getFullYear() ? ", " + d.getFullYear() : ""}`; }
 function fmtLong(s) { const d = parseYMD(s); return `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; }
+/* which goals show the checklist instead of the road: a per-device choice, nothing about the goal itself changes */
+function goalViews() { try { return JSON.parse(localStorage.getItem("aurum-goalview")) || {}; } catch (e) { return {}; } }
+const STAR = "M12 1.5c.9 5.2 3.8 8.1 10.5 10.5-6.7 2.4-9.6 5.3-10.5 10.5C11.1 17.3 8.2 14.4 1.5 12 8.2 9.6 11.1 6.7 12 1.5z";
+function goalEmblem(g) {
+  const t = (g.title || "").toLowerCase(), id = "ge" + g.id;
+  const defs = `<defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3A3"/><stop offset="1" stop-color="#C9A227"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B6FF"/><stop offset="1" stop-color="#7C5CE0"/></linearGradient></defs>`;
+  const star = (i, on = true) => `<svg viewBox="0 0 24 24" aria-hidden="true">${defs}<path d="${STAR}" fill="${on ? `url(#${id}${i % 2 ? "b" : "a"})` : "none"}" stroke="${i % 2 ? "#C9A227" : "#A98BFF"}" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+  if (/merit|honou?r|scholar|award|prize/.test(t)) return `<svg viewBox="0 0 96 96" width="84" height="84" aria-hidden="true">${defs}<g transform="translate(48 46)"><path transform="scale(3.1) translate(-12 -12)" d="${STAR}" fill="url(#${id}b)" stroke="#C9A227" stroke-width=".5"/><path transform="rotate(45) scale(2.1) translate(-12 -12)" d="${STAR}" fill="url(#${id}a)" opacity=".95"/><circle r="5" fill="#2C2D30" stroke="#F3E3A3" stroke-width="1.2"/></g><path transform="translate(70 8) scale(.7)" d="${STAR}" fill="url(#${id}a)"/><path transform="translate(8 66) scale(.55)" d="${STAR}" fill="url(#${id}b)"/></svg>`;
+  if (/grade|distinction|\bones\b|\b1s\b/.test(t)) { const m = t.match(/\b(\d{1,2})\b/), n = Math.min(8, Math.max(2, m ? +m[1] : 5)), done = (g.steps || []).length ? (g.steps || []).filter(x => x.done).length : (g.done ? n : n); return `<span class="gc-stars" style="grid-template-columns:repeat(${Math.min(4, n)},auto)">${Array.from({ length: n }, (_, i) => star(i, g.done || !(g.steps || []).length || i < done)).join("")}</span>`; }
+  if (/chess|\belo\b|rating/.test(t)) return `<svg viewBox="0 0 48 48" width="62" height="62" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 38h18v-3c0-6 4-8 4-16 0-8-6-13-14-13l-2-3-2 3.5-3-1.5-.5 4.5L9 19l2 4 4-1 5-3c0 4-4 7-4 12zM12 42h24"/><circle cx="21.5" cy="13.5" r="1" fill="currentColor"/></svg>`;
+  if (g.area === "fitness") return `<svg viewBox="0 0 48 48" width="62" height="62" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14v20M36 14v20M6 19v10M42 19v10M12 24h24"/></svg>`;
+  return `<svg viewBox="0 0 48 48" width="62" height="62" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l19 19-19 19L5 24z"/><path d="M24 14l10 10-10 10-10-10z"/><path d="M24 20l4 4-4 4-4-4z"/></svg>`;
+}
+/* The milestone pathway. First milestone at the bottom, the crest at the top; it is drawn for however many milestones a goal has.
+   Padlocks are only a picture of "not yet": every checkpoint can be tapped at any time to tick or untick it. */
+const goalOpen = new Set(); let goalOpenInit = false;
+function goalRoad(g) {
+  const st = g.steps || [], n = st.length, W = 320, gap = 96, H = 268 + (n - 2) * gap, key = GAREAS[g.area] ? g.area : "other";
+  const next = st.findIndex(x => !x.done), fx = (n - 1) % 2 ? 204 : 116;
+  const pt = i => i === n - 1 ? { x: fx, y: 86 } : { x: i % 2 ? 222 : 102, y: H - 58 - i * gap };
+  const seg = (a, b) => { const dx = b.x - a.x; return `M${a.x} ${a.y}C${a.x + dx * 0.8} ${a.y} ${b.x - dx * 0.8} ${b.y} ${b.x} ${b.y}`; };
+  const p0 = pt(0), lead = `M${p0.x + 104} ${H + 14}C${p0.x + 104} ${H - 36} ${p0.x + 70} ${p0.y} ${p0.x} ${p0.y}`;
+  const segs = [lead, ...Array.from({ length: n - 1 }, (_, i) => { const a = pt(i), b = pt(i + 1); if (i < n - 2) return seg(a, b); const e = { x: b.x, y: b.y + 60 }, dx = e.x - a.x; return `M${a.x} ${a.y}C${a.x + dx * 1.5} ${a.y} ${e.x} ${e.y + 46} ${e.x} ${e.y}`; })];
+  const topo = Array.from({ length: Math.ceil(H / 30) }, (_, i) => { const y = 14 + i * 30, a = (i * 37) % 22 - 11, c = (i * 53) % 26 - 13; return `<path d="M-10 ${y}C60 ${y + a} 110 ${y - c} 170 ${y + c / 2}S270 ${y - a} 330 ${y + a / 2}"/>`; }).join("");
+  const sparks = Array.from({ length: Math.max(4, n + 2) }, (_, i) => { const x = (i * 97 + 31) % 300 + 10, y = (i * 173 + 47) % (H - 30) + 15; return `<path class="rd-spark" d="M${x} ${y - 3}l3 3-3 3-3-3z"/>`; }).join("");
+  const sv = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const icon = { done: IC.check, next: '<path d="M7 21V4M7 4h10.5l-2.5 4 2.5 4H7"/>', lock: '<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>' };
+  const leaves = s => Array.from({ length: 6 }, (_, i) => { const t = i / 5, x = 62 + s * (30 + 22 * Math.sin(t * Math.PI / 2)), y = 112 - 74 * t, ang = s * (62 - 38 * t); return `<ellipse class="crest-leaf" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="4.2" ry="9.5" transform="rotate(${ang.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join("");
+  const last = st[n - 1], finDone = g.done || last.done, shortT = last.text.length <= 9;
+  const crest = `<svg class="crest" viewBox="0 0 124 132" aria-hidden="true">${leaves(-1)}${leaves(1)}<path class="crest-body" d="M62 8l38 12v36c0 26-16 44-38 54C40 100 24 82 24 56V20z"/><path class="crest-in" d="M62 15l31 10v31c0 22-13 37-31 46C44 93 31 78 31 56V25z"/>
+    <g transform="translate(${shortT ? 48.8 : 46} ${shortT ? 22 : 30}) scale(${shortT ? 1.1 : 1.35})"><g class="crest-ic">${GICON[key]}</g></g>
+    ${finDone ? "" : `<g class="crest-lock" transform="translate(${shortT ? 55.4 : 53} ${shortT ? 47 : 66}) scale(.55)">${icon.lock}</g>`}
+    ${shortT ? `<text class="crest-t" x="62" y="${finDone ? 72 : 77}">${esc(last.text)}</text>${g.done ? `<text class="crest-s" x="62" y="83">GOAL</text><text class="crest-s" x="62" y="91">COMPLETED</text>` : finDone ? `<text class="crest-s" x="62" y="83">REACHED</text>` : `<text class="crest-s" x="62" y="87">FINAL</text><text class="crest-s" x="62" y="95">MILESTONE</text>`}` : ""}</svg>`;
+  return `<div class="rd" style="aspect-ratio:${W}/${H}"><svg class="rd-svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <defs><linearGradient id="rdGold" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B8922A"/><stop offset=".5" stop-color="#F0D67A"/><stop offset="1" stop-color="#C9A227"/></linearGradient>
+        <linearGradient id="rdShield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3B3F"/><stop offset="1" stop-color="#1E1F22"/></linearGradient>
+        <linearGradient id="rdGoldSoft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B5A22"/><stop offset="1" stop-color="#2E2816"/></linearGradient></defs>
+      <g class="rd-topo">${topo}</g>${sparks}
+      ${segs.map(d => `<path class="rd-edge" d="${d}"/>`).join("")}${segs.map(d => `<path class="rd-bed" d="${d}"/>`).join("")}${segs.map(d => `<path class="rd-dash" d="${d}"/>`).join("")}
+      ${segs.map((d, i) => { const on = st[i].done ? 0 : 1; return `<path class="rd-goldglow" pathLength="1" data-pk="rg-${g.id}-${i}" data-pp="strokeDashoffset" style="stroke-dashoffset:${on}" d="${d}"/><path class="rd-gold" pathLength="1" data-pk="rd-${g.id}-${i}" data-pp="strokeDashoffset" style="stroke-dashoffset:${on}" d="${d}"/>`; }).join("")}</svg>
+    ${st.map((x, i) => { const p = pt(i), fin = i === n - 1, kind = x.done ? "done" : i === next ? "next" : "lock", lab = `${esc(x.text)}: ${x.done ? "done" : "not done yet"}. Tap to change`, L = `left:${(p.x / W * 100).toFixed(2)}%;top:${(p.y / H * 100).toFixed(2)}%`;
+      const node = fin ? `<button class="rd-n final ${finDone ? "open" : ""}" data-uk="cr-${g.id}" data-uv="${finDone ? 1 : 0}" style="${L}" data-act="goalStep" data-id="${g.id}" data-s="${x.id}" aria-label="${lab}">${crest}</button>`
+        : `<button class="rd-n ${kind}" style="${L}" data-act="goalStep" data-id="${g.id}" data-s="${x.id}" aria-label="${lab}">${sv(icon[kind])}</button>`;
+      if (fin && shortT) return node;
+      const left = p.x < W / 2, pos = fin ? `left:6%;right:6%;top:${((p.y + 70) / H * 100).toFixed(2)}%` : left ? `right:calc(${((W - p.x) / W * 100).toFixed(2)}% + 34px);left:2px;top:${(p.y / H * 100).toFixed(2)}%` : `left:calc(${(p.x / W * 100).toFixed(2)}% + 34px);right:6px;top:${(p.y / H * 100).toFixed(2)}%`;
+      return `${node}<button class="rd-l ${fin ? "c" : left ? "l" : "r"} ${kind} ${x.text.length > 10 ? "long" : ""}" style="${pos}" data-act="editStep" data-id="${g.id}" data-s="${x.id}" aria-label="Edit milestone ${esc(x.text)}">${esc(x.text)}${fin ? `<span class="rd-tag ok">${g.done ? "GOAL COMPLETED" : finDone ? "REACHED" : "FINAL MILESTONE"}</span>` : kind === "next" ? `<span class="rd-tag">NEXT</span>` : kind === "done" && i === 0 ? `<span class="rd-tag ok">COMPLETED</span>` : ""}</button>`; }).join("")}</div>`;
+}
 function goalCard(g) {
   const [an, ac] = garea(g), steps = g.steps || [], pct = goalPct(g), doneN = steps.filter(x => x.done).length;
-  const when = g.target && !g.done ? goalWhen(g.target) : null;
-  return `<section class="card goal ${g.done ? "achieved" : ""}" style="--g:${ac}">
-    <div class="goal-top">
-      <div style="min-width:0"><span class="goal-area"><i></i>${an}</span><h3 data-act="editGoal" data-id="${g.id}" role="button" tabindex="0">${esc(g.title)}</h3></div>
-      ${g.done ? `<div class="goal-when"><b>${ic("check")}</b><span>${g.doneOn ? fmtLong(g.doneOn) : "Achieved"}</span></div>` : when ? `<div class="goal-when"><b ${when[1].includes("overdue") ? 'style="color:var(--flame)"' : ""}>${when[0]}</b><span>${when[1]}</span></div>` : ""}
+  const when = g.target && !g.done ? goalWhen(g.target) : null, big = steps.length >= 2, list = goalViews()[g.id] === "list", open = !big || goalOpen.has(g.id);
+  const meta = g.done ? `Completed ${g.doneOn ? fmtLong(g.doneOn) : ""}` : when ? `<span ${when[1].includes("overdue") ? 'style="color:var(--flame)"' : ""}>${when[0]} ${when[1]}</span> · target ${fmtLong(g.target)}` : "";
+  const doneBtn = g.done ? `<button class="btn sm gc-done" data-act="goalDone" data-id="${g.id}">Move back to active</button>` : `<button class="btn sm gc-done" data-act="goalDone" data-id="${g.id}">${ic("check", "ic-sm")}<span>Complete<span class="gc-wide"> goal</span></span></button>`;
+  const prog = steps.length ? `<div class="gc-prog"><span><span class="num">${doneN} of ${steps.length} milestone${steps.length === 1 ? "" : "s"} complete</span><b class="gc-pct" style="font-size:var(--fs-md)">${Math.round(pct * 100)}%</b></span><div class="goal-bar"><i data-pk="g-${g.id}" style="width:${Math.round(pct * 100)}%"></i></div></div>` : "";
+  return `<section class="card goal gc ${g.done ? "achieved" : ""} ${big && open ? "open" : ""}" style="--g:${ac}">
+    <div class="gc-top" ${big ? `role="button" tabindex="0" data-act="goalToggle" data-id="${g.id}" aria-expanded="${open}"` : ""}>
+      <div class="gc-main"><span class="gc-area">${an}</span><h3 ${big ? "" : `data-act="editGoal" data-id="${g.id}" role="button" tabindex="0"`}>${esc(g.title)}</h3>${meta ? `<span class="small muted num">${meta}</span>` : ""}${g.why && open ? `<p class="goal-why small">${esc(g.why)}</p>` : ""}</div>
+      ${big ? (open ? `<div class="gc-head-r" data-stop-toggle="1">${doneBtn}</div>` : `<span class="gc-chev" aria-hidden="true">${ic("chevR")}</span>`) : steps.length ? "" : `<div class="gc-emb">${goalEmblem(g)}</div>`}
     </div>
-    ${g.why ? `<p class="goal-why">${esc(g.why)}</p>` : ""}
-    ${g.created || g.target ? `<span class="small muted goal-dates">${[g.created ? `Added ${fmtLong(g.created)}` : "", g.target ? `Target ${fmtLong(g.target)}` : ""].filter(Boolean).join(" · ")}</span>` : ""}
-    ${goalLinked(g)}${goalLinks(g)}
-    ${steps.length ? `<div class="goal-prog"><div class="goal-bar"><i data-pk="g-${g.id}" style="width:${Math.round(pct * 100)}%"></i></div><span class="num">${doneN}/${steps.length} steps</span></div>` : ""}
-    <div class="list">${steps.map(x => `<div class="item ${x.done ? "done" : ""}"><button class="check ${x.done ? "on" : ""}" data-act="goalStep" data-id="${g.id}" data-s="${x.id}" aria-label="Mark ${esc(x.text)} ${x.done ? "not done" : "done"}"></button><span class="grow"><span class="step-t">${esc(x.text)}</span>${x.created ? `<span class="step-date">Added ${fmtShort(x.created)}</span>` : ""}</span><button class="btn ghost sm icon x" data-act="delGoalStep" data-id="${g.id}" data-s="${x.id}" aria-label="Delete step">${ic("x", "ic-sm")}</button></div>`).join("")}</div>
-    ${g.done ? "" : `<form class="addrow" data-form="goalStep" data-id="${g.id}"><input class="input" id="gs-${g.id}" placeholder="Add a step towards this goal" aria-label="Add a step to ${esc(g.title)}"><button class="btn sm">Add</button></form>`}
-    <div class="goal-foot"><button class="btn ghost sm" data-act="editGoal" data-id="${g.id}">Edit</button>
-      ${g.done ? `<button class="btn sm" data-act="goalDone" data-id="${g.id}">Move back to active</button>` : `<div class="slide-cf" data-id="${g.id}" role="button" tabindex="0" aria-label="Slide to complete ${esc(g.title)}"><span class="sc-fill"></span><span class="sc-txt">Slide to complete</span><span class="sc-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>`}</div>
+    ${prog}
+    ${open ? `${goalLinked(g).replace(/<p class="goal-next">.*?<\/p>/, "")}
+    ${big && !list ? goalRoad(g) : steps.length ? `<div class="list">${steps.map(x => `<div class="item ${x.done ? "done" : ""}"><button class="check ${x.done ? "on" : ""}" data-act="goalStep" data-id="${g.id}" data-s="${x.id}" aria-label="Mark ${esc(x.text)} ${x.done ? "not done" : "done"}"></button><span class="grow"><span class="step-t">${esc(x.text)}</span>${x.created ? `<span class="step-date">Added ${fmtShort(x.created)}</span>` : ""}</span><button class="btn ghost sm icon x" data-act="delGoalStep" data-id="${g.id}" data-s="${x.id}" aria-label="Delete milestone">${ic("x", "ic-sm")}</button></div>`).join("")}</div>` : ""}
+    <div class="gc-foot">${g.done ? "" : `<button class="btn ghost sm" data-act="addStep" data-id="${g.id}">${ic("plus", "ic-sm")}Add milestone</button><span class="sep" aria-hidden="true"></span>`}<button class="btn ghost sm" data-act="editGoal" data-id="${g.id}">${ic("edit", "ic-sm")}Edit</button>
+      ${big ? `<span class="sep" aria-hidden="true"></span><button class="btn ghost sm" data-act="goalView" data-id="${g.id}" data-v="${list ? "road" : "list"}">${list ? "Pathway" : "Checklist"}</button>` : doneBtn}</div>` : ""}
   </section>`;
 }
+IC.edit = '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>';
 function vGoals() {
   const active = S.goals.filter(g => !g.done), achieved = S.goals.filter(g => g.done);
-  const verse = `<figure class="gv" role="note" aria-label="Philippians 4:13"><div class="gv-rule" aria-hidden="true"><i></i><svg viewBox="0 0 14 18"><path d="M5.5 0h3v5h5.5v3H8.5v10h-3V8H0V5h5.5z" fill="#D9B440"/></svg><i></i></div><p>I can do all things through Christ who gives me strength.</p><span>PHILIPPIANS 4:13</span></figure>`;
-  const tabs = verse + `<div class="tabs" role="tablist">${[["active", `Active · ${active.length}`], ["achieved", `Achieved · ${achieved.length}`]].map(([k, l]) => `<button class="tab" role="tab" aria-selected="${goalTab === k}" data-act="goalTab" data-v="${k}">${l}</button>`).join("")}</div>`;
-  const head = `<div class="head"><div><h1>Goals</h1></div><button class="btn primary" data-act="addGoal">Add goal</button></div>`;
-  if (!S.goals.length) return `${tabs}${head}<section class="card"><h2>Set your first goal</h2><p class="muted" style="margin:0">Big or small, this term or five years out. Add your own, or start from one of these:</p>
+  if (!goalOpenInit) { goalOpenInit = true; const f = active.find(g => (g.steps || []).length >= 2); if (f) goalOpen.add(f.id); }
+  const brand = `<div class="g-brand" aria-hidden="true"><i></i><span>${wsGem.replace('class="ws-gem"', "")}AURUM</span><i></i></div>`;
+  const head = `<div class="head" style="align-items:center"><div><h1>Goals</h1></div><button class="btn primary" data-act="addGoal">${ic("plus", "ic-sm")}Add goal</button></div>`;
+  const verse = `<figure class="g-verse" role="note" aria-label="Philippians 4:13"><p>I can do all things through Christ who gives me strength.</p><span><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M5.5 0h3v5h5.5v3H8.5v10h-3V8H0V5h5.5z" fill="currentColor"/></svg>PHILIPPIANS 4:13</span></figure>`;
+  const tabs = `<div class="tabs g-tabs" role="tablist">${[["active", "Active", active.length], ["achieved", "Achieved", achieved.length]].map(([k, l, c]) => `<button class="tab" role="tab" aria-selected="${goalTab === k}" data-act="goalTab" data-v="${k}">${l}<b>${c}</b></button>`).join("")}</div>`;
+  const top = `${brand}${head}${verse}${tabs}`;
+  if (!S.goals.length) return `${top}<section class="card"><h2>Set your first goal</h2><p class="muted" style="margin:0">Big or small, this term or five years out. Add your own, or start from one of these:</p>
     <div class="goal-ideas">${GOAL_IDEAS.map((x, i) => `<button class="chip" data-act="goalIdea" data-v="${i}">${esc(x.title)}</button>`).join("")}</div></section>`;
   let list = (goalTab === "achieved" ? achieved : active);
   const areas = [...new Set(list.map(g => GAREAS[g.area] ? g.area : "other"))];
   if (goalArea && !areas.includes(goalArea)) goalArea = "";
-  const chips = areas.length > 1 ? `<div class="chips"><button class="chip" data-act="goalArea" data-v="" aria-pressed="${!goalArea}">All</button>${Object.keys(GAREAS).filter(k => areas.includes(k)).map(k => `<button class="chip" data-act="goalArea" data-v="${k}" aria-pressed="${goalArea === k}">${GAREAS[k][0]}</button>`).join("")}</div>` : "";
+  const chips = areas.length > 1 ? `<div class="chips"><button class="chip gchip all" data-act="goalArea" data-v="" aria-pressed="${!goalArea}">All</button>${Object.keys(GAREAS).filter(k => areas.includes(k)).map(k => `<button class="chip gchip" style="--g:${GAREAS[k][1]}" data-act="goalArea" data-v="${k}" aria-pressed="${goalArea === k}">${GAREAS[k][0]}</button>`).join("")}</div>` : "";
   if (goalArea) list = list.filter(g => (GAREAS[g.area] ? g.area : "other") === goalArea);
   list = goalTab === "achieved" ? list.slice().sort((a, b) => (b.doneOn || "").localeCompare(a.doneOn || ""))
     : list.slice().sort((a, b) => (a.target || "9999").localeCompare(b.target || "9999") || (a.created || "").localeCompare(b.created || ""));
   const empty = goalTab === "achieved" ? `<p class="empty">Nothing achieved yet. Your first one is coming.</p>` : `<p class="empty">No active goals. Tap "Add goal" to set a new one.</p>`;
-  return `${tabs}${head}${chips}${list.length ? `<div class="goalgrid">${list.map(goalCard).join("")}</div>` : empty}`;
+  return `${top}${chips}${list.length ? `<div class="goalgrid">${list.map(goalCard).join("")}</div>` : empty}`;
 }
 
 /* ---------- goal completed: level up ---------- */
@@ -2497,6 +2635,7 @@ function afterRender() {
     const k = el.dataset.pk, prop = el.dataset.pp || "width", v = el.style[prop], p = lastBar[k]; lastBar[k] = v;
     if (p && p !== v && !still) { el.style.transition = "none"; el.style[prop] = p; el.getBoundingClientRect(); el.style.transition = ""; el.style[prop] = v; }
   });
+  document.querySelectorAll("#main [data-uk]").forEach(el => { const k = el.dataset.uk, v = el.dataset.uv, p = lastTick[k]; lastTick[k] = v; if (p === "0" && v === "1" && !still) { el.classList.add("unlock"); buzz([14, 30, 14]); } });
   document.querySelectorAll("#main [data-tk]").forEach(el => {
     const k = el.dataset.tk, v = el.textContent, p = lastTick[k]; lastTick[k] = v;
     if (p !== undefined && p !== v && !still) el.classList.add("tick");
@@ -2519,18 +2658,6 @@ function goalLinked(g) {
   if (sj) { const np = nextPaper(sj.k);
     out += `<button class="goal-link" data-act="openSubj" data-v="${sj.k}"><span class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${sj.name}</b><span class="num">${np ? `${daysTo(np.d)} days to Paper ${np.p}` : "Exams done"}</span></span></button>`; }
   return out;
-}
-/* links from a goal to the lift or subject it is about (matched by name; nothing is stored) */
-function goalLinks(g) {
-  const t = " " + (g.title || "") + " ", out = [], chev = ic("chevR", "ic-sm");
-  const lift = !g.liftId && (S.lifts || []).find(l => l.name && t.toLowerCase().includes(l.name.toLowerCase()));
-  if (lift) out.push(`<button class="chip" data-act="openLift" data-id="${lift.id}">${esc(lift.name)} history${chev}</button>`);
-  const tests = { addmath: /add(itional)?\.? ?math/i, math: /\bmath(s|ematics)?\b/i, english: /\benglish\b/i, pob: /\bpob\b|principles of business/i, it: /\bIT\b|information technology/, chem: /\bchem(istry)?\b/i, bio: /\bbio(logy)?\b/i, phys: /\bphys(ics)?\b/i };
-  let subs = SUBJECTS.filter(s => tests[s.k].test(t) && s.k !== g.subject).map(s => s.k);
-  if (subs.includes("addmath")) subs = subs.filter(k => k !== "math");
-  subs.slice(0, 2).forEach(k => out.push(`<button class="chip" data-act="openSubj" data-v="${k}">${SUBJ[k].short} notes and exams${chev}</button>`));
-  if (!subs.length && !lift && !g.subject && g.area === "school" && /csec|exam|grade|subject/i.test(t)) out.push(`<button class="chip" data-act="openSubj" data-v="">CSEC subjects${chev}</button>`);
-  return out.length ? `<div class="goal-links">${out.join("")}</div>` : "";
 }
 /* ---------- workout summary: calculations (pure: no screen, no saved state; give it data and dates, get numbers back) ---------- */
 // Rules: a "gym day" is a day with a logged workout (Aurum allows one per day). Muscle-group counts are logged days that included
@@ -2947,6 +3074,10 @@ document.addEventListener("click", e => {
     { const g = goalById(id), st = g && (g.steps || []).find(x => x.id === el.dataset.s); if (st) { st.done = !st.done; save("goals"); render(); } break; }
     case "delGoalStep": { const g = goalById(id); if (g) { g.steps = (g.steps || []).filter(x => x.id !== el.dataset.s); save("goals"); render(); } break; }
     case "goalDone": toggleGoalDone(id); break;
+    case "goalToggle": if (e.target.closest("[data-stop-toggle]")) break; goalOpen.has(id) ? goalOpen.delete(id) : goalOpen.add(id); render(); break;
+    case "goalView": { const v = goalViews(); if (el.dataset.v === "list") v[id] = "list"; else delete v[id]; try { localStorage.setItem("aurum-goalview", JSON.stringify(v)); } catch (e) {} render(); break; }
+    case "addStep": { const g = goalById(id); if (g) openForm("Add milestone", [{ k: "text", label: "Milestone", req: true }], {}, v => { if (!v.text) return; (g.steps || (g.steps = [])).push({ id: uid(), text: v.text, done: false, created: today() }); save("goals"); render(); }); break; }
+    case "editStep": { const g = goalById(id), x = g && (g.steps || []).find(s => s.id === el.dataset.s); if (x) openForm("Milestone", [{ k: "text", label: "Milestone", req: true }, { k: "done", label: "Status", type: "select", opts: [["", "Not done yet"], ["yes", "Done"]] }], { text: x.text, done: x.done ? "yes" : "" }, v => { if (!v.text) return; x.text = v.text; x.done = v.done === "yes"; save("goals"); render(); }, () => { g.steps = g.steps.filter(s => s !== x); save("goals"); render(); }); break; }
     case "openTimetable": studyTab = "timetable"; studySubject = null; go("study"); break;
     case "ttDay": ttDay = +el.dataset.v; render(); break;
     case "openSubject": if (el.dataset.v) { studySubject = el.dataset.v; render(); $("#main").scrollTop = 0; } else backOr(() => { studySubject = null; }); break;
