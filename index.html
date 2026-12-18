@@ -440,6 +440,24 @@ button.stat:hover{background:var(--c-raised)}
 [data-act="sheetDelete"].holding{animation:holdShake .12s linear .55s infinite}
 @keyframes holdShake{25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
 .check{position:relative}
+.item.todo{cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.st-fl{width:.62em;height:.78em;display:inline-block;vertical-align:-.04em;margin-right:.22em}.st-fl.big{width:30px;height:38px;margin:0 0 4px;flex:none}
+/* exam calendar */
+.xc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--sp-5)}
+.xc-m h3{margin:0 0 var(--sp-2);font-size:15px;font-weight:var(--fw-semibold);color:var(--c-head)}
+.xc-h,.xc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;justify-items:center}
+.xc-h span{font-size:11px;font-weight:var(--fw-semibold);color:var(--c-text-3);padding-bottom:2px}
+.xc-d{position:relative;width:100%;max-width:40px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:14px;font-variant-numeric:tabular-nums;color:var(--c-text-2);background:none;border:0;padding:0;font-family:inherit}
+.xc-d.today{box-shadow:inset 0 0 0 1.5px var(--c-gold);color:var(--c-head)}
+.xc-d.ex{background:#D64545;color:#fff;font-weight:var(--fw-bold);cursor:pointer}
+.xc-d.ex.past{background:rgba(214,69,69,.32);color:var(--c-text)}
+.xc-d.ex[aria-pressed="true"]{box-shadow:0 0 0 2px #2A2B2E,0 0 0 4px #F08A8A}
+.xc-d.ex i{position:absolute;right:-3px;top:-3px;min-width:16px;height:16px;border-radius:8px;background:var(--c-head);color:#222325;font-size:10px;font-style:normal;font-weight:var(--fw-bold);display:grid;place-items:center}
+.xc-key{display:inline-flex;align-items:center;gap:6px}.xc-key i,.xc-on i{width:10px;height:10px;border-radius:50%;background:#D64545;display:inline-block;flex:none}
+.xc-det{display:flex;flex-direction:column;gap:var(--sp-2);border-top:1px solid var(--c-line);padding-top:var(--sp-3)}
+.xc-on{margin:0;display:flex;align-items:center;gap:8px;font-weight:var(--fw-semibold);color:var(--c-head)}
+.xc-ex{display:flex;align-items:center;gap:var(--sp-3);width:100%;text-align:left;border:0;border-left:3px solid var(--s);background:var(--c-bg-2);border-radius:10px;padding:10px 12px;color:var(--c-text);font:inherit;cursor:pointer;min-height:48px}
+.xc-ex b{display:block;font-weight:650}
 .check.pop{animation:ckPop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes ckPop{0%{transform:scale(.55)}55%{transform:scale(1.28)}100%{transform:scale(1)}}
 .check.pop::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--accent);animation:ckRing .5s ease-out forwards;pointer-events:none}
@@ -686,7 +704,7 @@ button.stat:hover{background:var(--c-raised)}
 .verse-foot .verse-ref{margin:0}
 .verse-k{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--c-gold)}
 .verse-k svg{width:10px;height:13px;flex:none}
-.verse blockquote{margin:0;font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:23px;color:var(--c-head);line-height:1.3;text-wrap:pretty;max-width:60ch}
+.verse blockquote{margin:0;font-family:inherit;font-style:normal;font-weight:var(--fw-medium);font-size:18px;color:var(--c-head);line-height:1.55;letter-spacing:0;text-wrap:pretty;max-width:60ch}
 .verse-ref{margin:var(--sp-3) 0 0;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--c-gold)}
 .verse-ref span{color:var(--c-text-3);font-weight:var(--fw-medium)}
 @media (max-width:860px){.verse{padding:var(--sp-4) var(--sp-4) 14px}.verse blockquote{font-size:21px}}
@@ -869,12 +887,21 @@ button.block,button.stat,.more-row{font:inherit;letter-spacing:inherit}
 .more-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);font-size:var(--fs-xs);color:var(--c-text-2);border-top:1px solid var(--c-line);padding-top:var(--sp-3)}
 span.switch{display:inline-block}
 .tb-ind{display:none}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;font-size:var(--fs-xs);color:var(--c-text-2);border-top:1px solid var(--c-line);padding-top:var(--sp-3)}
+.acct .row{gap:var(--sp-2);flex-wrap:nowrap}.acct button{background:none;border:0;color:var(--c-text-2);font:inherit;font-weight:var(--fw-semibold);min-height:40px;padding:0 8px;cursor:pointer;border-radius:var(--r-sm)}
+.acct .acct-out{display:none}
 @media (max-width:860px){
   .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;overflow:visible;padding:6px 8px calc(6px + env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
   .tabbar .nav{min-width:0;min-height:52px;position:relative;z-index:1;padding:6px 2px}
   .tabbar .nav span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tabbar .nav[aria-current="page"] svg{filter:none}
   .tb-ind{display:block;position:absolute;top:6px;left:8px;width:calc((100% - 16px) / 5);height:52px;border-radius:14px;background:var(--c-gold-soft);transform:translateX(calc(var(--i,0) * 100%));transition:transform var(--dur-2) var(--ease)}
+  /* all sections in one sliding row (no More) */
+  .tabbar{display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .tabbar .nav{flex:0 0 calc((100% - 8px) / 5.35);min-width:64px;scroll-snap-align:start;border-radius:14px}
+  .tabbar .nav[aria-current="page"]{background:var(--c-gold-soft)}
+  .tb-ind{display:none}
+  .acct .acct-out{display:inline-flex;align-items:center}
   /* comfortable touch targets */
   .btn{min-height:44px}
   .btn.sm{min-height:40px}
@@ -1400,7 +1427,7 @@ function pinnedTabs() {
   try { const v = JSON.parse(localStorage.getItem("aurum-tabs")); if (Array.isArray(v) && v.length === 4 && new Set(v).size === 4 && v.every(k => NAV.some(n => n[0] === k))) return v; } catch (e) {}
   return DEFAULT_TABS;
 }
-const navOrder = () => { const p = pinnedTabs(); return [...p, ...NAV.map(n => n[0]).filter(k => !p.includes(k))]; };
+const navOrder = () => NAV.map(n => n[0]);
 const navLabel = k => (NAV.find(n => n[0] === k) || [k, k])[1];
 const navSvg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 ICON.more = '<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>';
@@ -1432,24 +1459,22 @@ function moreSheet() {
   setSync(syncState);
 }
 function renderNav() {
-  const rail = $("#rail"), bar = $("#tabbar"), p = pinnedTabs(), sig = p.join();
+  const rail = $("#rail"), bar = $("#tabbar");
   if (!rail.firstChild) rail.innerHTML = `<div class="brand"><i></i>Aurum</div>${navHTML()}<div class="sync"><span class="dot"></span><span class="syncText"></span></div><button class="signout" data-act="signOut">Sign out</button>`;
-  if (bar.dataset.sig !== sig) {
-    bar.innerHTML = `<i class="tb-ind" aria-hidden="true"></i>` + p.map(k => `<button class="nav" data-act="go" data-v="${k}">${navSvg(k)}<span>${navLabel(k)}</span></button>`).join("") + `<button class="nav" data-act="more" aria-haspopup="dialog">${navSvg("more")}<span>More</span></button>`;
-    bar.dataset.sig = sig;
-  }
+  // phone: all eight sections sit in the bar; it slides sideways when they don't fit
+  if (!bar.firstChild) bar.innerHTML = NAV.map(([k, l]) => `<button class="nav" data-act="go" data-v="${k}">${navSvg(k)}<span>${l}</span></button>`).join("");
   const setCur = (b, on) => on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
   rail.querySelectorAll(".nav").forEach(b => setCur(b, b.dataset.v === view));
-  const idx = p.indexOf(view) < 0 ? 4 : p.indexOf(view);
-  bar.querySelectorAll(".nav").forEach((b, i) => setCur(b, i === idx));
-  bar.style.setProperty("--i", idx);
+  bar.querySelectorAll(".nav").forEach(b => setCur(b, b.dataset.v === view));
+  if (bar.dataset.cur !== view) { bar.dataset.cur = view; const cur = bar.querySelector('.nav[aria-current="page"]'); if (cur && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2, behavior: reducedMotion() ? "auto" : "smooth" }); }
   setSync(syncState);
 }
 
 /* ---------- views ---------- */
 function todoList(d, opts = {}) {
   const list = visibleTodos(d);
-  const items = list.map(t => `<div class="item ${t.done ? "done" : ""}"><button class="check ${t.done ? "on" : ""}" data-act="toggleTodo" data-d="${d}" data-id="${t.id}" aria-label="Mark ${esc(t.text)} ${t.done ? "not done" : "done"}"></button><span class="grow">${esc(t.text)}</span><button hidden class="btn ghost sm icon x" data-act="delTodo" data-d="${d}" data-id="${t.id}" aria-label="Delete task">${ic("x", "ic-sm")}</button></div>`).join("");
+  const items = list.map(t => { const did = t.id.slice(6, -(d.length + 1));
+    return `<div class="item todo ${t.done ? "done" : ""}" data-act="toggleTodo" data-d="${d}" data-id="${t.id}"><button class="check ${t.done ? "on" : ""}" data-act="toggleTodo" data-d="${d}" data-id="${t.id}" aria-label="Mark ${esc(t.text)} ${t.done ? "not done" : "done"}"></button><span class="grow">${esc(t.text)}</span>${opts.remove ? `<button class="btn ghost sm icon x" data-act="delDaily" data-id="${did}" aria-label="Stop repeating ${esc(t.text)}">${ic("x", "ic-sm")}</button>` : ""}</div>`; }).join("");
   return `<div class="list">${items || `<p class="empty">No daily tasks yet. Add them on the Tasks page.</p>`}</div>`;
 }
 function evRow(e) {
@@ -1708,15 +1733,25 @@ function comingUp(days, n) {
   const t = today(), papers = allPapers().filter(p => { const k = daysTo(p.d); return k >= 0 && k <= days; }).map(p => ({ paper: p.k, id: "", type: "exam", date: p.d, time: p.s === "AM" ? "09:00" : "13:00", title: `${SUBJ[p.k].name} Paper ${p.p}`, notes: "CSEC" }));
   return [...upcomingEvents(days), ...papers].sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || ""))).slice(0, n);
 }
+function blockHTML(b, isToday) {
+  const now = nowHM(), live = isToday && b.start <= now && now < b.end;
+  return `<button class="block ${live ? "now" : ""}" style="--c:${COLORS[b.color] || COLORS.blue}" data-act="editBlock" data-id="${b.id}"><span class="t">${esc(b.title)}</span><span class="tm num">${fmtTime(b.start)}–${fmtTime(b.end)}${live ? " · now" : ""}${remindOn(b) ? " · reminder" : ""}</span></button>`;
+}
 function scheduleCard() {
-  const t = today(), now = nowHM(), td = dayItems(t);
-  const lastEnd = td.filter(x => !x.allDay).map(x => x.end || x.start).sort().pop() || null;
-  const showTmr = !lastEnd || now >= lastEnd, d = showTmr ? addDays(t, 1) : t, items = showTmr ? dayItems(d) : td, isT = d === t;
-  const needCycle = dow(d) < 5 && !(S.meta && S.meta.cycle);
+  const t = today(), now = nowHM();
+  const itemsFor = d => {
+    const c = classesOn(d), b = S.schedule.filter(x => x.day === dow(d)).sort((a, z) => a.start.localeCompare(z.start));
+    const timed = eventsOn(d).filter(e => e.time);
+    const ends = [...(c ? c.list.map(e => PERIODS[e[2]][1]) : []), ...b.map(x => x.end), ...timed.map(e => e.time)];
+    return { c, b, timed, lastEnd: ends.sort().pop() || null };
+  };
+  const td = itemsFor(t), showTmr = !td.lastEnd || now >= td.lastEnd;
+  const d = showTmr ? addDays(t, 1) : t, it = showTmr ? itemsFor(d) : td, isT = d === t;
+  const evHTML = it.timed.map(e => `<div class="block" style="--c:${(ETYPES[e.type] || ETYPES.event)[1]};cursor:default"><span class="t">${esc(e.title)}</span><span class="tm num">${fmtTime(e.time)} · ${(ETYPES[e.type] || ETYPES.event)[0]}</span></div>`).join("");
   return `<section class="card"><div class="card-h"><h2>${isT ? "Today's schedule" : `Tomorrow · ${DAYS[dow(d)]}`}</h2><button class="btn ghost sm" data-act="openWeekDay" data-d="${d}">Full week</button></div>
-      ${!isT && lastEnd ? `<p class="small muted" style="margin:0">Today's done. Here's what's next.</p>` : ""}
-      ${needCycle ? `<button class="btn sm" data-act="openTimetable" style="align-self:flex-start">Set the school cycle day</button>` : ""}
-      ${items.length ? timelineHTML(items, d) : `<p class="empty">Nothing scheduled for ${DAYS[dow(d)]}.</p>`}
+      ${!isT && td.lastEnd ? `<p class="small muted" style="margin:0">Today's done. Here's what's next.</p>` : ""}
+      ${it.c ? `<p class="small muted" style="margin:0;font-weight:600">SCHOOL · DAY ${it.c.day}</p><div class="list" style="gap:6px">${it.c.list.map(e => { const live = isT && PERIODS[e[1]][0] <= now && now < PERIODS[e[2]][1]; return `<div class="block ${live ? "now" : ""}" style="--c:${SUBJ[e[0]].color};cursor:default"><span class="t">${SUBJ[e[0]].name}</span><span class="tm num">${ttTime(e)}${live ? " · now" : ""}</span></div>`; }).join("")}</div>` : (dow(d) < 5 && !(S.meta && S.meta.cycle) ? `<button class="btn sm" data-act="openTimetable" style="align-self:flex-start">Set the school cycle day</button>` : "")}
+      ${it.b.length || evHTML ? `${it.c ? `<p class="small muted" style="margin:0;font-weight:600">YOUR PLANS</p>` : ""}<div class="list" style="gap:8px">${it.b.map(b => blockHTML(b, isT)).join("")}${evHTML}</div>` : (it.c ? "" : `<p class="empty">Nothing scheduled for ${DAYS[dow(d)]}.</p>`)}
     </section>`;
 }
 function vToday() {
@@ -1725,18 +1760,13 @@ function vToday() {
   const list = visibleTodos(t), done = list.filter(x => x.done).length, left = list.length - done, all = list.length && !left;
   const wk = gymCount(weekStart(t), t), gymToday = wentOn(t);
   const L = lockInfo();
-  const ev = comingUp(30, 4), items = dayItems(t);
-  const live = items.find(x => !x.allDay && x.end && x.start <= now && now < x.end), nxt = items.find(x => !x.allDay && x.start > now);
-  // one helpful line under the date that changes with the time of day; the layout itself never moves
-  const ctx = h < 12 ? (items.length ? `<b>${items.length}</b> thing${items.length > 1 ? "s" : ""} on today's schedule` : "Nothing on the schedule today")
-    : h < 18 ? (live ? `Now: <b>${live.title}</b>` : nxt ? `Next: <b>${nxt.title}</b> at ${fmtTime(nxt.start)}` : "Schedule done for today")
-    : (left ? `<b>${left}</b> task${left > 1 ? "s" : ""} left today` : list.length ? "All tasks done today" : "");
-  return `<div class="head"><div><h1>${greet}</h1><p class="sub">${DAYS[dow(t)]}, ${MON[d.getMonth()]} ${d.getDate()}${ctx ? ` · ${ctx}` : ""}</p></div></div>
+  const ev = comingUp(30, 4), fl = L ? flameSVG(FTIERS[ftIdx(L.days)][2], "st-fl") : "";
+  return `<div class="head"><div><h1>${greet}</h1><p class="sub">${DAYS[dow(t)]}, ${MON[d.getMonth()]} ${d.getDate()}</p></div></div>
   ${verseCard()}
   <div class="stats">
     <button class="stat" data-act="goTasks"><b data-tk="tasks">${done}/${list.length}</b><span>tasks done today</span><span class="progress" aria-hidden="true"><i data-pk="tstat" style="width:${list.length ? Math.round(done / list.length * 100) : 0}%"></i></span></button>
     <button class="stat" data-act="goGym" data-v="${gymToday ? "week" : "today"}"><b data-tk="gymwk">${wk}</b><span>${gymToday ? "gym days this week · logged today" : "gym days this week · log today"}</span></button>
-    <button class="stat flame" data-act="go" data-v="streaks"><b>${L ? L.days : 0}</b><span>days locked in</span></button>
+    <button class="stat flame" data-act="go" data-v="streaks"><b>${fl}${L ? L.days : 0}</b><span>days locked in</span></button>
     <button class="stat" data-act="${ev.length && ev[0].paper ? "openSubj" : "openEvDay"}" ${ev.length && ev[0].paper ? `data-v="${ev[0].paper}"` : `data-d="${ev.length ? ev[0].date : t}"`}><b>${ev.length ? whenLabel(ev[0].date).replace("in ", "") : "—"}</b><span>${ev.length ? (ev[0].date === t ? "" : "until ") + esc(ev[0].title) : "no events in the next 30 days"}</span></button>
   </div>
   <div class="grid g2">
@@ -1744,8 +1774,9 @@ function vToday() {
     ${scheduleCard()}
     <section class="card"><div class="card-h"><h2>Coming up</h2><button class="btn ghost sm" data-act="addEvent">Add event</button></div><div>${ev.map(evRow).join("") || `<p class="empty">${eventsOn(t).length ? "" : "Nothing today, and "}${upcomingEvents(3650).length ? "nothing else in the next 30 days. Later events are on the Events page." : "no events saved yet."}</p>`}</div></section>
     <section class="card" data-act="go" data-v="streaks" role="button" tabindex="0"><div class="card-h"><h2>Locked in</h2><button class="btn ghost sm" data-act="go" data-v="streaks">Open</button></div>
-      ${L ? `<div class="row" style="align-items:flex-end;gap:10px"><b class="num" style="font-size:48px;line-height:1;color:var(--flame)">${L.days}</b><span class="muted" style="padding-bottom:6px">days · next milestone ${L.next} (${L.next - L.days} to go)</span></div><div class="lock-bar"><i data-pk="lock" style="width:${Math.round(L.pct * 100)}%"></i></div>` : `<p class="empty">No streak running.</p>`}</section>
-  </div>`;
+      ${L ? `<div class="row" style="align-items:flex-end;gap:10px">${flameSVG(FTIERS[ftIdx(L.days)][2], "st-fl big")}<b class="num" style="font-size:48px;line-height:1;color:var(--flame)">${L.days}</b><span class="muted" style="padding-bottom:6px">days · next milestone ${L.next} (${L.next - L.days} to go)</span></div><div class="lock-bar"><i data-pk="lock" style="width:${Math.round(L.pct * 100)}%"></i></div>` : `<p class="empty">No streak running.</p>`}</section>
+  </div>
+  <div class="acct"><span class="row"><span class="dot"></span><span class="syncText"></span></span><span class="row"><button data-act="backup">Download backup</button><button class="acct-out" data-act="signOut">Sign out</button></span></div>`;
 }
 
 function taskWeek() {
@@ -1757,12 +1788,7 @@ function vTasks() {
   const lbl = taskDate === t ? "Today" : taskDate === addDays(t, 1) ? "Tomorrow" : taskDate === addDays(t, -1) ? "Yesterday" : fmtDate(taskDate);
   return `<div class="head"><div><h1>${lbl === fmtDate(taskDate) ? "Daily tasks" : lbl + "'s tasks"}</h1><p class="sub">${fmtDate(taskDate)}${list.length ? ` · <b class="num">${done} of ${list.length}</b> done` : ""}</p></div>
     <div class="row"><button class="btn icon" data-act="taskDay" data-n="-1" aria-label="Previous day">${ic("chevL")}</button>${taskDate !== t ? `<button class="btn" data-act="taskDay" data-n="0">Back to today</button>` : ""}<button class="btn icon" data-act="taskDay" data-n="1" aria-label="Next day">${ic("chevR")}</button></div></div>
-  <section class="card">${list.length ? `<div class="progress" aria-hidden="true"><i data-pk="tday" style="width:${Math.round(done / list.length * 100)}%"></i></div>` : ""}${todoList(taskDate, { key: "tasks" })}</section>
-  <section class="card"><div class="card-h"><h2>Last 7 days</h2><span class="small muted">Tap a day to open it</span></div>
-    <div class="t7">${taskWeek().map(x => `<button class="t7-d ${x.n && x.done === x.n ? "full" : ""}" data-act="taskGo" data-d="${x.d}" aria-pressed="${x.d === taskDate}" aria-label="${fmtDate(x.d)}: ${x.n ? `${x.done} of ${x.n} done` : "no tasks recorded"}"><span class="t7-bar"><i style="height:${x.n ? Math.round(x.done / x.n * 100) : 0}%"></i></span>${DAYS[dow(x.d)].slice(0, 3)}<small>${x.n ? `${x.done}/${x.n}` : "–"}</small></button>`).join("")}</div>
-  </section>
-  <section class="card"><div class="card-h"><h2>Daily routine</h2><span class="small muted">Shows up every day</span></div>
-    <div class="list">${daily.map((x, i) => `<div class="item"><span class="grow">${esc(x.text)}</span><button class="btn ghost sm icon" data-act="dailyMove" data-id="${x.id}" data-n="-1" ${i === 0 ? "disabled" : ""} aria-label="Move ${esc(x.text)} up">${ic("up", "ic-sm")}</button><button class="btn ghost sm icon" data-act="dailyMove" data-id="${x.id}" data-n="1" ${i === daily.length - 1 ? "disabled" : ""} aria-label="Move ${esc(x.text)} down">${ic("down", "ic-sm")}</button><button class="btn ghost sm icon x" data-act="delDaily" data-id="${x.id}" aria-label="Stop repeating ${esc(x.text)}">${ic("x", "ic-sm")}</button></div>`).join("") || `<p class="empty">No daily tasks yet.</p>`}</div>
+  <section class="card">${list.length ? `<div class="progress" aria-hidden="true"><i data-pk="tday" style="width:${Math.round(done / list.length * 100)}%"></i></div>` : ""}${todoList(taskDate, { key: "tasks", remove: true })}
     <form class="addrow" data-form="daily"><input class="input" id="dailyIn" placeholder="Add a daily task…" autocomplete="off"><button class="btn primary">Add</button></form>
   </section>`;
 }
@@ -1985,9 +2011,9 @@ function monthCal(y, m, { mini = false } = {}) {
   const first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(), t = today();
   let cells = Array.from({ length: off }, () => `<span class="cd blank"></span>`).join("");
   for (let i = 1; i <= n; i++) {
-    const d = ymd(new Date(y, m, i)), cls = ["cd", wentOn(d) && "went", d === t && "today", d > t && "future", !mini && d === gymSel && "sel"].filter(Boolean).join(" ");
+    const d = ymd(new Date(y, m, i)), cls = ["cd", wentOn(d) && "went", d === t && "today", d > t && "future"].filter(Boolean).join(" ");
     cells += mini ? `<span class="${cls}" title="${fmtDate(d)}${wentOn(d) ? " · gym" : ""}"></span>`
-      : `<button class="${cls}" ${d > t ? "disabled" : ""} data-act="gymSel" data-d="${d}" aria-label="${fmtDate(d)}${wentOn(d) ? ", went to the gym" : ""}">${i}${gdots(d)}</button>`;
+      : `<span class="${cls}" role="img" aria-label="${fmtDate(d)}${wentOn(d) ? ", went to the gym" : ""}">${i}${gdots(d)}</span>`;
   }
   return `${mini ? "" : `<div class="calhead">${DAYS.map(x => `<span>${x.slice(0, 3)}</span>`).join("")}</div>`}<div class="calgrid">${cells}</div>`;
 }
@@ -2024,7 +2050,6 @@ function vGym() {
       <button class="stat" data-act="goGym" data-v="year"><b>${gymCount(y + "-01-01", t)}</b><span>this year</span></button>
       <button class="stat" data-act="goGym" data-v="freq"><b>${gymDays().length}</b><span>all time</span></button>
     </div>
-    ${wsEntry()}
     <section class="card"><h2>Last trained</h2><div class="list">${GROUPS.map(([k, n]) => { const l = lastTrained(k), ago = l ? daysBetween(l, t) : null;
       return `<button class="item lt-row" data-act="gymHist" data-v="${k}" ${l ? `data-d="${l}"` : ""} aria-label="${n} history"><i style="width:10px;height:10px;border-radius:50%;background:${GCOL[k]};flex:none"></i><span class="grow">${n}<span class="small muted">${l ? fmtDate(l) : "Not logged yet"}</span></span><span class="pill num ${ago === null ? "" : ago >= 7 ? "flame" : ago <= 2 ? "good" : "accent"}">${ago === null ? "–" : ago === 0 ? "Today" : ago === 1 ? "Yesterday" : ago + " days ago"}</span><span class="muted" style="display:grid">${ic("chevR", "ic-sm")}</span></button>`; }).join("")}</div></section>`;
   }
@@ -2033,15 +2058,14 @@ function vGym() {
     const ws = weekStart(gymCursor), we = addDays(ws, 6);
     const label = `${MON[parseYMD(ws).getMonth()]} ${parseYMD(ws).getDate()} – ${MON[parseYMD(we).getMonth()]} ${parseYMD(we).getDate()}`;
     return `${head}<section class="card">${nav(label)}
-      <div class="wk">${Array.from({ length: 7 }, (_, i) => { const dd = addDays(ws, i); return `<div class="wkd ${wentOn(dd) ? "went" : ""} ${dd === t ? "today" : ""}"><div class="row" style="justify-content:space-between"><b>${DAYS[i].slice(0, 3)} <span class="num muted">${parseYMD(dd).getDate()}</span></b>${wentOn(dd) ? `<span class="pill accent">Gym</span>` : dd > t ? "" : `<span class="small muted">Rest</span>`}</div><div class="row">${gpills(dd)}</div></div>`; }).join("")}</div>
-      <p class="sub"><b class="num">${gymCount(ws, we)}</b> of 7 days at the gym</p></section>`;
+      <div class="wk">${Array.from({ length: 7 }, (_, i) => { const dd = addDays(ws, i); return `<div class="wkd ${wentOn(dd) ? "went" : ""} ${dd === t ? "today" : ""}"><div class="row" style="justify-content:space-between"><b>${DAYS[i].slice(0, 3)} <span class="num muted">${parseYMD(dd).getDate()}</span></b>${wentOn(dd) ? `<span class="pill accent">Gym</span>` : dd > t ? "" : `<span class="small muted">Rest</span>`}</div><div class="row">${gpills(dd)}</div></div>`; }).join("")}</div></section>`;
   }
 
   if (gymTab === "month") {
     const c = parseYMD(gymCursor), cy = c.getFullYear(), cm = c.getMonth();
     const from = `${cy}-${pad(cm + 1)}-01`, to = ymd(new Date(cy, cm + 1, 0));
     return `${head}<section class="card">${nav(`${["January","February","March","April","May","June","July","August","September","October","November","December"][cm]} ${cy}`)}
-      ${monthCal(cy, cm)}<p class="sub"><b class="num">${gymCount(from, to)}</b> gym day${gymCount(from, to) === 1 ? "" : "s"} this month</p>${dayDetail(gymSel && gymSel >= from && gymSel <= to ? gymSel : null)}</section>`;
+      ${monthCal(cy, cm)}</section>`;
   }
 
   if (gymTab === "freq") {
@@ -2049,14 +2073,16 @@ function vGym() {
     let from, to, label;
     if (gymFreq === "week") { from = weekStart(gymCursor); to = addDays(from, 6); label = `${MON[parseYMD(from).getMonth()]} ${parseYMD(from).getDate()} – ${MON[parseYMD(to).getMonth()]} ${parseYMD(to).getDate()}`; }
     else if (gymFreq === "month") { from = `${cy}-${pad(cm + 1)}-01`; to = ymd(new Date(cy, cm + 1, 0)); label = `${["January","February","March","April","May","June","July","August","September","October","November","December"][cm]} ${cy}`; }
+    else if (gymFreq === "all") { from = gymDays()[0] || t; to = t; label = gymDays().length ? `${fmtDate(from)} – today` : "All time"; }
     else { from = cy + "-01-01"; to = cy + "-12-31"; label = String(cy); }
+    const span = gymFreq === "all" ? "all time" : "in this " + gymFreq;
     const counts = groupCounts(from, to), vals = GROUPS.map(([k]) => counts[k] || 0), mx = Math.max(...vals);
     const top = Math.max(4, Math.ceil(mx / 4) * 4), ticks = [0, 1, 2, 3, 4].map(i => top * i / 4);
     const sessions = gymCount(from, to), ranked = GROUPS.map(([k, n]) => [n, counts[k] || 0]).sort((a, b) => b[1] - a[1]);
     const missed = ranked.filter(x => x[1] === 0).map(x => x[0]);
     return `${head}${wsEntry()}<section class="card">
-      <div class="row" style="justify-content:space-between"><div class="chips">${[["year","Per year"],["month","Per month"]].map(([k, l]) => `<button class="chip" data-act="gymFreq" data-v="${k}" aria-pressed="${gymFreq === k}">${l}</button>`).join("")}</div></div>
-      ${nav(label)}
+      <div class="row" style="justify-content:space-between"><div class="chips">${[["all","All time"],["year","Per year"],["month","Per month"]].map(([k, l]) => `<button class="chip" data-act="gymFreq" data-v="${k}" aria-pressed="${gymFreq === k}">${l}</button>`).join("")}</div></div>
+      ${gymFreq === "all" ? `<h2 style="text-align:center">${label}</h2>` : nav(label)}
       <div class="fq">
         <div class="fq-y">${ticks.slice().reverse().map(t => `<span class="num">${t}</span>`).join("")}</div>
         <div class="fq-plot">
@@ -2066,10 +2092,10 @@ function vGym() {
         <div></div>
         <div class="fq-x">${GROUPS.map(([k, n]) => `<span><i style="background:${GCOL[k]}"></i>${n}</span>`).join("")}</div>
       </div>
-      <p class="sub" style="margin:0">Times each muscle group was trained · <b class="num">${sessions}</b> gym day${sessions === 1 ? "" : "s"} in this ${gymFreq}</p>
+      <p class="sub" style="margin:0">Times each muscle group was trained · <b class="num">${sessions}</b> gym day${sessions === 1 ? "" : "s"} ${span}</p>
     </section>
     <div>
-      ${gymMonthly(cy)}${prCard()}<section class="card"><h2>Most trained</h2><p style="margin:0">${mx ? ranked.filter(x => x[1] === mx).map(x => `<b>${x[0]}</b>`).join(", ") + ` · <span class="num">${mx}</span> time${mx === 1 ? "" : "s"}` : `<span class="muted">Nothing logged in this ${gymFreq} yet.</span>`}</p></section>
+      ${gymMonthly(cy)}${prCard()}<section class="card"><h2>Most trained</h2><p style="margin:0">${mx ? ranked.filter(x => x[1] === mx).map(x => `<b>${x[0]}</b>`).join(", ") + ` · <span class="num">${mx}</span> time${mx === 1 ? "" : "s"}` : `<span class="muted">Nothing logged ${span} yet.</span>`}</p></section>
     </div>`;
   }
 
@@ -2207,13 +2233,25 @@ function liftSetForm(l, e) {
   setTimeout(() => document.querySelectorAll(".sheet input[type=number]").forEach(i => { i.step = "any"; i.min = "0"; i.inputMode = "decimal"; }));
 }
 
+let examSel = null;
 function vExams() {
-  const ps = allPapers(), up = ps.filter(e => daysTo(e.d) >= 0), done = ps.filter(e => daysTo(e.d) < 0);
+  const ps = allPapers(), up = ps.filter(e => daysTo(e.d) >= 0), done = ps.filter(e => daysTo(e.d) < 0), t = today();
   const row = e => `<button class="examcd-row" style="--s:${SUBJ[e.k].color}" data-act="openSubject" data-v="${e.k}"><span class="grow"><span style="font-weight:650;display:block">${SUBJ[e.k].name} · Paper ${e.p}</span><span class="small muted">${DAYS[dow(e.d)]}, ${fmtLong(e.d)} · ${examTime(e)} · ${e.len}</span></span><span class="pill num">${dLabel(daysTo(e.d))}</span></button>`;
+  // a real calendar of every month that has a paper; exam days are red, tap one to see the paper
+  const byDay = {}; ps.forEach(e => (byDay[e.d] = byDay[e.d] || []).push(e));
+  const months = [...new Set(ps.map(e => e.d.slice(0, 7)))].sort(), MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const sel = examSel && byDay[examSel] ? examSel : (up[0] ? up[0].d : null);
+  const cal = months.map(ym => { const y = +ym.slice(0, 4), m = +ym.slice(5) - 1, off = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+    let cells = Array.from({ length: off }, () => `<span class="xc-d blank"></span>`).join("");
+    for (let i = 1; i <= n; i++) { const d = ymd(new Date(y, m, i)), ex = byDay[d];
+      cells += ex ? `<button class="xc-d ex ${d < t ? "past" : ""} ${d === t ? "today" : ""}" data-act="examSel" data-d="${d}" aria-pressed="${d === sel}" aria-label="${fmtLong(d)}: ${ex.map(e => `${SUBJ[e.k].name} Paper ${e.p}`).join(" and ")}">${i}${ex.length > 1 ? `<i>${ex.length}</i>` : ""}</button>`
+        : `<span class="xc-d ${d === t ? "today" : ""}">${i}</span>`; }
+    return `<div class="xc-m"><h3>${MONTHS[m]} ${y}</h3><div class="xc-h">${DAYS.map(x => `<span>${x.slice(0, 1)}</span>`).join("")}</div><div class="xc-g">${cells}</div></div>`; }).join("");
+  const detail = sel ? `<div class="xc-det" aria-live="polite"><p class="xc-on"><i></i>On ${DAYS[dow(sel)]}, ${fmtLong(sel)} you have${byDay[sel].length > 1 ? ` ${byDay[sel].length} exams` : ""}:</p>${byDay[sel].slice().sort((a, b) => a.s.localeCompare(b.s)).map(e => `<button class="xc-ex" style="--s:${SUBJ[e.k].color}" data-act="openSubject" data-v="${e.k}"><span class="grow"><b>${SUBJ[e.k].name} · Paper ${e.p}</b><span class="small muted">${examTime(e)} · ${e.len}</span></span><span class="pill num">${dLabel(daysTo(e.d))}</span></button>`).join("")}</div>` : "";
   return `<div class="head"><div><h1>CSEC exams</h1><p class="sub">May–June 2027 · ${up.length} paper${up.length === 1 ? "" : "s"} to go${done.length ? ` · ${done.length} done` : ""}</p></div></div>
+    <section class="card"><div class="card-h"><h2>Exam calendar</h2><span class="small muted xc-key"><i></i>Exam day</span></div><div class="xc">${cal}</div>${detail}</section>
     ${up.length ? `<section class="card"><h2>Coming up</h2><div class="exam-list">${up.map(row).join("")}</div></section>` : ""}
-    ${done.length ? `<section class="card"><h2>Completed</h2><div class="exam-list done">${done.map(row).join("")}</div></section>` : ""}
-    <p class="small muted" style="margin:0">From CXC's final May–June 2027 timetable, the same dates as before. Always check your personal timetable from school in April.</p>`;
+    ${done.length ? `<section class="card"><h2>Completed</h2><div class="exam-list done">${done.map(row).join("")}</div></section>` : ""}`;
 }
 function vStudy() {
   const s = studySubject && SUBJ[studySubject];
@@ -2967,7 +3005,7 @@ function render() {
   $("#main").removeAttribute("aria-busy");
   $("#main").innerHTML = `<div class="wrap ${slideDir ? "slide-" + slideDir : ""}">${VIEWS[view]()}</div>`;
   slideDir = "";
-  syncHistory(); afterRender();
+  setSync(syncState); syncHistory(); afterRender();
   if (popSel) { const c = $("#main").querySelector(popSel); if (c && c.classList.contains("on") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { c.classList.add("pop"); buzz(14); } popSel = null; }
   if (focusId) { const el = document.getElementById(focusId); if (el) { if (val !== null) el.value = val; el.focus(); } }
   if (view === "ai") { const log = $("#chatLog"); if (log) log.lastElementChild?.scrollIntoView({ block: "nearest" }); }
@@ -3116,7 +3154,11 @@ document.addEventListener("click", e => {
     case "signOut": if (unsub) unsub(); firebase.auth().signOut(); try { localStorage.removeItem("aurum-cache"); } catch (e) {} location.reload(); break;
     case "toggleTodo": popSel = `.check[data-act="toggleTodo"][data-id="${id}"]`;
     { const d = el.dataset.d, allDone = () => { const l = visibleTodos(d); return l.length > 0 && l.every(x => x.done); };
-      const before = allDone(), t = todosFor(d).find(x => x.id === id); if (t) { t.done = !t.done; save("todos"); render(); if (!before && allDone() && d === today()) celebrate(); } break; }
+      const before = allDone(), t = todosFor(d).find(x => x.id === id); if (!t) { popSel = null; break; }
+      t.done = !t.done;
+      document.querySelectorAll(`#main .todo[data-id="${id}"][data-d="${d}"]`).forEach(r => { r.classList.toggle("done", t.done); const c = r.querySelector(".check"); if (c) c.classList.toggle("on", t.done); });
+      const fin = () => { save("todos"); render(); if (!before && allDone() && d === today()) celebrate(); };
+      if (document.hidden) fin(); else requestAnimationFrame(() => setTimeout(fin, 0)); break; }
     case "delTodo": { const l = todosFor(el.dataset.d), it = l.find(x => x.id === id); if (it && it.daily) it.hidden = true; else S.todos[el.dataset.d] = l.filter(x => x.id !== id); save("todos"); render(); break; }
     case "delDaily": { const prev = dailyList().slice(), gone = prev.find(x => x.id === id), removed = {}; if (!gone) break;
       S.meta.dailyTasks = prev.filter(x => x.id !== id);
@@ -3159,6 +3201,7 @@ document.addEventListener("click", e => {
     case "addStudy": openForm(`Add to ${SUBJ[studySubject].name}`, F.study(), {}, v => { S.study.push({ id: uid(), subject: studySubject, ...v, created: today() }); save("study"); render(); }); break;
     case "editStudy": crud("study", () => F.study(), "", S.study.find(x => x.id === id)); break;
     case "studyTab": studyTab = el.dataset.v; render(); break;
+    case "examSel": examSel = el.dataset.d; render(); break;
     case "goalTab": goalTab = el.dataset.v; render(); break;
     case "goalArea": goalArea = el.dataset.v; render(); break;
     case "addGoal": case "goalIdea": { const idea = a === "goalIdea" ? GOAL_IDEAS[+el.dataset.v] : {};

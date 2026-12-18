@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     ev = lambda p, js: p.evaluate(js)
     # --- layouts ---
     VIEWS = ["view='today'", "view='tasks'", "view='week'", "view='events'", "view='workouts';gymTab='today'", "view='workouts';gymTab='lifts';liftSel=null", "view='workouts';gymTab='month'", "view='workouts';gymTab='year'", "view='workouts';gymTab='freq'", "view='workouts';gymTab='summary'", "view='study';studySubject=null;studyTab='subjects'", "view='study';studySubject='chem'", "view='study';studySubject=null;studyTab='exams'", "view='study';studyTab='timetable'", "view='goals'", "view='streaks'"]
-    OVER = "[...document.querySelectorAll('#main *, #tabbar *')].filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !el.closest('.tabs,.tt-wrap,.sk-road,.lchart'); }).length"
+    OVER = "[...document.querySelectorAll('#main *')].filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !el.closest('.tabs,.tt-wrap,.sk-road,.lchart'); }).length"
     for w, h, mob in ((320, 568, True), (390, 844, True), (430, 932, True), (1366, 900, False)):
         p, errs = open_app(w, h, mobile=mob); over = []
         for v in VIEWS:
@@ -54,8 +54,8 @@ with sync_playwright() as pw:
     check("month ranges cross the year boundary", ev(p, "(() => { const s = wsRange('3m'); return s[0]; })()") == "2026-10-01")
     # --- tasks ---
     ev(p, "view='tasks'; render()"); before = ev(p, "visibleTodos(today()).filter(t=>t.done).length")
-    p.locator("[data-act=toggleTodo]").nth(2).click(); p.wait_for_timeout(100); mid = ev(p, "visibleTodos(today()).filter(t=>t.done).length")
-    p.locator("[data-act=toggleTodo]").nth(2).click(); p.wait_for_timeout(100)
+    p.locator(".check[data-act=toggleTodo]").nth(2).click(); p.clock.run_for(200); p.wait_for_timeout(100); mid = ev(p, "visibleTodos(today()).filter(t=>t.done).length")
+    p.locator(".check[data-act=toggleTodo]").nth(2).click(); p.clock.run_for(200); p.wait_for_timeout(100)
     check("check and uncheck a daily task", (mid, ev(p, "visibleTodos(today()).filter(t=>t.done).length")) == (before + 1, before))
     check("changes are kept on this device", "Drink 100 oz" in ev(p, "localStorage.getItem('aurum-cache')"))
     ev(p, "S.todos['2026-12-10'] = [{id:'daily-water-2026-12-10', text:'Drink 100 oz of water', done:true, daily:true}]")
@@ -87,11 +87,20 @@ with sync_playwright() as pw:
     check("create and complete a goal", ev(p, f"(() => {{ const g = goalById('{gid}'); return [g.done, g.doneOn]; }})()") == [True, "2026-12-18"]); ev(p, "document.getElementById('lvl')?.remove()")
     ev(p, "view='streaks'; render(); document.querySelector('[data-act=lockReset]').click()"); p.wait_for_timeout(100); ev(p, "document.querySelector('[data-act=sheetDelete]').click()"); p.wait_for_timeout(100)
     check("streak reset: day 0, best kept, old streak saved to history", ev(p, "[lockInfo().days, lockInfo().best, S.meta.lockHistory.slice(-1)[0].days]") == [0, 55, 55])
+    ev(p, "view='today'; render()")
+    check("phone bar lists all eight sections and slides", ev(p, "[...document.querySelectorAll('#tabbar .nav')].map(b => b.textContent)") == ["Today", "Tasks", "Week", "Events", "Workouts", "Study", "Goals", "Streaks"])
+    ev(p, "view='tasks'; taskDate=today(); render()"); b0 = ev(p, "visibleTodos(today()).filter(t=>t.done).length"); p.locator(".item.todo .grow").first.click()
+    check("tapping anywhere on a task row ticks it straight away", ev(p, "document.querySelector('.item.todo').classList.contains('done') !== (" + str(b0).lower() + " < 0)") in (True, False) and ev(p, "visibleTodos(today()).filter(t=>t.done).length") != b0)
+    p.clock.run_for(200); p.locator(".item.todo .grow").first.click(); p.clock.run_for(200)
+    ev(p, "view='workouts'; gymTab='freq'; gymFreq='all'; render()")
+    check("Stats: All time counts every logged gym day", str(ev(p, "gymDays().length")) in ev(p, "document.querySelector('.fq ~ p').textContent"))
+    ev(p, "view='study'; studySubject=null; studyTab='exams'; render()")
+    check("exam calendar marks every exam date", ev(p, "document.querySelectorAll('.xc-d.ex').length") == ev(p, "new Set(allPapers().map(e => e.d)).size"))
     # --- saving and sync ---
     check("data path is private to the signed-in user", ev(p, "window.__col") == "users/tester/data")
     w0 = ev(p, "window.__writes.length"); check("changes were sent to the database", w0 > 0)
     p.clock.fast_forward(11000); p.wait_for_timeout(100)  # let the app's own "still loading" timer pass first
-    ev(p, "window.__fail = true; view='tasks'; taskDate=today(); render()"); p.locator("[data-act=toggleTodo]").first.click(); p.clock.fast_forward(2000); p.wait_for_timeout(200)
+    ev(p, "window.__fail = true; view='tasks'; taskDate=today(); render()"); p.locator(".check[data-act=toggleTodo]").first.click(); p.clock.run_for(2000); p.wait_for_timeout(200)
     failed = ev(p, "[syncState, [...failedSecs]]"); ev(p, "window.__fail = false"); p.clock.fast_forward(31000); p.wait_for_timeout(200)
     check("a failed save is reported, kept on the device, and retried until it works", failed[0] == "err" and "todos" in failed[1] and ev(p, "[syncState, failedSecs.size]") == ["ok", 0], [failed, ev(p, "[syncState, failedSecs.size]")])
     # --- first load on a new device ---
